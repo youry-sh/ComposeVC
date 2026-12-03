@@ -29,13 +29,14 @@ function registerStudioIpc(ipcMain, app, appRootPath) {
     console.warn("[studio] bootstrapBundledStyleBooks failed:", err?.message || err);
   }
 
+  // Fast path for opening Studio: no ffmpeg probing here (encoder tests take
+  // seconds) — the renderer asks `studio:detect-hardware` separately.
   ipcMain.handle("studio:get-bootstrap", async () => {
     const userData = getUserData();
     styleBookService.bootstrapBundledStyleBooks(userData, appRootPath);
     const paths = styleBookService.getStudioPaths(userData);
     const styleBooks = styleBookService.listStyleBooks(userData);
     const projectsState = projectService.readProjectsState(userData);
-    const hardware = await ffmpegService.detectHardwareCapabilities(false);
     return {
       ok: true,
       paths: {
@@ -46,7 +47,6 @@ function registerStudioIpc(ipcMain, app, appRootPath) {
       },
       styleBooks,
       projectsState,
-      hardware,
       instructions: {
         video: styleBookService.readModeInstructions(userData, "video"),
         stylebook: styleBookService.readModeInstructions(userData, "stylebook"),

@@ -167,10 +167,13 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({ onSelectMode }
       setStyleBooks(boot.styleBooks || []);
       setProjects(boot.projectsState?.projects || []);
       setActiveProjectId(boot.projectsState?.activeProjectId || "default-project");
-      setHardware(boot.hardware || null);
       if (boot.instructions) setInstructionsByMode(boot.instructions);
       if (Array.isArray(boot.tasks)) setTasks(boot.tasks);
     });
+    // Encoder probing is slow: it fills the GPU toggle later, never blocks the chat.
+    window.lopster?.studio?.detectHardware?.(false).then((caps) => {
+      if (alive) setHardware(caps || null);
+    }).catch(() => undefined);
 
     const unsubTasks = window.lopster?.studio?.onTaskUpdate((task: StudioTask) => {
       if (!alive || !task) return;
