@@ -54,9 +54,8 @@ const NavItem: React.FC<{
   active: boolean;
   icon: ReactNode;
   label: string;
-  hint?: string;
   onClick: () => void;
-}> = ({ active, icon, label, hint, onClick }) => (
+}> = ({ active, icon, label, onClick }) => (
   <button
     type="button"
     onClick={onClick}
@@ -67,10 +66,7 @@ const NavItem: React.FC<{
     style={{ WebkitAppRegion: "no-drag" } as React.CSSProperties}
   >
     <span className="settings-nav-icon">{icon}</span>
-    <span className="settings-nav-label">
-      {label}
-      {hint ? <span className="settings-nav-hint">{hint}</span> : null}
-    </span>
+    <span className="settings-nav-label">{label}</span>
   </button>
 );
 

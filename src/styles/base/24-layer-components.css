@@ -105,15 +105,4 @@
     letter-spacing: -0.01em;
     line-height: 1.25;
   }
-  .settings-nav-hint {
-    display: block;
-    margin-top: 1px;
-    font-size: 10px;
-    font-weight: 400;
-    color: var(--ink-500);
-    line-height: 1.2;
-  }
-  .settings-nav-item.is-active .settings-nav-hint {
-    color: color-mix(in srgb, var(--active-fg) 65%, transparent);
-  }
 }

@@ -246,35 +246,30 @@ const SettingsContent: React.FC<SettingsModalProps> = ({ open, onClose, config, 
               active={activeTab === "hub"}
               icon={<LayoutGrid className="h-4 w-4" />}
               label="Хаб и запуск"
-              hint="Автозапуск · Графика"
               onClick={() => setActiveTab("hub")}
             />
             <NavItem
               active={activeTab === "general"}
               icon={<Palette className="h-4 w-4" />}
               label="Общие и Ввод"
-              hint="Язык · ZIP · Хоткеи"
               onClick={() => setActiveTab("general")}
             />
             <NavItem
               active={activeTab === "ai"}
               icon={<Cpu className="h-4 w-4" />}
               label="AI Runtime"
-              hint="Модели · Маршруты"
               onClick={() => setActiveTab("ai")}
             />
             <NavItem
               active={activeTab === "search_memory"}
               icon={<BrainCircuit className="h-4 w-4" />}
               label="Поиск и Память"
-              hint="Web · Memory"
               onClick={() => setActiveTab("search_memory")}
             />
             <NavItem
               active={activeTab === "system"}
               icon={<IcoDownload className="h-4 w-4" />}
               label="Среды"
-              hint="Setup"
               onClick={() => setActiveTab("system")}
             />
           </nav>
@@ -285,12 +280,9 @@ const SettingsContent: React.FC<SettingsModalProps> = ({ open, onClose, config, 
 
         <section className="settings-main">
           <header className="settings-header">
-            <div className="min-w-0 flex items-center gap-3">
-              <div className="settings-header-mark">C</div>
-              <div className="min-w-0">
-                <h2 className="settings-header-title truncate">{tabTitle}</h2>
-                <p className="settings-header-subtitle">{tabSubtitle}</p>
-              </div>
+            <div className="min-w-0">
+              <h2 className="settings-header-title truncate">{tabTitle}</h2>
+              <p className="settings-header-subtitle">{tabSubtitle}</p>
             </div>
             <div className="settings-header-actions">
               <button type="button" onClick={onClose} aria-label={labels.close} className="settings-icon-btn">
