@@ -48,6 +48,8 @@ const SETTINGS_LIMITS = Object.freeze({
   fallbackLimit: { min: 1, max: 100 },
 });
 
+const { searchDocs, skillDoc } = require("./search.cjs");
+
 const MAX_TASK_CHARS = 6_000;
 const MAX_REASON_CHARS = 320;
 /** Never send more than this many recall candidates into the final pass. */
@@ -352,9 +354,11 @@ function parseSlugMentions(text, knownSlugs) {
   const raw = String(text == null ? "" : text).toLowerCase();
   const found = [];
   for (const slug of knownSlugs || []) {
-    const at = raw.indexOf(String(slug).toLowerCase());
-    if (at === -1) continue;
-    found.push({ slug, at });
+    // Whole-slug match only: "pdf" must not hit inside "pdf-tools".
+    const escaped = String(slug).toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const match = new RegExp(`(^|[^\\p{L}\\p{N}_-])${escaped}(?=$|[^\\p{L}\\p{N}_-])`, "u").exec(raw);
+    if (!match) continue;
+    found.push({ slug, at: match.index + match[1].length });
   }
   found.sort((a, b) => a.at - b.at);
   return found.map((item) => ({ slug: item.slug, why: "" }));
@@ -375,53 +379,16 @@ function parseAnswer(text, knownSlugs) {
   return { items: mentions, parsed: mentions.length > 0 };
 }
 
-/** Lower-cased query tokens (3+ chars) used by the degraded fallback. */
-function queryTokens(task) {
-  return [
-    ...new Set(
-      String(task || "")
-        .toLowerCase()
-        .split(/[^\p{L}\p{N}_-]+/u)
-        .filter((token) => token.length >= 3)
-    ),
-  ].slice(0, 64);
-}
-
 /**
- * Local keyword scoring — only used when no model answer is available at all.
- * Deliberately simple and clearly reported as `fallback:true` to the UI.
+ * Local ranking — only used when no model answer is available at all. Same
+ * engine as skill search (stems, RU→EN terms, typos); reported as fallback.
  */
 function heuristicShortlist(skills, task, limit) {
-  const tokens = queryTokens(task);
-  if (!tokens.length) return [];
-  const scored = [];
-  for (const skill of skills) {
-    if (!skill.enabled || !skill.valid) continue;
-    const name = String(skill.name || "").toLowerCase();
-    const slug = String(skill.slug || "").toLowerCase();
-    const description = String(skill.description || "").toLowerCase();
-    let score = 0;
-    const matched = [];
-    for (const token of tokens) {
-      let hit = 0;
-      if (name.includes(token)) hit = 5;
-      else if (slug.includes(token)) hit = 4;
-      else if (token.length >= 4 && description.includes(token)) hit = 2;
-      if (hit > 0) {
-        score += hit;
-        matched.push(token);
-      }
-    }
-    if (score > 0) scored.push({ skill, score, matched });
-  }
-  scored.sort((a, b) => {
-    if (b.score !== a.score) return b.score - a.score;
-    return a.skill.slug < b.skill.slug ? -1 : a.skill.slug > b.skill.slug ? 1 : 0;
-  });
-  return scored.slice(0, Math.max(1, limit)).map((item) => ({
-    slug: item.skill.slug,
-    why: `эвристика: совпало «${item.matched.slice(0, 6).join(", ")}»`,
-  }));
+  const usable = skills.filter((skill) => skill.enabled && skill.valid);
+  const hits = searchDocs(usable.map((skill) => skillDoc(skill)), task, { limit: Math.max(1, limit) });
+  return hits
+    .filter((hit) => hit.coverage >= 0.2)
+    .map((hit) => ({ slug: hit.id, why: `эвристика: совпало «${hit.matched.slice(0, 6).join(", ")}»` }));
 }
 
 async function runModelOnce({ provider, model, messages, signal }) {
@@ -560,7 +527,7 @@ async function runSkillScout(input) {
     ok: true,
     skills: [],
     total,
-    scanned: total,
+    scanned: 0,
     available: usable.length,
     unavailable,
     chunks: 0,
@@ -577,6 +544,12 @@ async function runSkillScout(input) {
 
   if (!total) {
     const report = { ...base, note: "В библиотеке нет скиллов" };
+    report.elapsedMs = Date.now() - startedAt;
+    emit(reportEvent(report));
+    return report;
+  }
+  if (!usable.length) {
+    const report = { ...base, scanned: 0, note: "Все скиллы выключены или невалидны" };
     report.elapsedMs = Date.now() - startedAt;
     emit(reportEvent(report));
     return report;
@@ -601,10 +574,9 @@ async function runSkillScout(input) {
     controller.abort();
   }, settings.timeoutMs);
 
-  // The scan walks EVERY entry, including disabled/invalid ones (marked [off] /
-  // [invalid] in the prompt) so "sees the whole library" stays literal. Only
-  // usable entries can survive the final selection.
-  const chunks = chunkList(library, settings.chunkSize);
+  // Only usable skills are sent to the model: disabled/invalid ones can never be
+  // selected, so scanning them only burned time and tokens.
+  const chunks = chunkList(usable, settings.chunkSize);
   const hits = new Map();
   let chunkErrors = 0;
   let scannedCount = 0;
@@ -629,14 +601,11 @@ async function runSkillScout(input) {
       chunkSize: settings.chunkSize,
     });
 
-    if (!chunks.length) {
-      const report = finish({ note: "Все скиллы выключены или невалидны" });
-      emit(reportEvent(report));
-      return report;
-    }
-
     await mapLimit(chunks, settings.concurrency, async (chunk, index) => {
-      if (controller.signal.aborted) return { index, skipped: true };
+      if (controller.signal.aborted) {
+        chunkErrors += 1;
+        return { index, skipped: true };
+      }
       try {
         const text = await runModelOnce({
           provider: source.provider,
@@ -655,8 +624,8 @@ async function runSkillScout(input) {
         scannedCount += chunk.length;
         emit({
           phase: "scan",
-          scanned: Math.min(total, scannedCount),
-          total,
+          scanned: Math.min(usable.length, scannedCount),
+          total: usable.length,
           available: usable.length,
           unavailable,
           chunks: chunks.length,
@@ -670,8 +639,8 @@ async function runSkillScout(input) {
         scannedCount += chunk.length;
         emit({
           phase: "scan",
-          scanned: Math.min(total, scannedCount),
-          total,
+          scanned: Math.min(usable.length, scannedCount),
+          total: usable.length,
           available: usable.length,
           unavailable,
           chunks: chunks.length,
@@ -701,7 +670,8 @@ async function runSkillScout(input) {
 
     let selected = candidates;
     let fallback = false;
-    let partial = candidatesTruncated;
+    // Some chunks failed or were cut by the time budget: the list may miss skills.
+    let partial = candidatesTruncated || chunkErrors > 0;
     let error = "";
 
     if (!candidates.length) {
@@ -710,7 +680,7 @@ async function runSkillScout(input) {
         selected = heuristicShortlist(usable, task, settings.fallbackLimit);
         fallback = selected.length > 0;
         partial = true;
-        error = "Скаут не получил ответ от модели";
+        error = timedOut ? "Скаут не успел за отведённое время" : "Скаут не получил ответ от модели";
       }
     } else if (!timedOut) {
       emit({
@@ -718,7 +688,7 @@ async function runSkillScout(input) {
         candidates: candidates.length,
         matched: candidates.length,
         total,
-        scanned: total,
+        scanned: usable.length,
         available: usable.length,
         unavailable,
         chunks: chunks.length,
@@ -769,7 +739,7 @@ async function runSkillScout(input) {
       skills,
       candidates: candidates.length,
       chunks: chunks.length,
-      scanned: total,
+      scanned: usable.length,
       fallback,
       partial,
       skippedChunks: chunkErrors,
@@ -797,7 +767,7 @@ async function runSkillScout(input) {
       fallback: skills.length > 0,
       partial: true,
       chunks: chunks.length,
-      scanned: total,
+      scanned: usable.length,
       skippedChunks: chunkErrors,
       error: failureText(fatal) || "Скаут недоступен",
     });
