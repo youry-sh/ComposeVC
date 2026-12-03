@@ -14,6 +14,7 @@ import {
   IcoRust,
   IcoWebSearch,
 } from "../../app/titlebar/topIcons";
+import "./setupSettings.css";
 
 /**
  * Setup tab — installs the runtimes/tools the agent needs.
@@ -65,7 +66,7 @@ function stepIndex(state: SetupProgressState | undefined): number {
   return index < 0 ? 0 : index;
 }
 
-const SetupCard: React.FC<{
+const SetupRow: React.FC<{
   component: SetupComponent;
   progress?: SetupProgress;
   disabled: boolean;
@@ -82,139 +83,88 @@ const SetupCard: React.FC<{
   const log = (progress?.log || []).slice(-5);
   const percent = typeof progress?.percent === "number" ? progress.percent : null;
   const currentStep = stepIndex(state);
+  const needs = component.requires && component.requires.length ? component.requires : component.dependsOn;
 
   return (
-    <div className="settings-card flex h-full min-w-0 flex-col">
-      <div className="flex items-start gap-2">
-        <span className="settings-header-mark shrink-0" style={{ width: 24, height: 24 }}>
-          <Icon className="h-3.5 w-3.5" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-1.5">
-            <div className="settings-card-title !mb-0 truncate">{component.name}</div>
-            {isInstalled ? <IcoCheckCircle className="h-3 w-3 shrink-0" style={{ color: "var(--ok)" }} /> : null}
-            {component.required && !isInstalled ? <span className="settings-chip shrink-0">старт</span> : null}
+    <div className={`setup-row${isInstalled ? " is-installed" : ""}${active ? " is-active" : ""}`}>
+      <div className="setup-row-main">
+        <div className="setup-cell setup-cell-name">
+          <Icon className="setup-icon" />
+          <div className="min-w-0">
+            <div className="setup-name">
+              {component.name}
+              {component.required && !isInstalled ? <span className="setup-tag">старт</span> : null}
+            </div>
+            <div className="setup-blurb" title={component.blurb}>
+              {component.blurb}
+            </div>
           </div>
-          <p
-            className="mt-1 overflow-hidden text-[11px] leading-snug text-ink-500"
-            style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}
-          >
-            {component.blurb}
-          </p>
+        </div>
+
+        <div className="setup-cell setup-cell-status">
+          {isInstalled ? (
+            <>
+              <span className="setup-version">{version ? `v${version}` : "установлено"}</span>
+              <span className="setup-path" title={component.path || undefined}>
+                {component.path || "путь не определён"}
+              </span>
+            </>
+          ) : active ? (
+            <span className="setup-step" title={progress?.step}>
+              {`${percent !== null ? `${percent}% · ` : ""}${progress?.step || "…"}`}
+            </span>
+          ) : (
+            <>
+              <span className="setup-missing">не установлено</span>
+              {needs.length ? <span className="setup-path">нужно: {needs.join(", ")}</span> : null}
+            </>
+          )}
+        </div>
+
+        <div className="setup-cell setup-cell-action">
+          {isInstalled ? (
+            <span className="setup-ok">
+              <IcoCheckCircle className="h-3 w-3" />
+              готово
+            </span>
+          ) : active ? (
+            <button type="button" className="setup-btn is-danger" onClick={() => onCancel(component.id)}>
+              Отмена
+            </button>
+          ) : (
+            <button type="button" className="setup-btn is-primary" disabled={disabled} onClick={() => onInstall(component.id)}>
+              Установить
+            </button>
+          )}
         </div>
       </div>
 
-      <div className="mt-2 min-w-0">
-        {component.dependsOn.length > 0 ? (
-          <p className="truncate font-mono text-[10px] leading-snug text-ink-500">
-            Зависимости: {component.dependsOn.join(", ")}
-          </p>
-        ) : null}
-        {component.requires && component.requires.length > 0 ? (
-          <p className="truncate font-mono text-[10px] leading-snug text-ink-500">
-            Требуется: {component.requires.join(", ")}
-          </p>
-        ) : null}
-        {isInstalled ? (
-          <p className="truncate font-mono text-[10px] leading-snug text-ink-600" title={component.path || undefined}>
-            {component.path || "путь не определён"}
-          </p>
-        ) : null}
-      </div>
-
       {active ? (
-        <div className="mt-2 min-w-0 border-t pt-2" style={{ borderColor: "var(--border)" }}>
-          <div className="flex items-center gap-1.5 font-mono text-[10px]">
+        <div className="setup-row-detail">
+          <div className="setup-steps">
             {STEPS.map((step, index) => {
               const done = index < currentStep || state === "done";
               const current = index === currentStep && state !== "done";
               return (
                 <React.Fragment key={step.state}>
-                  {index > 0 ? <span className="text-ink-400">→</span> : null}
-                  <span
-                    className={done ? "text-ink-800" : current ? "text-ink-950" : "text-ink-500"}
-                    style={current ? { color: "var(--accent)" } : undefined}
-                  >
-                    {step.label}
-                  </span>
+                  {index > 0 ? <span className="setup-steps-sep">→</span> : null}
+                  <span className={current ? "is-current" : done ? "is-done" : undefined}>{step.label}</span>
                 </React.Fragment>
               );
             })}
-            {percent !== null ? <span className="ml-auto text-ink-600">{percent}%</span> : null}
           </div>
-          {log.length > 0 ? (
-            <pre
-              className="scrollbar-thin mt-1 max-h-24 overflow-auto whitespace-pre-wrap break-all rounded-sm px-1.5 py-1 font-mono text-[10px] leading-[1.45] text-ink-600"
-              style={{ backgroundColor: "var(--input-bg)" }}
-            >
-              {log.join("\n")}
-            </pre>
-          ) : null}
+          {log.length > 0 ? <pre className="setup-log scrollbar-thin">{log.join("\n")}</pre> : null}
         </div>
       ) : null}
 
       {!active && errorText ? (
-        <div className="mt-2 min-w-0 border-t pt-2" style={{ borderColor: "var(--border)" }}>
-          <p
-            className="scrollbar-thin max-h-24 overflow-auto whitespace-pre-line font-mono text-[10px] leading-snug"
-            style={{ color: "var(--danger)" }}
-          >
-            {errorText}
-          </p>
-          <div className="mt-1 flex justify-end">
-            <button
-              type="button"
-              className="settings-chip whitespace-nowrap"
-              disabled={disabled}
-              onClick={() => onManual(component.id)}
-            >
-              Скачать вручную
-            </button>
-          </div>
+        <div className="setup-row-detail setup-row-error">
+          <span className="setup-error-text">{errorText}</span>
+          <button type="button" className="setup-btn" disabled={disabled} onClick={() => onManual(component.id)}>
+            Скачать вручную
+          </button>
         </div>
       ) : null}
-
-      <div className="mt-auto flex items-center gap-2 pt-2">
-        {active ? (
-          <span
-            className="min-w-0 flex-1 truncate font-mono text-[10px] text-ink-500"
-            title={progress?.step}
-          >
-            {`${percent !== null ? `${percent}% · ` : ""}${progress?.step || "…"}`}
-          </span>
-        ) : null}
-        <div className="ml-auto flex shrink-0 items-center gap-1.5">
-          {isInstalled ? (
-            <button
-              type="button"
-              disabled
-              title={component.path || undefined}
-              className="settings-chip is-active inline-flex min-w-0 max-w-full items-center gap-1 whitespace-nowrap"
-            >
-              <IcoCheckCircle className="h-3 w-3 shrink-0" />
-              <span className="truncate">{`Уже установлено${version ? ` · v${version}` : ""}`}</span>
-            </button>
-          ) : active ? (
-            <button
-              type="button"
-              className="settings-chip whitespace-nowrap"
-              style={{ color: "var(--danger)" }}
-              onClick={() => onCancel(component.id)}
-            >
-              Отмена
-            </button>
-          ) : (
-            <button
-              type="button"
-              className="ui-btn-primary h-[30px] whitespace-nowrap px-2.5 text-[11px]"
-              disabled={disabled}
-              onClick={() => onInstall(component.id)}
-            >
-              Скачать и установить
-            </button>
-          )}
-        </div>
-      </div>
     </div>
   );
 };
@@ -431,50 +381,45 @@ export const SetupSettings: React.FC<SetupSettingsProps> = () => {
           </div>
         ) : null}
 
-        <div className="settings-card">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="settings-chip is-active">OS: {PLATFORM_LABEL[platform]}</span>
-            <span className="settings-chip" title="Компоненты, найденные в системе">
-              {installedCount} / {components.length} установлено
-            </span>
-            <div className="ml-auto flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                className="settings-chip"
-                disabled={!supported || scanning || anyActive || installingAll}
-                onClick={() => {
-                  setNotice(null);
-                  void scan(true);
-                }}
-              >
-                {scanning ? "Проверка…" : "Проверить снова"}
-              </button>
-              <button type="button" className="settings-chip" disabled={!supported} onClick={() => void openDownloads()}>
-                Открыть папку загрузок
-              </button>
-              <button
-                type="button"
-                className="ui-btn-primary h-[30px] px-3 text-[11px]"
-                disabled={!supported || installingAll || anyActive}
-                onClick={() => void installAll()}
-              >
-                {installingAll ? "Установка…" : "Скачать и установить всё"}
-              </button>
-            </div>
-          </div>
-          {notice ? (
-            <p
-              className="mt-2 whitespace-pre-line text-[11px] leading-snug"
-              style={{ color: notice.kind === "ok" ? "var(--ok)" : "var(--danger)" }}
+        <div className="setup-toolbar">
+          <span className="setup-toolbar-meta">
+            {PLATFORM_LABEL[platform]} · {installedCount} / {components.length} установлено
+          </span>
+          <div className="setup-toolbar-actions">
+            <button
+              type="button"
+              className="setup-btn"
+              disabled={!supported || scanning || anyActive || installingAll}
+              onClick={() => {
+                setNotice(null);
+                void scan(true);
+              }}
             >
-              {notice.text}
-            </p>
-          ) : null}
+              {scanning ? "Проверка…" : "Проверить снова"}
+            </button>
+            <button type="button" className="setup-btn" disabled={!supported} onClick={() => void openDownloads()}>
+              Папка загрузок
+            </button>
+            <button
+              type="button"
+              className="setup-btn is-primary"
+              disabled={!supported || installingAll || anyActive}
+              onClick={() => void installAll()}
+            >
+              {installingAll ? "Установка…" : "Установить всё"}
+            </button>
+          </div>
         </div>
+        {notice ? <p className={`setup-notice${notice.kind === "ok" ? " is-ok" : " is-err"}`}>{notice.text}</p> : null}
 
-        <div className="grid auto-rows-fr grid-cols-1 items-stretch gap-3 md:grid-cols-2 lg:grid-cols-3">
+        <div className="setup-table" role="table">
+          <div className="setup-head" role="row">
+            <span>Компонент</span>
+            <span>Статус</span>
+            <span />
+          </div>
           {components.map((component) => (
-            <SetupCard
+            <SetupRow
               key={component.id}
               component={component}
               progress={progress[component.id]}
