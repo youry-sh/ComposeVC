@@ -32,6 +32,7 @@ const mcpManagerTool = require("./mcpManagerTool.cjs");
 const gitTool = require("./gitTool.cjs");
 const runnerTool = require("./runnerTool.cjs");
 const skillTool = require("./skillTool.cjs");
+const skillInstallTool = require("./skillInstallTool.cjs");
 const verifyTool = require("./verifyCode.cjs");
 const restoreBackup = require("./restoreBackup.cjs");
 
@@ -70,6 +71,7 @@ const TOOLS = [
   gitTool,
   runnerTool,
   skillTool,
+  skillInstallTool,
   verifyTool,
   restoreBackup,
 ];
@@ -192,6 +194,9 @@ const TOOL_ALIASES = {
   read_skill: "skill",
   skill_tool: "skill",
   skill_store: "skill",
+  install_skill: "skill_install",
+  skills_install: "skill_install",
+  add_skill: "skill_install",
   verify_code: "verify",
   code_verify: "verify",
   verify_machine: "verify",

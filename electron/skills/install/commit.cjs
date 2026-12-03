@@ -4,6 +4,7 @@ const { realDirOrThrow, assertInsideRoot, lstatOrNull, backupRoot, backupStamp }
 const { emitProgress, moveDirectory } = require("./move-directory.cjs");
 const { normalizeJobId, cancelledResult, scheduleJobExpiry, jobStillActive, disposeJob } = require("./acquire-slug-lock.cjs");
 const { hashInstalledSkill, mapIndexErrorCode } = require("./map-index-error-code.cjs");
+const { formatScanReport } = require("../security.cjs");
 
 
 /**
@@ -11,7 +12,10 @@ const { hashInstalledSkill, mapIndexErrorCode } = require("./map-index-error-cod
  * index atomically. An index failure renames the folder back into the
  * quarantine, so the index never describes something that is not on disk.
  *
- * @param {{jobId: string, enable: boolean}} input
+ * A skill whose security scan found a critical issue is refused unless the
+ * caller passes `allowRisky: true` after showing the report to the user.
+ *
+ * @param {{jobId: string, enable: boolean, allowRisky?: boolean}} input
  * @returns {Promise<{ok:true, data:{slug:string, enabled:boolean}} | {ok:false, error:{code,message,details}}>}
  */
 async function commit(input = {}) {
@@ -57,6 +61,13 @@ async function commit(input = {}) {
       field: "jobId",
       value: jobId,
       reason: "no-candidate",
+    });
+  }
+  if (job.security && job.security.verdict === "blocked" && options.allowRisky !== true) {
+    return errorResult("CONFLICT", `Навык заблокирован проверкой безопасности.\n${formatScanReport(job.security, slug)}`, {
+      field: "security",
+      value: job.security.verdict,
+      reason: "security-blocked",
     });
   }
   if (!candidate.valid) {

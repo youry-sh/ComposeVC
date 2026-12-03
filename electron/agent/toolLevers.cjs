@@ -17,7 +17,7 @@ const SECTION_TOOLS = [
   [/^(?:MEMORY INSTRUCTIONS|ИНСТРУКЦИИ ПО ПАМЯТИ)/, ["memory_write", "memory_search"]],
   [/^(?:CODING INSTRUCTIONS|ИНСТРУКЦИИ ПО РАЗРАБОТКЕ)/, ["read_file", "edit_file", "create_file"]],
   [/^(?:MULTI-AGENT INSTRUCTIONS|ИНСТРУКЦИИ ПО МУЛЬТИ-АГЕНТНОСТИ)/, ["spawn_subagent", "spawn_subagent_batch", "wait_subagents"]],
-  [/^## Skills \(load on demand\)/, ["skill"]],
+  [/^## Skills \(load on demand\)/, ["skill", "skill_install"]],
 ];
 
 /** Builtin groups for the levers UI; unknown (future) tools land in "Прочее". */
@@ -29,7 +29,7 @@ const GROUPS = [
   ["Память и мышление", ["memory_write", "memory_search", "think", "compact_history", "work_timer"]],
   ["Агенты", ["spawn_subagent", "spawn_subagent_batch", "wait_subagents"]],
   ["Человек", ["ask_user", "demo_design", "ask_otp"]],
-  ["IDE", ["mcp_manager", "skill", "runner", "tasks"]],
+  ["IDE", ["mcp_manager", "skill", "skill_install", "runner", "tasks"]],
 ];
 
 function normalizeExcluded(names) {

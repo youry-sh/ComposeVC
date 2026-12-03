@@ -8,6 +8,7 @@ const { normalizeRepoUrl } = require("./cancel.cjs");
 const { extractRepoName, isInsecureHttpUrl } = require("./is-insecure-http-url.cjs");
 const { prepareQuarantine } = require("./choose-slug.cjs");
 const { stageCandidate } = require("./stage-candidate.cjs");
+const { scanSkillFolder } = require("../security.cjs");
 
 
 /* ---------------------------------------------------------------- prepare */
@@ -107,12 +108,14 @@ async function prepare(input = {}) {
       subpath: options.subpath,
       requireRootSkill: false,
     });
+    emitProgress(job, "validate", { message: "Security scan…" });
+    job.security = scanSkillFolder(job.skillDir);
     job.state = "ready";
     scheduleJobExpiry(job);
     ready = true;
     // `warnings` is additive to the M7 payload: a plain `http://` clone notifies.
     const warnings = isInsecureHttpUrl(urlCheck.url) ? [HTTP_URL_WARNING] : [];
-    return okResult({ jobId, candidate: staged.candidate, preview: staged.preview, warnings });
+    return okResult({ jobId, candidate: staged.candidate, preview: staged.preview, warnings, security: job.security });
   } catch (error) {
     if (job.cancelled) return await cancelledResult(job);
     emitProgress(job, "error", { message: (error && error.message) || "Install failed" });

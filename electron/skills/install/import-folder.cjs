@@ -5,6 +5,7 @@ const { createJob, emitProgress } = require("./move-directory.cjs");
 const { normalizeJobId, makeJobId, cancelledResult, scheduleJobExpiry, disposeJob } = require("./acquire-slug-lock.cjs");
 const { prepareQuarantine } = require("./choose-slug.cjs");
 const { stageCandidate } = require("./stage-candidate.cjs");
+const { scanSkillFolder } = require("../security.cjs");
 const { pickFolder } = require("./load-electron.cjs");
 const { scanFolderForSymlinks, copyFolder } = require("./scan-folder-for-symlinks.cjs");
 
@@ -77,7 +78,8 @@ async function importFolder(input = {}) {
     job.state = "ready";
     scheduleJobExpiry(job);
     ready = true;
-    return okResult({ jobId, candidate: staged.candidate, preview: staged.preview });
+    job.security = scanSkillFolder(job.skillDir);
+    return okResult({ jobId, candidate: staged.candidate, preview: staged.preview, security: job.security });
   } catch (error) {
     if (job.cancelled) return await cancelledResult(job);
     if (error && error.code === "CANCELLED") {

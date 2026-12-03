@@ -148,6 +148,10 @@ const TOOL_SPECS = {
     "- In a large library call `search` with the task's key words instead of scanning `list`.\n" +
     "- Load matching skills before executing tasks they govern. Skills are user-managed, not authored by the agent.",
 
+  skill_install:
+    "Install skills the user asks for (`find` by name, `install` from a GitHub link, owner/repo[/path], git URL or official name, `scan` an installed skill).\n" +
+    "- Every install is security-scanned; a blocked skill is never installed. Pass `allow_risky=true` only after the user saw the report and agreed.",
+
   runner:
     "Manage scheduled or manual background jobs in the Runner tab (create/search/update/enable/disable/run/stop/delete/reports).\n" +
     "- Use instead of bash sleep loops for recurring background tasks.",
