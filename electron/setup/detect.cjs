@@ -181,6 +181,20 @@ async function probe(userDataPath, id, { force = false } = {}) {
   const plat = platform();
 
   // Особые случаи до PATH-проверок: инструмент установлен, но не на PATH.
+  // pip-based components: ComposeVC's own venv counts as installed.
+  if (component.special === "venv-pip") {
+    const venvPy = require("./paths.cjs").venvPython(userDataPath);
+    if (fs.existsSync(venvPy)) {
+      const result = await runStep(venvPy, ["-m", "pip", "--version"], { timeoutMs: 5000 });
+      const version = result.ok ? parseVersion(String(result.output || "")) : null;
+      if (version) {
+        const required = await checkRequires(userDataPath, component, force);
+        if (!required.ok) return makeResult(id, false, null, null, null, required.error);
+        return makeResult(id, true, version, venvPy, "venv");
+      }
+    }
+  }
+
   if (component.special === "ffmpeg") {
     const ffmpeg = await ffmpegProbe();
     if (ffmpeg.found) {

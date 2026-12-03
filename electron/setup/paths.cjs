@@ -33,6 +33,20 @@ function resolveSetupDir(userDataPath) {
   return path.join(resolveUserData(userDataPath), "setup");
 }
 
+/**
+ * Private Python venv for pip-based components: distro Pythons often ship
+ * without pip or forbid system installs (PEP 668), a venv always has its own.
+ */
+function venvDir(userDataPath) {
+  return path.join(resolveSetupDir(userDataPath), "python-venv");
+}
+
+function venvPython(userDataPath) {
+  return process.platform === "win32"
+    ? path.join(venvDir(userDataPath), "Scripts", "python.exe")
+    : path.join(venvDir(userDataPath), "bin", "python");
+}
+
 function downloadsDir(userDataPath) {
   return path.join(resolveSetupDir(userDataPath), "downloads");
 }
@@ -111,6 +125,8 @@ function writeJson(file, data) {
 module.exports = {
   resolveUserData,
   resolveSetupDir,
+  venvDir,
+  venvPython,
   downloadsDir,
   statePath,
   logPath,

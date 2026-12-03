@@ -225,18 +225,41 @@ function jobView(id) {
 
 /* ── install steps ───────────────────────────────────────────────────────── */
 
+/**
+ * pip/setuptools/wheel live in ComposeVC's own venv (<userData>/setup/python-venv):
+ * works when the system Python has no pip or is externally managed (PEP 668)
+ * and never touches system packages.
+ */
 async function preparePip(userDataPath, job) {
   const python = await detect.detectComponent(userDataPath, "python", { force: true });
   if (!python.installed) return { method: "none", error: "Python не найден" };
   const bin = python.path || (detect.platform() === "win" ? "python" : "python3");
   const isLauncher = /(^|[\\/])py(\.exe)?$/i.test(bin);
-  const args = [...(isLauncher ? ["-3"] : []), "-m", "pip", "install", "--upgrade", "pip", "setuptools", "wheel"];
+  const venvPy = setupPaths.venvPython(userDataPath);
   job.state = "installing";
   job.percent = null;
-  job.step = `${path.basename(bin)} -m pip install --upgrade pip setuptools wheel`;
+  publish(job, true);
+
+  if (!fs.existsSync(venvPy)) {
+    job.step = `${path.basename(bin)} -m venv ${setupPaths.venvDir(userDataPath)}`;
+    publish(job, true);
+    logLine(job, job.step);
+    const created = await runCommand(job, bin, [...(isLauncher ? ["-3"] : []), "-m", "venv", setupPaths.venvDir(userDataPath)], {
+      timeoutMs: 5 * 60_000,
+    });
+    tapOutput(job, created.output);
+    if (!created.ok || !fs.existsSync(venvPy)) {
+      logLine(job, `venv завершился с кодом ${created.code}`);
+      return { method: "pip", ok: false, error: "Не удалось создать Python venv (нужен модуль venv/ensurepip)" };
+    }
+  }
+
+  job.step = "venv: pip install --upgrade pip setuptools wheel";
   publish(job, true);
   logLine(job, job.step);
-  const result = await runCommand(job, bin, args, { timeoutMs: 15 * 60_000 });
+  const result = await runCommand(job, venvPy, ["-m", "pip", "install", "--upgrade", "pip", "setuptools", "wheel"], {
+    timeoutMs: 15 * 60_000,
+  });
   tapOutput(job, result.output);
   logLine(job, `pip завершился с кодом ${result.code}`);
   return { method: "pip", ok: result.ok, error: result.ok ? null : `pip завершился с кодом ${result.code}` };
