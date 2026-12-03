@@ -24,7 +24,7 @@ on:
         default: ""
         type: string
       notes:
-        description: "Что нового (одной строкой, можно пусто)"
+        description: "Что нового: «Добавлено: - … Исправлено: - …» или \\n для переноса; файл .github/release-notes/v<версия>.md важнее"
         required: false
         default: ""
         type: string
@@ -148,6 +148,13 @@ jobs:
           test -f out/latest-linux.yml
           ls out/*.exe out/*.AppImage
 
+      - uses: actions/checkout@v4
+        with:
+          path: src
+          sparse-checkout: |
+            scripts/release-notes.mjs
+            .github/release-notes
+
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -155,10 +162,11 @@ jobs:
           NOTES: ${{ inputs.notes }}
           PRERELEASE: ${{ inputs.prerelease }}
         run: |
+          BODY="$(cd src && node scripts/release-notes.mjs "$VERSION")"
           {
             echo "## ComposeVC v$VERSION"
             echo
-            if [ -n "$NOTES" ]; then echo "$NOTES"; echo; fi
+            if [ -n "$BODY" ]; then echo "$BODY"; echo; fi
             echo "**Windows** — \`ComposeVC-Setup-$VERSION-x64.exe\`"
             echo "**Linux** — \`ComposeVC-$VERSION-x86_64.AppImage\` (\`chmod +x\` и запуск)"
             echo
