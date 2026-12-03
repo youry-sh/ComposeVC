@@ -43,6 +43,7 @@ module.exports = {
   MAX_DIG_MINUTES: p01.MAX_DIG_MINUTES,
   DEFAULT_DIG_MINUTES: p01.DEFAULT_DIG_MINUTES,
   clampDigMinutes: p01.clampDigMinutes,
+  formatDigDuration: p01.formatDigDuration,
   rootOf: p01.rootOf,
   ensureLayout: p01.ensureLayout,
   readSettings: p02.readSettings,

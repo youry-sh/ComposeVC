@@ -6,6 +6,7 @@ import SkillScoutBar, { type SkillScoutView } from "../ui/SkillScoutBar";
 import MemoryDigBar, { type MemoryDigView } from "../ui/MemoryDigBar";
 import ComposerLevers from "../ui/ComposerLevers";
 import SkillMentionMenu, { type SkillMentionOption } from "../ui/SkillMentionMenu";
+import { formatDigDuration } from "../ui/digDuration";
 import MiniAgentRail from "../../mini-agents/MiniAgentRail";
 import {
   Archive,
@@ -2273,7 +2274,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
               <BrainCircuit className="w-3.5 h-3.5" />
             </span>
             <span className="chat-send-confirm-text">
-              <b>Память вкл · {pendingSendMemory.minutes} мин</b>
+              <b>Память вкл · {formatDigDuration(pendingSendMemory.minutes)}</b>
               <span>уходи, когда решишь — Отправить, или Отклонить</span>
             </span>
             <span className="flex-1" />

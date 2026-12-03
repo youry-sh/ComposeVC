@@ -27,7 +27,7 @@ function buildDigSection(report, minutes) {
     ? `${report.stats.queries} searches, ${report.stats.reads} reads, ${report.stats.notes} findings`
     : "";
   return [
-    `MEMORY DIG BRIEFING (reference only) — before this turn the memory digger searched the shared global memory and every past chat for ${minutes} min${searched ? ` (${searched})` : ""}. Below is WHAT IT FOUND about past work:`,
+    `MEMORY DIG BRIEFING (reference only) — before this turn the memory digger searched the shared global memory and every past chat for ${store.formatDigDuration(minutes)}${searched ? ` (${searched})` : ""}. Below is WHAT IT FOUND about past work:`,
     "<<<MEMORY FOUND",
     briefing,
     "MEMORY FOUND>>>",

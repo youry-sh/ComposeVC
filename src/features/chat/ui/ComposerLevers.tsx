@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import { BrainCircuit, Layers, ShieldCheck, Sparkles } from "lucide-react";
 import "./composerLevers.css";
+import { formatDigDuration, parseDigDuration } from "./digDuration";
 
 type Props = {
   memoryEnabled: boolean;
   onToggleMemory: () => void;
-  /** This chat's own memory search time, minutes. */
+  /** This chat's own memory search time, minutes (fractions = seconds). */
   memoryMinutes: number;
   onChangeMemoryMinutes?: (minutes: number) => void;
   /** Ask before sending while the memory lever is on (this panel only). */
@@ -23,11 +24,6 @@ type Props = {
 };
 
 const formatK = (tokens: number) => `${Math.round(tokens / 1000)}k`;
-
-const parseMinutes = (raw: string) => {
-  const value = Number(raw.replace(",", ".").replace(/[^\d.]/g, ""));
-  return Number.isFinite(value) && value > 0 ? value : null;
-};
 
 const parseTokens = (raw: string) => {
   const text = raw.trim().toLowerCase().replace(",", ".").replace(/\s+/g, "");
@@ -138,7 +134,7 @@ const ComposerLevers: React.FC<Props> = ({
           className="cvl-icon"
           onClick={onToggleMemory}
           aria-pressed={memoryEnabled}
-          title={memoryEnabled ? `Память: вкл · ${memoryMinutes} мин поиска перед ответом` : "Память: выкл — включить поиск в общей памяти перед ответом"}
+          title={memoryEnabled ? `Память: вкл · ${formatDigDuration(memoryMinutes)} поиска перед ответом` : "Память: выкл — включить поиск в общей памяти перед ответом"}
           disabled={disabled}
         >
           <BrainCircuit className="w-3.5 h-3.5" />
@@ -146,7 +142,7 @@ const ComposerLevers: React.FC<Props> = ({
         </button>
         {(onChangeMemoryMinutes || onToggleConfirmOnMemory) && (
           <button type="button" className="cvl-val" onClick={() => toggleOpen("memory")} title="Настроить память" aria-expanded={open === "memory"}>
-            {memoryMinutes}м
+            {formatDigDuration(memoryMinutes)}
           </button>
         )}
         {open === "memory" && (
@@ -156,16 +152,16 @@ const ComposerLevers: React.FC<Props> = ({
               Память
               <span className={`cvl-state${memoryEnabled ? " is-on" : ""}`}>{memoryEnabled ? "вкл" : "выкл"}</span>
             </div>
-            <div className="cvl-pop-hint">Перед ответом ищет в общей памяти всех чатов столько минут:</div>
+            <div className="cvl-pop-hint">Перед ответом ищет в общей памяти всех чатов столько времени (секунды или минуты):</div>
             {onChangeMemoryMinutes && (
               <ValueField
                 value={memoryMinutes}
-                display={String}
-                parse={parseMinutes}
+                display={formatDigDuration}
+                parse={parseDigDuration}
                 onCommit={onChangeMemoryMinutes}
-                label="Минуты поиска в памяти"
-                suffix="мин"
-                presets={[1, 2, 5, 10]}
+                label="Время поиска в памяти: 30с, 2м, 1м 30с"
+                suffix=""
+                presets={[0.25, 0.5, 1, 2, 5, 10]}
               />
             )}
             {onToggleConfirmOnMemory && (

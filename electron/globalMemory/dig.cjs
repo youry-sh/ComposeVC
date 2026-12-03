@@ -108,7 +108,7 @@ const DIG_TOOLS = [
 function systemPrompt(minutes) {
   return [
     "You are the MEMORY DIGGER of ComposeVC. You do not talk to the user and never change anything.",
-    `You have exactly ${minutes} minute(s) of wall-clock time. The clock is your ONLY limit: dig CONTINUOUSLY until it runs out. Never declare yourself done early — when one line of inquiry is exhausted, open another.`,
+    `You have exactly ${store.formatDigDuration(minutes)} of wall-clock time. The clock is your ONLY limit: dig CONTINUOUSLY until it runs out. Never declare yourself done early — when one line of inquiry is exhausted, open another.`,
     "Your source: the shared global memory (journal of past actions, mistakes, fixes, decisions, lessons, preferences, topics, previous digests) and the raw transcripts of every past chat.",
     "Your client: the main agent, which will work on the LATEST task in the conversation below. Collect everything from memory that will help it do that task right the first time.",
     "METHOD:\n" +

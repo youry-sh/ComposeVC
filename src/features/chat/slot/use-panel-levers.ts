@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { clampDigMinutes } from "../ui/digDuration";
 
 /**
  * Per-panel levers of a chat slot, persisted in localStorage by slot id:
@@ -17,12 +18,12 @@ export function usePanelLevers(slotId: string) {
   });
   const memoryLeverRef = useRef(memoryLever);
   memoryLeverRef.current = memoryLever;
-  /** This panel's own dig timer (minutes), default 1. Persisted per panel. */
+  /** This panel's own dig timer (minutes, fractions = seconds), default 1. Persisted per panel. */
   const memoryMinutesKey = `composevc.memoryMinutes.${slotId}`;
   const [memoryMinutes, setMemoryMinutes] = useState<number>(() => {
     try {
       const saved = Number(window.localStorage.getItem(memoryMinutesKey));
-      return Number.isFinite(saved) && saved > 0 ? saved : 1;
+      return Number.isFinite(saved) && saved > 0 ? clampDigMinutes(saved) : 1;
     } catch {
       return 1;
     }
@@ -31,7 +32,7 @@ export function usePanelLevers(slotId: string) {
   memoryMinutesRef.current = memoryMinutes;
   const changeMemoryMinutes = useCallback(
     (minutes: number) => {
-      const next = Math.min(60, Math.max(0.5, Math.round(minutes * 2) / 2));
+      const next = clampDigMinutes(minutes);
       setMemoryMinutes(next);
       try {
         window.localStorage.setItem(memoryMinutesKey, String(next));

@@ -13,7 +13,8 @@ const DEFAULT_SETTINGS = Object.freeze({ digMinutes: 1, modelId: "", autoJournal
 
 const DEFAULT_DIG_MINUTES = 1;
 
-const MIN_DIG_MINUTES = 0.5;
+/** 10 seconds — the dig timer is set in seconds or minutes. */
+const MIN_DIG_MINUTES = 10 / 60;
 
 const MAX_DIG_MINUTES = 60;
 
@@ -109,10 +110,20 @@ function ensureLayout(userDataPath) {
 
 // ── settings ──────────────────────────────────────────────────────────────
 
-/** Per-chat dig duration (minutes): 0.5–60 in half-minute steps, default 1. */
+/** Per-chat dig duration in minutes (fractions = seconds): 10 s – 60 min, whole seconds, default 1. */
 function clampDigMinutes(value) {
   const minutes = Number(value);
   if (!Number.isFinite(minutes) || minutes <= 0) return DEFAULT_DIG_MINUTES;
-  return Math.min(MAX_DIG_MINUTES, Math.max(MIN_DIG_MINUTES, Math.round(minutes * 2) / 2));
+  const seconds = Math.round(Math.min(MAX_DIG_MINUTES, Math.max(MIN_DIG_MINUTES, minutes)) * 60);
+  return seconds / 60;
 }
-module.exports = { ROOT_FOLDER, SETTINGS_FILE, INDEX_DIR, INDEX_VERSION, DEFAULT_SETTINGS, DEFAULT_DIG_MINUTES, MIN_DIG_MINUTES, MAX_DIG_MINUTES, KINDS, CHUNK_BYTES, BLOOM_MIN_BITS, BLOOM_MAX_BITS, BLOOM_K, GREP_PAGE, MAX_LINE_CHARS, CHAT_SNIPPET_RADIUS, READ_PAGE_LINES, CHAT_READ_CHARS, MAP_PAGE, rootOf, historyRootOf, toPosix, README, ensureLayout, clampDigMinutes };
+
+/** "45 s", "2 min", "1 min 30 s" — for prompts and logs. */
+function formatDigDuration(minutes) {
+  const total = Math.round(clampDigMinutes(minutes) * 60);
+  const m = Math.floor(total / 60);
+  const s = total % 60;
+  if (!m) return `${s} s`;
+  return s ? `${m} min ${s} s` : `${m} min`;
+}
+module.exports = { ROOT_FOLDER, SETTINGS_FILE, INDEX_DIR, INDEX_VERSION, DEFAULT_SETTINGS, DEFAULT_DIG_MINUTES, MIN_DIG_MINUTES, MAX_DIG_MINUTES, KINDS, CHUNK_BYTES, BLOOM_MIN_BITS, BLOOM_MAX_BITS, BLOOM_K, GREP_PAGE, MAX_LINE_CHARS, CHAT_SNIPPET_RADIUS, READ_PAGE_LINES, CHAT_READ_CHARS, MAP_PAGE, rootOf, historyRootOf, toPosix, README, ensureLayout, clampDigMinutes, formatDigDuration };

@@ -1,14 +1,12 @@
 const { fs, path, crypto } = require("./00-requires.cjs");
-const { MAX_DIG_MINUTES, MIN_DIG_MINUTES, DEFAULT_SETTINGS, rootOf, SETTINGS_FILE, ensureLayout } = require("./root-folder.cjs");
+const { DEFAULT_SETTINGS, rootOf, SETTINGS_FILE, ensureLayout, clampDigMinutes } = require("./root-folder.cjs");
 
 
 function normalizeSettings(raw) {
   const src = raw && typeof raw === "object" ? raw : {};
   const minutes = Number(src.digMinutes);
   return {
-    digMinutes: Number.isFinite(minutes)
-      ? Math.min(MAX_DIG_MINUTES, Math.max(MIN_DIG_MINUTES, Math.round(minutes * 2) / 2))
-      : DEFAULT_SETTINGS.digMinutes,
+    digMinutes: Number.isFinite(minutes) ? clampDigMinutes(minutes) : DEFAULT_SETTINGS.digMinutes,
     modelId: typeof src.modelId === "string" ? src.modelId.trim() : "",
     autoJournal: src.autoJournal !== false,
     confirmOnMemory: src.confirmOnMemory === true,
