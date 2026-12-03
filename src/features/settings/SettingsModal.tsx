@@ -54,7 +54,6 @@ import {
 } from "../../utils/mouseSnippets";
 import ChatMonoScroll from "../chat/ui/ChatMonoScroll";
 import SetupSettings from "./SetupSettings";
-import DevInspectorSettings from "../devinspector/DevInspectorSettings";
 import { IcoDownload } from "../../app/titlebar/topIcons";
 import { SettingsModal } from "./modal/settings-modal";
 export default SettingsModal;

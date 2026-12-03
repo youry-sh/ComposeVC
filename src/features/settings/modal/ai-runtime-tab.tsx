@@ -35,7 +35,6 @@ import {
 } from "lucide-react";
 import { AppLanguage, languageNames, Translation } from "../../../app/i18n";
 import { ProviderConfig, TokenCountingMode, ParallelSearchMode, WebSearchConfig, WebSearchTestResult, GlobalMemorySettings, GlobalMemoryStats } from "../../../types";
-import DevInspectorSettings from "../../devinspector/DevInspectorSettings";
 import { SettingsSwitch } from "./field";
 import { ModelSelect } from "./model-select";
 import type { ModelChoice } from "./model-choice";
@@ -200,12 +199,6 @@ const AiRuntimeTab: React.FC<{
                 ))}
               </div>
             </div>
-
-            <DevInspectorSettings
-              providers={draft.providers}
-              models={draft.models}
-              chatModelId={draft.selectedModelId}
-            />
 
             <div className="settings-card">
               <div className="settings-card-title">{labels.notifications}</div>
