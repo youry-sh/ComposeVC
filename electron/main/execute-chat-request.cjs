@@ -17,7 +17,11 @@ async function executeChatRequest(event, request, overrides = {}) {
   const modelId = overrides.modelId || request.modelId;
   let model = config.models.find((item) => item.id === modelId);
   if (!model) {
-    throw new Error("Selected model not found");
+    throw new Error(
+      config.models.length
+        ? "Selected model not found"
+        : "No models connected yet: add a provider and a model in Settings → Models"
+    );
   }
 
   const providerId = overrides.providerId || model.providerId;

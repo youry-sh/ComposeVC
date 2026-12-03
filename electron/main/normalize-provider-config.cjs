@@ -31,10 +31,9 @@ function normalizeProviderConfig(config, { keepEmptyNames = false } = {}) {
             contextLimit: p05.normalizeContextLimit(model.contextLimit || model.context_limit, aiRuntime.maxContextTokens),
           }))
       : [];
-    if (providers.length === 0) return p03.defaultProviderConfig;
     const selectedModelId = models.some((model) => model.id === config.selectedModelId)
       ? config.selectedModelId
-      : models[0]?.id;
+      : models[0]?.id || "";
     return {
       providers,
       models,
@@ -70,9 +69,9 @@ function normalizeProviderConfig(config, { keepEmptyNames = false } = {}) {
   }
 
   return {
-    providers: providers.length ? providers : p03.defaultProviderConfig.providers,
-    models: models.length ? models : p03.defaultProviderConfig.models,
-    selectedModelId: config.selectedModelId || config.selected_model_id || models[0]?.id || p03.defaultProviderConfig.selectedModelId,
+    providers,
+    models,
+    selectedModelId: config.selectedModelId || config.selected_model_id || models[0]?.id || "",
     tokenCountingMode: p04.normalizeTokenCountingMode(config.tokenCountingMode || config.token_counting_mode),
     aiRuntime,
   };

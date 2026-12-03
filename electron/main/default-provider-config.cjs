@@ -3,21 +3,12 @@ const p01 = require("./app-root-path.cjs");
 const p07 = require("./normalize-provider-config.cjs");
 
 
+/** A fresh install has no providers and no models until the user connects one. */
 const defaultProviderConfig = {
   tokenCountingMode: "provider",
-  providers: [
-    {
-      id: "openai",
-      name: "OpenAI",
-      type: "openai",
-      baseUrl: "https://api.openai.com/v1",
-      apiKey: "",
-    },
-  ],
-  models: [
-    { id: "gpt-4o", name: "gpt-4o", providerId: "openai", contextLimit: p01.MAX_MODEL_CONTEXT_TOKENS },
-  ],
-  selectedModelId: "gpt-4o",
+  providers: [],
+  models: [],
+  selectedModelId: "",
   aiRuntime: {
     agentCompletionNotifications: true,
     maxContextTokens: p01.DEFAULT_MAX_CONTEXT_TOKENS,
@@ -47,7 +38,7 @@ async function readProviderConfig() {
     return p07.normalizeProviderConfig(defaultProviderConfig);
   }
   try {
-    return p07.normalizeProviderConfig(JSON.parse(raw));
+    return p07.normalizeProviderConfig(dropSeededPlaceholder(JSON.parse(raw)));
   } catch {
     // Unreadable file: keep it aside instead of silently replacing the user's setup.
     await fs.promises.copyFile(configPath, `${configPath}.broken-${Date.now()}`).catch(() => {});
@@ -57,6 +48,23 @@ async function readProviderConfig() {
       return p07.normalizeProviderConfig(defaultProviderConfig);
     }
   }
+}
+
+
+/**
+ * Older builds seeded an untouched "OpenAI / gpt-4o" stub without a key. Read it
+ * as "nothing connected" so those installs show no fake provider either.
+ */
+function dropSeededPlaceholder(config) {
+  const providers = Array.isArray(config && config.providers) ? config.providers : null;
+  const models = Array.isArray(config && config.models) ? config.models : null;
+  if (!providers || !models || providers.length !== 1 || models.length !== 1) return config;
+  const [provider] = providers;
+  const [model] = models;
+  const seeded =
+    provider && provider.id === "openai" && provider.name === "OpenAI" && !provider.apiKey && !provider.api_key &&
+    model && model.id === "gpt-4o" && model.providerId === "openai" && (model.name || "gpt-4o") === "gpt-4o";
+  return seeded ? { ...config, providers: [], models: [], selectedModelId: "" } : config;
 }
 
 

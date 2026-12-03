@@ -73,10 +73,6 @@ const uid = (): string => `${Date.now()}-${Math.random().toString(16).slice(2)}`
 
 const MAX_MODEL_CONTEXT_TOKENS = 256000;
 
-const OPENAI_BASE_URL = "https://api.openai.com/v1";
-
-const OPENAI_MODEL = "gpt-4o";
-
 /* Theme primary accent token */
 const PRIMARY = "var(--accent)";
 
@@ -130,5 +126,5 @@ class SettingsBoundary extends Component<{ children: ReactNode; labels?: Transla
     );
   }
 }
-export { keyboardShortcuts, transition, uid, MAX_MODEL_CONTEXT_TOKENS, OPENAI_BASE_URL, OPENAI_MODEL, PRIMARY, fsmReducer, SettingsBoundary };
+export { keyboardShortcuts, transition, uid, MAX_MODEL_CONTEXT_TOKENS, PRIMARY, fsmReducer, SettingsBoundary };
 export type { SaveStatus, NavTab, FsmState, FsmAction };
