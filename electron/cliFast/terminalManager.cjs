@@ -9,6 +9,7 @@ const { BrowserWindow } = require("electron");
 const { ensureLinuxBrowserHelper } = require("./linuxBrowser.cjs");
 const { CLI_AGENTS_CATALOG } = require("./agentsCatalog.cjs");
 const { appTelemetry } = require("../system/appTelemetry.cjs");
+const { killPty } = require("./ptyKill.cjs");
 
 let pty = null;
 try {
@@ -1082,7 +1083,7 @@ class CliFastTerminalManager {
     if (!sess) return;
     this.sessions.delete(id);
     try {
-      sess.proc.kill();
+      killPty(sess.proc);
     } catch {
       /* ignore */
     }
