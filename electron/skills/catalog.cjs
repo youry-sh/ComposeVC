@@ -22,6 +22,7 @@
  */
 
 const crypto = require("crypto");
+const { searchDocs, skillDoc } = require("./search.cjs");
 
 /**
  * Agent catalog: at most `LIMITS.agentSkills` skills and `LIMITS.sectionChars`
@@ -83,34 +84,6 @@ function flattenInlineText(value, maxChars = 0) {
   const clipped =
     maxChars > 0 && flat.length > maxChars ? `${flat.slice(0, maxChars - 1).trimEnd()}…` : flat;
   return clipped.replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
-
-/** Lower-cased query tokens (2+ chars) used for relevance scoring. */
-function queryTokens(query) {
-  return [
-    ...new Set(
-      String(query || "")
-        .toLowerCase()
-        .split(/[^\p{L}\p{N}]+/u)
-        .filter((token) => token.length >= 2)
-    ),
-  ];
-}
-
-/**
- * Relevance score of one record: name hit 3, else slug hit 2, description hit 1.
- * A token scores at most 3 for name+slug (the name match wins) plus 1 for the
- * description, which is exactly the behaviour of the old system catalog.
- */
-function scoreRecordForQuery(record, tokens) {
-  if (!tokens.length) return 0;
-  let score = 0;
-  for (const token of tokens) {
-    if (record.searchName.includes(token)) score += 3;
-    else if (record.searchSlug.includes(token)) score += 2;
-    if (record.searchDescription.includes(token)) score += 1;
-  }
-  return score;
 }
 
 function positiveInteger(value, fallback) {
@@ -182,9 +155,7 @@ function collectRecords(snapshot, descriptionChars = MAX_DESCRIPTION_CHARS) {
       enabled: raw.enabled !== false,
       valid: raw.valid !== false,
       line: catalogLine(slug, name, description),
-      searchName: String(raw.name == null ? "" : raw.name).toLowerCase(),
-      searchSlug: slug.toLowerCase(),
-      searchDescription: String(raw.description == null ? "" : raw.description).toLowerCase(),
+      doc: skillDoc(raw),
     });
   }
   return records;
@@ -294,8 +265,13 @@ function buildSkillsCatalog(snapshot, opts) {
       .slice()
       .sort((a, b) => agentIndex.get(a.slug) - agentIndex.get(b.slug));
   } else {
-    const tokens = queryTokens(options.query);
-    ordered = sortByRelevance(candidates.map((record) => ({ record, score: scoreRecordForQuery(record, tokens) }))).map(
+    // Ranked by the shared skill search engine (BM25F + stemming + RU→EN
+    // bridge + prefix/typo tolerance); non-matching skills keep name order.
+    const query = typeof options.query === "string" ? options.query : "";
+    const scores = new Map(
+      query.trim() ? searchDocs(candidates.map((record) => record.doc), query).map((hit) => [hit.id, hit.score]) : []
+    );
+    ordered = sortByRelevance(candidates.map((record) => ({ record, score: scores.get(record.slug) || 0 }))).map(
       (entry) => entry.record
     );
   }

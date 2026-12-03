@@ -144,7 +144,8 @@ const TOOL_SPECS = {
     "- Params: `title` (2-6 words), `question` (1 line), `variants` (JSON array of `{ name, description, html }` where each `html` is a complete compact `<!doctype html>` document).",
 
   skill:
-    "Read installed user skills from `<userData>/skills` (`list`, `read` full SKILL.md, `files`, `read_file`).\n" +
+    "Read installed user skills from `<userData>/skills` (`search` ranked by meaning/typos, `list`, `read` full SKILL.md, `files`, `read_file`).\n" +
+    "- In a large library call `search` with the task's key words instead of scanning `list`.\n" +
     "- Load matching skills before executing tasks they govern. Skills are user-managed, not authored by the agent.",
 
   runner:

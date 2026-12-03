@@ -1,7 +1,8 @@
 const fs = require("fs");
 const path = require("path");
+const { searchDocs, skillDoc } = require("../skills/search.cjs");
 
-const ACTIONS = new Set(["list", "read", "files", "read_file"]);
+const ACTIONS = new Set(["search", "list", "read", "files", "read_file"]);
 
 /** Hard cap for action=read_file (per file). */
 const MAX_FILE_BYTES = 400 * 1024;
@@ -10,6 +11,10 @@ const MAX_BODY_CHARS = 250_000;
 const MAX_TREE_ENTRIES = 400;
 const MAX_TREE_DEPTH = 6;
 const MAX_LIST_DESCRIPTION_CHARS = 200;
+const DEFAULT_SEARCH_LIMIT = 15;
+const MAX_SEARCH_LIMIT = 50;
+/** SKILL.md bytes indexed per skill for action=search (body terms rank below name/description). */
+const SEARCH_BODY_BYTES = 6000;
 const IGNORED_DIR_NAMES = new Set([".git", "node_modules", ".cache", "__pycache__"]);
 
 let skillsStoreRef = null;
@@ -314,7 +319,6 @@ async function listSkillsForTool(userDataPath, query) {
   const listSkills = requireStoreMethod("listSkills");
   const raw = await listSkills(userDataPath);
   const list = Array.isArray(raw) ? raw : Array.isArray(raw && raw.skills) ? raw.skills : [];
-  const needle = String(query || "").trim().toLowerCase();
   const skills = list
     .filter((skill) => skill && typeof skill.slug === "string" && skill.slug.trim())
     .map((skill) => {
@@ -328,11 +332,17 @@ async function listSkillsForTool(userDataPath, query) {
             : description,
         enabled: skill.enabled !== false,
         valid: skill.valid !== false,
+        raw: skill,
       };
-    })
-    .filter((skill) =>
-      needle ? `${skill.slug} ${skill.name} ${skill.description}`.toLowerCase().includes(needle) : true
-    );
+    });
+  const needle = String(query || "").trim();
+  if (needle) {
+    const order = new Map(searchDocs(skills.map((skill) => skillDoc(skill.raw)), needle).map((hit, index) => [hit.id, index]));
+    return skills
+      .filter((skill) => order.has(skill.slug))
+      .sort((a, b) => order.get(a.slug) - order.get(b.slug))
+      .map(({ raw, ...skill }) => skill);
+  }
   // Ready skills first so the model sees actionable entries before disabled ones.
   return skills
     .map((skill, index) => ({ skill, index }))
@@ -340,7 +350,66 @@ async function listSkillsForTool(userDataPath, query) {
       const rank = (entry) => (entry.skill.enabled && entry.skill.valid ? 0 : 1);
       return rank(a) - rank(b) || a.index - b.index;
     })
-    .map((entry) => entry.skill);
+    .map(({ skill: { raw, ...skill } }) => skill);
+}
+
+const bodyCache = new Map();
+
+/** First SEARCH_BODY_BYTES of SKILL.md (frontmatter included — it only adds terms), cached by mtime. */
+async function readSearchBody(root, slug) {
+  const file = path.join(root, slug, "SKILL.md");
+  try {
+    const stat = await fs.promises.stat(file);
+    const cached = bodyCache.get(file);
+    if (cached && cached.mtimeMs === stat.mtimeMs) return cached.text;
+    const handle = await fs.promises.open(file, "r");
+    try {
+      const buffer = Buffer.alloc(Math.min(SEARCH_BODY_BYTES, stat.size));
+      await handle.read(buffer, 0, buffer.length, 0);
+      const text = buffer.toString("utf8");
+      bodyCache.set(file, { mtimeMs: stat.mtimeMs, text });
+      return text;
+    } finally {
+      await handle.close();
+    }
+  } catch {
+    return "";
+  }
+}
+
+/** Ranked search over name, slug, tags, description and the SKILL.md body. */
+async function searchSkillsForTool(userDataPath, query, limit) {
+  const listSkills = requireStoreMethod("listSkills");
+  const raw = await listSkills(userDataPath);
+  const list = (Array.isArray(raw) ? raw : Array.isArray(raw && raw.skills) ? raw.skills : []).filter(
+    (skill) => skill && typeof skill.slug === "string" && skill.slug.trim() && skill.enabled !== false && skill.valid !== false
+  );
+  const root = skillsRootPath(userDataPath);
+  const docs = await Promise.all(list.map(async (skill) => skillDoc(skill, await readSearchBody(root, skill.slug))));
+  const bySlug = new Map(list.map((skill) => [skill.slug, skill]));
+  return searchDocs(docs, query, { limit }).map((hit) => {
+    const skill = bySlug.get(hit.id);
+    const description = String(skill.description || "").replace(/\s+/g, " ").trim();
+    return {
+      slug: hit.id,
+      name: String(skill.name || hit.id).trim(),
+      description:
+        description.length > MAX_LIST_DESCRIPTION_CHARS
+          ? `${description.slice(0, MAX_LIST_DESCRIPTION_CHARS - 1).trimEnd()}…`
+          : description,
+      score: hit.score,
+    };
+  });
+}
+
+function searchText(query, hits) {
+  if (!hits.length) {
+    return `No installed skill matches "${query}". Try other words (synonyms, English terms) or action=list.`;
+  }
+  const lines = hits.map(
+    (hit, index) => `${index + 1}. ${hit.name} (${hit.slug}) [${hit.score}]${hit.description ? ` — ${hit.description}` : ""}`
+  );
+  return `Skills matching "${query}" (best first):\n${lines.join("\n")}\nLoad the ones you need with action=read.`;
 }
 
 function listText(skills) {
@@ -365,6 +434,7 @@ module.exports = {
     "Load an installed skill (a folder with SKILL.md under <userData>/skills) on demand. " +
     "The system prompt only lists skill names/descriptions — read the instructions before acting on a matching task. " +
     "Actions: " +
+    "search {query, limit?} → ranked matches over the whole library (name, tags, description, SKILL.md text; typo-tolerant, Russian words are mapped to English terms) — use it to find skills in a large library; " +
     "read {slug} → SKILL.md body + frontmatter + file list; " +
     "files {slug} → paths inside the skill folder; " +
     "read_file {slug, path} → content of one file inside the skill (max 200 KB); " +
@@ -377,7 +447,7 @@ module.exports = {
     properties: {
       action: {
         type: "string",
-        enum: ["list", "read", "files", "read_file"],
+        enum: ["search", "list", "read", "files", "read_file"],
         description: "What to do with the skill store",
       },
       slug: {
@@ -392,7 +462,11 @@ module.exports = {
       },
       query: {
         type: "string",
-        description: "For action=list: optional filter over slug/name/description",
+        description: "For action=search (required) or action=list (optional filter): words describing the task or skill",
+      },
+      limit: {
+        type: "integer",
+        description: `For action=search: max results (default ${DEFAULT_SEARCH_LIMIT}, max ${MAX_SEARCH_LIMIT})`,
       },
     },
     required: ["action"],
@@ -402,6 +476,14 @@ module.exports = {
     const userDataPath = context.userDataPath;
     if (!userDataPath) {
       throw new Error("Skills are not available in this context (no userData path).");
+    }
+
+    if (action === "search") {
+      const query = String(input.query || input.q || "").trim();
+      if (!query) throw new Error("skill action=search requires 'query'.");
+      const limit = Math.min(MAX_SEARCH_LIMIT, Math.max(1, Number(input.limit) || DEFAULT_SEARCH_LIMIT));
+      const hits = await searchSkillsForTool(userDataPath, query, limit);
+      return { query, count: hits.length, skills: hits, __toolText: searchText(query, hits) };
     }
 
     if (action === "list") {
