@@ -27,12 +27,6 @@ export interface ParsedAttachedFile {
   truncated: boolean;
 }
 
-/** A skill pulled into the turn with `@slug` in the composer. */
-export interface ParsedSkillMention {
-  slug: string;
-  name: string;
-}
-
 /** What `skills:mention` answers for one skill. */
 export interface SkillMentionPayload {
   slug: string;
@@ -378,7 +372,7 @@ export function buildSkillContextBlock(skills: SkillMentionPayload[]): string {
     .join("\n\n");
 }
 
-const SKILL_CONTEXT_RE = /<skill-context\b([^>]*)>[\s\S]*?<\/skill-context>/g;
+const SKILL_CONTEXT_RE = /<skill-context\b[^>]*>[\s\S]*?<\/skill-context>/g;
 
 const ATTACHED_FILE_RE = /<attached-file\b([^>]*)>[\s\S]*?<\/attached-file>/g;
 
@@ -395,23 +389,19 @@ export function splitAttachedFiles(content: string): {
   /** Content without attachment blocks — what the bubble shows. */
   displayText: string;
   files: ParsedAttachedFile[];
-  /** Skills attached with `@slug`. */
-  skills: ParsedSkillMention[];
   /** Raw blocks, so a queued edit can put them back unchanged. */
   attachmentsBlock: string;
 } {
   const source = content || "";
   // Fast path: most user turns have no attachments — leave them byte-identical.
   if (!source.includes("<attached-file") && !source.includes("<skill-context")) {
-    return { displayText: source, files: [], skills: [], attachmentsBlock: "" };
+    return { displayText: source, files: [], attachmentsBlock: "" };
   }
   const files: ParsedAttachedFile[] = [];
-  const skills: ParsedSkillMention[] = [];
   const blocks: string[] = [];
   const displayText = source
-    .replace(SKILL_CONTEXT_RE, (match, rawAttrs: string) => {
-      const attrs = parseAttrs(rawAttrs);
-      skills.push({ slug: attrs.slug || "skill", name: attrs.name || attrs.slug || "skill" });
+    // `@skill` context stays in the turn for the model but is not shown.
+    .replace(SKILL_CONTEXT_RE, (match) => {
       blocks.push(match);
       return "";
     })
@@ -428,5 +418,5 @@ export function splitAttachedFiles(content: string): {
     })
     .replace(/\n{3,}/g, "\n\n")
     .trim();
-  return { displayText, files, skills, attachmentsBlock: blocks.join("\n\n") };
+  return { displayText, files, attachmentsBlock: blocks.join("\n\n") };
 }

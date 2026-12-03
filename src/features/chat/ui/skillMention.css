@@ -1,99 +1,98 @@
-/* `@skill` completion — same popover/rows as the model picker, IDE density. */
+/* `@skill` suggest widget — full composer width, flat IDE list (VS Code-like rows). */
 .skill-mention-menu {
-  left: 8px;
-  right: auto;
-  width: min(440px, calc(100% - 16px));
-  max-width: min(440px, 92vw);
-  padding: 4px;
+  left: -1px;
+  right: -1px;
+  bottom: calc(100% + 4px);
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  border-radius: 2px;
+  padding: 0;
 }
 .skill-mention-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 4px 8px 6px;
+  height: 24px;
+  padding: 0 10px;
   font-size: 10px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-500);
   border-bottom: 1px solid var(--border);
-  margin-bottom: 4px;
 }
 .skill-mention-keys {
   text-transform: none;
   letter-spacing: 0;
-  color: var(--ink-400);
-  font-variant-numeric: tabular-nums;
+  color: var(--ink-500);
+  font-family: var(--terminal-font, ui-monospace, monospace);
 }
 .skill-mention-list {
-  max-height: 280px;
+  max-height: 264px;
   overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
+  padding: 2px 0;
 }
-.skill-mention-item {
-  padding: 6px 8px;
-  border-radius: 6px;
-  align-items: flex-start;
+.skill-mention-menu .skill-mention-item {
+  height: 26px;
+  padding: 0 10px;
+  gap: 8px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 2px 0 0 transparent;
+}
+.skill-mention-menu .skill-mention-item.is-active {
+  border: 0;
+  background: var(--active-bg);
+  box-shadow: inset 2px 0 0 var(--accent);
 }
 .skill-mention-icon {
   width: 13px;
   height: 13px;
-  margin-top: 2px;
   flex-shrink: 0;
   color: var(--ink-500);
 }
 .skill-mention-item.is-active .skill-mention-icon {
   color: var(--accent);
 }
+.skill-mention-name {
+  flex-shrink: 0;
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--ink-950);
+}
 .skill-mention-slug {
-  margin-left: 6px;
-  font-weight: 400;
+  flex-shrink: 0;
   font-family: var(--terminal-font, ui-monospace, monospace);
   font-size: 11px;
   color: var(--ink-500);
 }
 .skill-mention-desc {
-  white-space: nowrap;
+  flex: 1 1 auto;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-variant-numeric: normal;
+  white-space: nowrap;
+  text-align: right;
+  font-size: 11px;
+  color: var(--ink-500);
+}
+.skill-mention-item.is-active .skill-mention-desc {
+  color: var(--ink-700);
 }
 .skill-mention-hit {
   background: transparent;
-  color: var(--ink-950);
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-underline-offset: 2px;
+  color: var(--accent);
+  font-weight: 600;
 }
 .skill-mention-empty {
-  padding: 10px 8px;
-  font-size: 12px;
-  color: var(--ink-500);
-}
-
-/* Skills attached to a sent message — flat chips like the file chips. */
-.chat-skill-chips {
+  height: 28px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-.chat-skill-chip {
-  display: inline-flex;
   align-items: center;
-  gap: 5px;
-  height: 22px;
-  padding: 0 7px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--hover-bg);
-  color: var(--ink-700);
-  font-size: 11px;
-  font-family: var(--terminal-font, ui-monospace, monospace);
-}
-.chat-skill-chip svg {
-  width: 12px;
-  height: 12px;
+  padding: 0 10px;
+  font-size: 12px;
   color: var(--ink-500);
 }

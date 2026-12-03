@@ -18,7 +18,7 @@ interface SkillMentionMenuProps {
   labels: { title: string; empty: string; hint: string };
 }
 
-/** Highlights the characters of `text` that start a word matching the typed query. */
+/** Highlights the first occurrence of the typed query in `text`. */
 function highlight(text: string, query: string) {
   const needle = query.trim().toLowerCase();
   if (!needle) return text;
@@ -34,8 +34,8 @@ function highlight(text: string, query: string) {
 }
 
 /**
- * IDE-style `@skill` completion list above the composer: same popover, rows and
- * active state as the model picker, keyboard-driven from the textarea.
+ * IDE suggest widget for `@skill`: spans the composer, one flat row per skill
+ * (name · @slug · description), keyboard-driven from the textarea.
  */
 const SkillMentionMenu: React.FC<SkillMentionMenuProps> = ({
   query,
@@ -79,15 +79,9 @@ const SkillMentionMenu: React.FC<SkillMentionMenuProps> = ({
               onMouseEnter={() => onHover(index)}
             >
               <BookOpen className="skill-mention-icon" />
-              <span className="model-picker-item-main">
-                <span className="model-picker-item-name">
-                  {highlight(option.name, query)}
-                  {option.name !== option.slug ? (
-                    <span className="skill-mention-slug">@{highlight(option.slug, query)}</span>
-                  ) : null}
-                </span>
-                {option.description ? <span className="model-picker-item-meta skill-mention-desc">{option.description}</span> : null}
-              </span>
+              <span className="skill-mention-name">{highlight(option.name, query)}</span>
+              {option.name !== option.slug ? <span className="skill-mention-slug">@{highlight(option.slug, query)}</span> : null}
+              {option.description ? <span className="skill-mention-desc">{option.description}</span> : null}
             </button>
           ))
         )}

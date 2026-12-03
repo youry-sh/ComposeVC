@@ -1867,12 +1867,10 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
           // transcript so retry / later turns still give the model the content.
           const parsedAttachments = isUser ? splitAttachedFiles(msg.content || "") : null;
           const attachedFiles = parsedAttachments?.files || [];
-          const attachedSkills = parsedAttachments?.skills || [];
           const displayContent = parsedAttachments ? parsedAttachments.displayText : msg.content;
           const hasBody =
             Boolean(displayContent?.trim()) ||
             attachedFiles.length > 0 ||
-            attachedSkills.length > 0 ||
             (isUser && Boolean(msg.images?.length));
           // Short answers keep their stats on the same row as the copy button.
           const inlineStats =
@@ -1916,15 +1914,6 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
                       size="md"
                       onOpen={(index) => setLightbox({ images: msg.images || [], index })}
                     />
-                  </div>
-                )}
-                {attachedSkills.length > 0 && (
-                  <div className="mb-2 chat-skill-chips">
-                    {attachedSkills.map((skill) => (
-                      <span key={skill.slug} className="chat-skill-chip" title={skill.name}>
-                        <BookOpen />@{skill.slug}
-                      </span>
-                    ))}
                   </div>
                 )}
                 {attachedFiles.length > 0 && (
@@ -2322,6 +2311,22 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
         <BackgroundTasks sessionId={activeSessionId} />
         <WorkTimer sessionId={activeSessionId} />
         <div className="chat-composer-shell">
+          {/* `@skill` list spans the whole composer, like an IDE suggest widget. */}
+          {mention ? (
+            <SkillMentionMenu
+              query={mention.query}
+              options={mentionOptions}
+              activeIndex={mentionIndex}
+              loading={mentionLoading}
+              onHover={setMentionIndex}
+              onPick={pickMention}
+              labels={{
+                title: labels.skillMentionTitle || "Skills",
+                empty: labels.skillMentionEmpty || "No matching skills",
+                hint: labels.skillMentionHint || "↑↓ · Enter · Esc",
+              }}
+            />
+          ) : null}
           {composerTopSlot}
           {(pendingFiles.length > 0 || pendingImages.length > 0) && (
             <div className="chat-attach-tray">
@@ -2344,21 +2349,6 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
           {/* The field and its ghost continuation share one positioned box, so the
               ghost stays glued to the caret no matter what sits above it. */}
           <div className="relative min-w-0 chat-composer-field">
-            {mention ? (
-              <SkillMentionMenu
-                query={mention.query}
-                options={mentionOptions}
-                activeIndex={mentionIndex}
-                loading={mentionLoading}
-                onHover={setMentionIndex}
-                onPick={pickMention}
-                labels={{
-                  title: labels.skillMentionTitle || "Skills",
-                  empty: labels.skillMentionEmpty || "No matching skills",
-                  hint: labels.skillMentionHint || "↑↓ · Enter · Esc",
-                }}
-              />
-            ) : null}
             <textarea
               ref={inputRef}
               value={input}
