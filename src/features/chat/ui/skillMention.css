@@ -1,0 +1,99 @@
+/* `@skill` completion — same popover/rows as the model picker, IDE density. */
+.skill-mention-menu {
+  left: 8px;
+  right: auto;
+  width: min(440px, calc(100% - 16px));
+  max-width: min(440px, 92vw);
+  padding: 4px;
+}
+.skill-mention-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px 6px;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+.skill-mention-keys {
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink-400);
+  font-variant-numeric: tabular-nums;
+}
+.skill-mention-list {
+  max-height: 280px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.skill-mention-item {
+  padding: 6px 8px;
+  border-radius: 6px;
+  align-items: flex-start;
+}
+.skill-mention-icon {
+  width: 13px;
+  height: 13px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  color: var(--ink-500);
+}
+.skill-mention-item.is-active .skill-mention-icon {
+  color: var(--accent);
+}
+.skill-mention-slug {
+  margin-left: 6px;
+  font-weight: 400;
+  font-family: var(--terminal-font, ui-monospace, monospace);
+  font-size: 11px;
+  color: var(--ink-500);
+}
+.skill-mention-desc {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: normal;
+}
+.skill-mention-hit {
+  background: transparent;
+  color: var(--ink-950);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 2px;
+}
+.skill-mention-empty {
+  padding: 10px 8px;
+  font-size: 12px;
+  color: var(--ink-500);
+}
+
+/* Skills attached to a sent message — flat chips like the file chips. */
+.chat-skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.chat-skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--hover-bg);
+  color: var(--ink-700);
+  font-size: 11px;
+  font-family: var(--terminal-font, ui-monospace, monospace);
+}
+.chat-skill-chip svg {
+  width: 12px;
+  height: 12px;
+  color: var(--ink-500);
+}

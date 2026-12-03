@@ -390,6 +390,9 @@ const App: React.FC = () => {
   const chatPanelLabels = {
     chat: t.chat,
     askAnything: t.askAnything,
+    skillMentionTitle: t.skillMentionTitle,
+    skillMentionEmpty: t.skillMentionEmpty,
+    skillMentionHint: t.skillMentionHint,
     noConversationYet: t.noConversationYet,
     askAnythingToStart: t.askAnythingToStart,
     send: t.send,

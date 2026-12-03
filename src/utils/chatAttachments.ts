@@ -27,6 +27,21 @@ export interface ParsedAttachedFile {
   truncated: boolean;
 }
 
+/** A skill pulled into the turn with `@slug` in the composer. */
+export interface ParsedSkillMention {
+  slug: string;
+  name: string;
+}
+
+/** What `skills:mention` answers for one skill. */
+export interface SkillMentionPayload {
+  slug: string;
+  name?: string;
+  root?: string;
+  markdown?: string;
+  files?: string[];
+}
+
 export const CHAT_FILE_MAX_FILES = 8;
 export const CHAT_FILE_MAX_BYTES = 4 * 1024 * 1024;
 /** Per-file inline cap — roughly 20k tokens. */
@@ -340,6 +355,31 @@ export function buildAttachedFilesBlock(files: ChatFileAttachment[]): string {
     .join("\n\n");
 }
 
+/**
+ * Serialize `@skill` mentions into the block appended to the user turn: the
+ * full SKILL.md plus the folder's file list, so the model has the skill in
+ * context and can open its sub-files with the `skill` tool.
+ */
+export function buildSkillContextBlock(skills: SkillMentionPayload[]): string {
+  if (!Array.isArray(skills) || !skills.length) return "";
+  return skills
+    .filter((skill) => !!skill && typeof skill.markdown === "string")
+    .map((skill) => {
+      const attrs = [`slug="${escapeAttr(skill.slug)}"`, `name="${escapeAttr(skill.name || skill.slug)}"`];
+      if (skill.root) attrs.push(`root="${escapeAttr(skill.root)}"`);
+      const files = (skill.files || []).length
+        ? `\n\nFiles in this skill (open with the skill tool: action=read_file, slug=${skill.slug}, path=<file>):\n${(skill.files || [])
+            .map((file) => `- ${file}`)
+            .join("\n")}`
+        : "";
+      const body = `${skill.markdown || ""}${files}`.split("</skill-context>").join("<\\/skill-context>");
+      return `<skill-context ${attrs.join(" ")}>\nThe user attached this skill to the message: follow its instructions for this task.\n\n${body}\n</skill-context>`;
+    })
+    .join("\n\n");
+}
+
+const SKILL_CONTEXT_RE = /<skill-context\b([^>]*)>[\s\S]*?<\/skill-context>/g;
+
 const ATTACHED_FILE_RE = /<attached-file\b([^>]*)>[\s\S]*?<\/attached-file>/g;
 
 function parseAttrs(raw: string): Record<string, string> {
@@ -355,17 +395,26 @@ export function splitAttachedFiles(content: string): {
   /** Content without attachment blocks — what the bubble shows. */
   displayText: string;
   files: ParsedAttachedFile[];
+  /** Skills attached with `@slug`. */
+  skills: ParsedSkillMention[];
   /** Raw blocks, so a queued edit can put them back unchanged. */
   attachmentsBlock: string;
 } {
   const source = content || "";
   // Fast path: most user turns have no attachments — leave them byte-identical.
-  if (!source.includes("<attached-file")) {
-    return { displayText: source, files: [], attachmentsBlock: "" };
+  if (!source.includes("<attached-file") && !source.includes("<skill-context")) {
+    return { displayText: source, files: [], skills: [], attachmentsBlock: "" };
   }
   const files: ParsedAttachedFile[] = [];
+  const skills: ParsedSkillMention[] = [];
   const blocks: string[] = [];
   const displayText = source
+    .replace(SKILL_CONTEXT_RE, (match, rawAttrs: string) => {
+      const attrs = parseAttrs(rawAttrs);
+      skills.push({ slug: attrs.slug || "skill", name: attrs.name || attrs.slug || "skill" });
+      blocks.push(match);
+      return "";
+    })
     .replace(ATTACHED_FILE_RE, (match, rawAttrs: string) => {
       const attrs = parseAttrs(rawAttrs);
       files.push({
@@ -379,5 +428,5 @@ export function splitAttachedFiles(content: string): {
     })
     .replace(/\n{3,}/g, "\n\n")
     .trim();
-  return { displayText, files, attachmentsBlock: blocks.join("\n\n") };
+  return { displayText, files, skills, attachmentsBlock: blocks.join("\n\n") };
 }

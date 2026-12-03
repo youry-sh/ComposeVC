@@ -44,6 +44,8 @@ const CHANNELS = [
   "skills:openFolder",
   "skills:gitCheck",
   "skills:scout",
+  "skills:search",
+  "skills:mention",
 ];
 
 

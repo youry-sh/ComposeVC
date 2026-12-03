@@ -199,6 +199,8 @@ contextBridge.exposeInMainWorld("lopster", {
   skillsOpenFolder: (slug) => ipcRenderer.invoke("skills:openFolder", slug || ""),
   skillsGitCheck: () => ipcRenderer.invoke("skills:gitCheck"),
   skillsScout: (input) => ipcRenderer.invoke("skills:scout", input || {}),
+  skillsSearch: (input) => ipcRenderer.invoke("skills:search", skillsObjectArg(input)),
+  skillsMention: (input) => ipcRenderer.invoke("skills:mention", skillsObjectArg(input)),
   readGlobalMemorySettings: () => ipcRenderer.invoke("globalMemory:readSettings"),
   writeGlobalMemorySettings: (patch) => ipcRenderer.invoke("globalMemory:writeSettings", patch || {}),
   globalMemoryStats: () => ipcRenderer.invoke("globalMemory:stats"),

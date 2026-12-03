@@ -3,6 +3,10 @@ const { PROGRESS_CHANNEL, pickString, SCOUT_MAX_CHUNK, SCOUT_DEFAULT_CHUNK, SCOU
 const { contractCode, envelopeFromError, errorEnvelope, okEnvelope, describeError } = require("./contract-codes.cjs");
 const { buildAgentCatalogCounter, asEnvelope, readOnlyRefusalFromMeta, isInside, trashRootFor, makeTrashJobId } = require("./as-envelope.cjs");
 const { readSkillContentHash, invalidatePromptCache } = require("./invalidate-prompt-cache.cjs");
+const search = require("../search.cjs");
+
+/** `skills:mention` — files listed per mentioned skill. */
+const MENTION_MAX_FILES = 200;
 
 
 function createSkillsService(options = {}) {
@@ -322,6 +326,30 @@ function createSkillsService(options = {}) {
     return problems;
   }
 
+  /** Relative file list of a skill folder (no symlinks, bounded). */
+  function listMentionFiles(dir) {
+    const out = [];
+    const walk = (current, rel, depth) => {
+      if (out.length >= MENTION_MAX_FILES || depth > 6) return;
+      let entries = [];
+      try {
+        entries = fs.readdirSync(current, { withFileTypes: true });
+      } catch {
+        return;
+      }
+      entries.sort((a, b) => a.name.localeCompare(b.name));
+      for (const entry of entries) {
+        if (out.length >= MENTION_MAX_FILES) return;
+        if (entry.name === ".git" || entry.name === "node_modules") continue;
+        const childRel = rel ? `${rel}/${entry.name}` : entry.name;
+        if (entry.isDirectory()) walk(path.join(current, entry.name), childRel, depth + 1);
+        else if (entry.isFile()) out.push(childRel);
+      }
+    };
+    walk(dir, "", 0);
+    return out;
+  }
+
   function register() {
     if (registered) dispose();
 
@@ -454,6 +482,72 @@ function createSkillsService(options = {}) {
         return { ok: true, slug, tree };
       } catch (error) {
         return failResult(error);
+      }
+    });
+
+    /**
+     * `skills:search({query, limit})` — the composer's `@skill` picker. Ranked by
+     * the shared search engine; an empty query lists ready skills by name.
+     */
+    ipcMain.handle("skills:search", (_event, first) => {
+      try {
+        const object = asObject(first) || {};
+        const query = pickString(object.query);
+        const limit = Math.min(200, Math.max(1, Number(object.limit) || 50));
+        const ready = (store.getSnapshot(userDataPath()).skills || []).filter(
+          (skill) => skill && skill.slug && skill.enabled !== false && skill.valid !== false
+        );
+        const bySlug = new Map(ready.map((skill) => [skill.slug, skill]));
+        const ordered = query.trim()
+          ? search.searchDocs(ready.map((skill) => search.skillDoc(skill)), query, { limit }).map((hit) => bySlug.get(hit.id))
+          : ready
+              .slice()
+              .sort((a, b) => String(a.name || a.slug).localeCompare(String(b.name || b.slug)))
+              .slice(0, limit);
+        return {
+          ok: true,
+          results: ordered.map((skill) => ({
+            slug: skill.slug,
+            name: String(skill.name || skill.slug),
+            description: String(skill.description || "").replace(/\s+/g, " ").trim(),
+          })),
+        };
+      } catch (error) {
+        return { ok: false, results: [], ...failResult(error) };
+      }
+    });
+
+    /**
+     * `skills:mention({slugs})` — the blocks a `@skill` mention puts into the
+     * user turn: full SKILL.md plus the folder's file list, so the model has the
+     * skill in context without a tool call.
+     */
+    ipcMain.handle("skills:mention", (_event, first) => {
+      try {
+        const object = asObject(first) || {};
+        const slugs = [...new Set((Array.isArray(object.slugs) ? object.slugs : []).map((slug) => pickString(slug)))]
+          .filter(Boolean)
+          .slice(0, 8);
+        const userData = userDataPath();
+        const root = store.skillsRoot(userData);
+        const skills = [];
+        for (const slug of slugs) {
+          try {
+            const detail = store.getSkill(userData, slug);
+            skills.push({
+              slug: detail.slug,
+              name: String((detail.summary && detail.summary.name) || detail.slug),
+              root: path.join(root, detail.slug),
+              markdown: String(detail.markdown || ""),
+              files: listMentionFiles(path.join(root, detail.slug)),
+            });
+          } catch (error) {
+            skills.push({ slug, error: describeError(error) });
+          }
+        }
+        return { ok: true, skills };
+      } catch (error) {
+        return { ok: false, skills: [], ...failResult(error) };
       }
     });
 

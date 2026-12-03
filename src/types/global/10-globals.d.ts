@@ -31,6 +31,25 @@ skillsScout: (input: {
         error?: { code?: string; message?: string };
       }>;
 
+skillsSearch: (input: { query?: string; limit?: number }) => Promise<{
+        ok: boolean;
+        results: { slug: string; name: string; description: string }[];
+        error?: { code?: string; message?: string };
+      }>;
+
+skillsMention: (input: { slugs: string[] }) => Promise<{
+        ok: boolean;
+        skills: {
+          slug: string;
+          name?: string;
+          root?: string;
+          markdown?: string;
+          files?: string[];
+          error?: unknown;
+        }[];
+        error?: { code?: string; message?: string };
+      }>;
+
 onSkillsProgress: (callback: (event: SkillsProgressEvent) => void) => () => void;
 
 devInspectSettingsGet: () => Promise<DevInspectSettingsResult>;

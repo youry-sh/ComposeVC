@@ -137,6 +137,9 @@ interface ChatPanelProps {
   labels: {
     chat: string;
     askAnything: string;
+    skillMentionTitle?: string;
+    skillMentionEmpty?: string;
+    skillMentionHint?: string;
     noConversationYet?: string;
     askAnythingToStart?: string;
     send: string;

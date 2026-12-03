@@ -5,6 +5,7 @@ import SubagentBar from "../ui/SubagentBar";
 import SkillScoutBar, { type SkillScoutView } from "../ui/SkillScoutBar";
 import MemoryDigBar, { type MemoryDigView } from "../ui/MemoryDigBar";
 import ComposerLevers from "../ui/ComposerLevers";
+import SkillMentionMenu, { type SkillMentionOption } from "../ui/SkillMentionMenu";
 import MiniAgentRail from "../../mini-agents/MiniAgentRail";
 import {
   Archive,
@@ -85,6 +86,7 @@ import {
   CHAT_FILE_MAX_TOTAL_CHARS,
   ChatFileAttachment,
   buildAttachedFilesBlock,
+  buildSkillContextBlock,
   chatFileKind,
   decodeTextBuffer,
   formatFileSize,
@@ -322,6 +324,12 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
   const [hint, setHint] = useState<{ text: string; caret: number; draft: string } | null>(null);
   /** Caret offset the suggestion belongs to (kept in sync with the textarea). */
   const [caretPos, setCaretPos] = useState(0);
+  /** `@skill` completion: offset of the `@` and the text typed after it. */
+  const [mention, setMention] = useState<{ start: number; query: string } | null>(null);
+  const [mentionOptions, setMentionOptions] = useState<SkillMentionOption[]>([]);
+  const [mentionIndex, setMentionIndex] = useState(0);
+  const [mentionLoading, setMentionLoading] = useState(false);
+  const mentionSeqRef = useRef(0);
   const hintTimerRef = useRef<number | null>(null);
   const hintSeqRef = useRef(0);
   const hintOverlayRef = useRef<HTMLDivElement>(null);
@@ -1162,13 +1170,92 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
     [addPendingImages, applyPendingFiles, flashAttachNotice]
   );
 
+  /** Open/refresh the `@skill` list when the caret sits right after `@word`. */
+  const updateMention = (value: string, caret: number) => {
+    const match = /(^|\s)@([^\s@]*)$/u.exec(value.slice(0, caret));
+    if (!match) {
+      setMention(null);
+      return;
+    }
+    const query = match[2];
+    setMention((current) =>
+      current && current.start === caret - query.length - 1 && current.query === query
+        ? current
+        : { start: caret - query.length - 1, query }
+    );
+  };
+
+  useEffect(() => {
+    if (!mention) {
+      setMentionOptions([]);
+      setMentionLoading(false);
+      return;
+    }
+    const search = window.lopster?.skillsSearch;
+    if (typeof search !== "function") return;
+    const seq = ++mentionSeqRef.current;
+    setMentionLoading(true);
+    const timer = window.setTimeout(() => {
+      search({ query: mention.query, limit: 40 })
+        .then((answer) => {
+          if (seq !== mentionSeqRef.current) return;
+          setMentionOptions(answer && answer.ok ? answer.results : []);
+          setMentionIndex(0);
+        })
+        .catch(() => {
+          if (seq === mentionSeqRef.current) setMentionOptions([]);
+        })
+        .finally(() => {
+          if (seq === mentionSeqRef.current) setMentionLoading(false);
+        });
+    }, 40);
+    return () => window.clearTimeout(timer);
+  }, [mention]);
+
+  /** Replace the typed `@query` with `@slug ` and keep typing after it. */
+  const pickMention = (option: SkillMentionOption) => {
+    if (!mention) return;
+    const el = inputRef.current;
+    const caret = el?.selectionStart ?? mention.start + 1 + mention.query.length;
+    const insert = `@${option.slug} `;
+    const next = input.slice(0, mention.start) + insert + input.slice(caret);
+    const nextCaret = mention.start + insert.length;
+    setInput(next);
+    setCaretPos(nextCaret);
+    setMention(null);
+    setHint(null);
+    window.dispatchEvent(new CustomEvent("composevc-draft", { detail: { text: next } }));
+    requestAnimationFrame(() => {
+      const field = inputRef.current;
+      if (!field) return;
+      field.focus();
+      field.setSelectionRange(nextCaret, nextCaret);
+    });
+  };
+
+  /** Full SKILL.md + file list of every installed skill mentioned as `@slug`. */
+  const buildMentionedSkillsBlock = async (text: string): Promise<string> => {
+    const slugs = [...new Set([...text.matchAll(/(?:^|\s)@([A-Za-z0-9][A-Za-z0-9._-]*)/g)].map((m) => m[1]))];
+    const load = window.lopster?.skillsMention;
+    if (!slugs.length || typeof load !== "function") return "";
+    try {
+      const answer = await load({ slugs });
+      const found = (answer?.skills || []).filter((skill) => !skill.error && typeof skill.markdown === "string");
+      return buildSkillContextBlock(found);
+    } catch {
+      return "";
+    }
+  };
+
   /** Shared send path — used by the composer button and by auto-send inserts. */
-  const sendContent = (raw: string, images?: ChatImageAttachment[]) => {
+  const sendContent = async (raw: string, images?: ChatImageAttachment[]) => {
     const text = raw.trim();
     const filesBlock = buildAttachedFilesBlock(pendingFiles);
+    if (!text && !filesBlock && !images?.length) return;
+    setMention(null);
+    const skillsBlock = await buildMentionedSkillsBlock(text);
     // Attachments travel inside the user turn, so queue/retry/history all keep them.
-    const content = [text, filesBlock].filter(Boolean).join("\n\n");
-    if (!content && !images?.length) return;
+    const content = [text, skillsBlock, filesBlock].filter(Boolean).join("\n\n");
     if (text) {
       pushInputHistory(text);
     }
@@ -1212,7 +1299,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
   autoSendRef.current = autoSendContent;
 
   const handleSend = () => {
-    sendContent(input, pendingImages.length ? [...pendingImages] : undefined);
+    void sendContent(input, pendingImages.length ? [...pendingImages] : undefined);
   };
 
   // The shell gives a request back (rejected) or takes it away (sent): mirror it
@@ -1308,6 +1395,27 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
+    // `@skill` list owns the arrows, Enter/Tab and Escape while it is open.
+    if (mention && !e.ctrlKey && !e.altKey && !e.metaKey) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setMention(null);
+        return;
+      }
+      if (mentionOptions.length > 0) {
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          const step = e.key === "ArrowDown" ? 1 : -1;
+          setMentionIndex((index) => (index + step + mentionOptions.length) % mentionOptions.length);
+          return;
+        }
+        if ((e.key === "Enter" || e.key === "Tab") && !e.shiftKey) {
+          e.preventDefault();
+          pickMention(mentionOptions[Math.min(mentionIndex, mentionOptions.length - 1)]);
+          return;
+        }
+      }
+    }
     // Ghost suggestion: Tab inserts it, Escape dismisses it. Everything else
     // (typing, arrows, Enter) leaves the hint to be regenerated normally.
     if (hintVisible) {
@@ -1759,10 +1867,12 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
           // transcript so retry / later turns still give the model the content.
           const parsedAttachments = isUser ? splitAttachedFiles(msg.content || "") : null;
           const attachedFiles = parsedAttachments?.files || [];
+          const attachedSkills = parsedAttachments?.skills || [];
           const displayContent = parsedAttachments ? parsedAttachments.displayText : msg.content;
           const hasBody =
             Boolean(displayContent?.trim()) ||
             attachedFiles.length > 0 ||
+            attachedSkills.length > 0 ||
             (isUser && Boolean(msg.images?.length));
           // Short answers keep their stats on the same row as the copy button.
           const inlineStats =
@@ -1806,6 +1916,15 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
                       size="md"
                       onOpen={(index) => setLightbox({ images: msg.images || [], index })}
                     />
+                  </div>
+                )}
+                {attachedSkills.length > 0 && (
+                  <div className="mb-2 chat-skill-chips">
+                    {attachedSkills.map((skill) => (
+                      <span key={skill.slug} className="chat-skill-chip" title={skill.name}>
+                        <BookOpen />@{skill.slug}
+                      </span>
+                    ))}
                   </div>
                 )}
                 {attachedFiles.length > 0 && (
@@ -2225,14 +2344,31 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
           {/* The field and its ghost continuation share one positioned box, so the
               ghost stays glued to the caret no matter what sits above it. */}
           <div className="relative min-w-0 chat-composer-field">
+            {mention ? (
+              <SkillMentionMenu
+                query={mention.query}
+                options={mentionOptions}
+                activeIndex={mentionIndex}
+                loading={mentionLoading}
+                onHover={setMentionIndex}
+                onPick={pickMention}
+                labels={{
+                  title: labels.skillMentionTitle || "Skills",
+                  empty: labels.skillMentionEmpty || "No matching skills",
+                  hint: labels.skillMentionHint || "↑↓ · Enter · Esc",
+                }}
+              />
+            ) : null}
             <textarea
               ref={inputRef}
               value={input}
               onChange={(e) => {
                 const value = e.target.value;
+                const caret = e.target.selectionStart ?? value.length;
                 setInput(value);
-                setCaretPos(e.target.selectionStart ?? value.length);
+                setCaretPos(caret);
                 setHint(null);
+                updateMention(value, caret);
                 window.dispatchEvent(new CustomEvent("composevc-draft", { detail: { text: value } }));
               }}
               onSelect={(e) => {
@@ -2240,10 +2376,18 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
                 const caret = el.selectionStart ?? 0;
                 setCaretPos(caret);
                 // A real selection has no single insertion point — drop the ghost.
-                if (el.selectionStart !== el.selectionEnd) setHint(null);
+                if (el.selectionStart !== el.selectionEnd) {
+                  setHint(null);
+                  setMention(null);
+                } else {
+                  updateMention(el.value, caret);
+                }
               }}
               onScroll={syncHintOverlay}
-              onBlur={() => setHint(null)}
+              onBlur={() => {
+                setHint(null);
+                setMention(null);
+              }}
               onKeyDown={handleKeyDown}
               onPaste={handlePasteImages}
               placeholder={labels.askAnything}
