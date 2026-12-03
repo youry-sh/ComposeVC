@@ -9,7 +9,7 @@ const { BrowserWindow } = require("electron");
 const { ensureLinuxBrowserHelper } = require("./linuxBrowser.cjs");
 const { CLI_AGENTS_CATALOG } = require("./agentsCatalog.cjs");
 const { appTelemetry } = require("../system/appTelemetry.cjs");
-const { killPty } = require("./ptyKill.cjs");
+const { guardConsoleListFork } = require("./ptyKill.cjs");
 
 let pty = null;
 try {
@@ -883,6 +883,7 @@ class CliFastTerminalManager {
           env,
           useConpty: process.platform === "win32",
         });
+        guardConsoleListFork(proc);
 
         const session = { proc, isPty: true, pid: proc.pid || 0, cols: safeCols, rows: safeRows };
         this.sessions.set(id, session);
@@ -1083,7 +1084,7 @@ class CliFastTerminalManager {
     if (!sess) return;
     this.sessions.delete(id);
     try {
-      killPty(sess.proc);
+      sess.proc.kill();
     } catch {
       /* ignore */
     }

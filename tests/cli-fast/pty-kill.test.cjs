@@ -4,50 +4,56 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
 
-const { killPty } = require(path.join(__dirname, "../../electron/cliFast/ptyKill.cjs"));
+const { guardConsoleListFork } = require(path.join(__dirname, "../../electron/cliFast/ptyKill.cjs"));
 
-function fakeProc(ready = true) {
-  const proc = { _isReady: ready, killedWith: [], kill() { this.killedWith.push(process.env.ELECTRON_RUN_AS_NODE); } };
-  return proc;
+function fakeProc() {
+  const forks = [];
+  const agent = {
+    _innerPid: 4242,
+    _getConsoleProcessList() {
+      forks.push("fork");
+      return Promise.resolve([this._innerPid]);
+    },
+  };
+  return { proc: { _agent: agent }, forks };
 }
 
-test("windows: kill runs with ELECTRON_RUN_AS_NODE so the console-list fork is not a second app", () => {
-  delete process.env.ELECTRON_RUN_AS_NODE;
-  const proc = fakeProc();
-  killPty(proc, { platform: "win32" });
-  assert.deepEqual(proc.killedWith, ["1"]);
-  assert.equal("ELECTRON_RUN_AS_NODE" in process.env, false, "variable is removed again");
+function fakeSpawn(calls) {
+  return (cmd, args, opts) => {
+    calls.push({ cmd, args, opts });
+    return { on() {}, unref() {} };
+  };
+}
+
+test("windows: console list lookup never forks the app exe", async () => {
+  const { proc, forks } = fakeProc();
+  const calls = [];
+  guardConsoleListFork(proc, { platform: "win32", spawn: fakeSpawn(calls) });
+  const list = await proc._agent._getConsoleProcessList();
+  assert.deepEqual(forks, []);
+  assert.deepEqual(list, []);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].cmd, "taskkill");
+  assert.deepEqual(calls[0].args, ["/pid", "4242", "/T", "/F"]);
+  assert.equal(calls[0].opts.windowsHide, true);
 });
 
-test("windows: an existing ELECTRON_RUN_AS_NODE value is restored", () => {
-  process.env.ELECTRON_RUN_AS_NODE = "keep";
-  try {
-    killPty(fakeProc(), { platform: "win32" });
-    assert.equal(process.env.ELECTRON_RUN_AS_NODE, "keep");
-  } finally {
-    delete process.env.ELECTRON_RUN_AS_NODE;
-  }
+test("windows: a spawn failure does not break closing", async () => {
+  const { proc } = fakeProc();
+  guardConsoleListFork(proc, {
+    platform: "win32",
+    spawn: () => {
+      throw new Error("ENOENT");
+    },
+  });
+  assert.deepEqual(await proc._agent._getConsoleProcessList(), []);
 });
 
-test("windows: the variable is restored even when kill throws", () => {
-  const proc = { kill() { throw new Error("boom"); } };
-  assert.throws(() => killPty(proc, { platform: "win32" }), /boom/);
-  assert.equal("ELECTRON_RUN_AS_NODE" in process.env, false);
-});
-
-test("windows: a terminal that is not ready is killed under the guard once ready", async () => {
-  const proc = fakeProc(false);
-  killPty(proc, { platform: "win32" });
-  assert.deepEqual(proc.killedWith, []);
-  proc._isReady = true;
-  await new Promise((r) => setTimeout(r, 120));
-  assert.deepEqual(proc.killedWith, ["1"]);
-  assert.equal("ELECTRON_RUN_AS_NODE" in process.env, false);
-});
-
-test("other platforms: plain kill, environment untouched", () => {
-  const proc = fakeProc();
-  killPty(proc, { platform: "linux" });
-  assert.deepEqual(proc.killedWith, [undefined]);
-  killPty(null, { platform: "win32" });
+test("other platforms and non-pty processes are left untouched", async () => {
+  const { proc, forks } = fakeProc();
+  guardConsoleListFork(proc, { platform: "linux", spawn: fakeSpawn([]) });
+  await proc._agent._getConsoleProcessList();
+  assert.deepEqual(forks, ["fork"]);
+  guardConsoleListFork(null, { platform: "win32" });
+  guardConsoleListFork({}, { platform: "win32" });
 });

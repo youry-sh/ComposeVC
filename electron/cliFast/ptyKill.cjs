@@ -1,53 +1,40 @@
 "use strict";
 
 /**
- * Closing a terminal on Windows: node-pty's ConPTY kill() forks
- * `conpty_console_list_agent` with child_process.fork, which runs
- * process.execPath. In Electron that is the app's own exe, so without
- * ELECTRON_RUN_AS_NODE the fork starts a second ComposeVC window instead of a
- * Node helper. The fork happens synchronously inside kill(), so the variable
- * is set only for that call and restored right after.
+ * Closing a terminal on Windows: node-pty's ConPTY kill() asks
+ * `_getConsoleProcessList()`, which child_process.fork()s
+ * `conpty_console_list_agent` through process.execPath. In Electron that is the
+ * app's own exe, and the packaged build turns the RunAsNode fuse off, so the
+ * fork starts a second ComposeVC window instead of a Node helper.
  *
- * A terminal that is not ready yet queues kill() inside node-pty and would fork
- * later, outside this guard, so it is killed once it becomes ready.
+ * Right after spawn the agent's lookup is replaced: the shell's process tree is
+ * killed with taskkill (no window) and node-pty gets an empty list, so no fork
+ * ever happens — in dev and in the packaged exe, ready or not.
  */
 
-const READY_POLL_MS = 50;
-const READY_WAIT_MS = 10_000;
+const childProcess = require("child_process");
 
-function killWithNodeEnv(proc) {
-  const had = Object.prototype.hasOwnProperty.call(process.env, "ELECTRON_RUN_AS_NODE");
-  const previous = process.env.ELECTRON_RUN_AS_NODE;
-  process.env.ELECTRON_RUN_AS_NODE = "1";
+function killTree(pid, spawn) {
+  if (!pid) return;
   try {
-    proc.kill();
-  } finally {
-    if (had) process.env.ELECTRON_RUN_AS_NODE = previous;
-    else delete process.env.ELECTRON_RUN_AS_NODE;
+    const child = spawn("taskkill", ["/pid", String(pid), "/T", "/F"], {
+      windowsHide: true,
+      stdio: "ignore",
+    });
+    child.on?.("error", () => {});
+    child.unref?.();
+  } catch {
+    /* already gone */
   }
 }
 
-function killPty(proc, { platform = process.platform } = {}) {
-  if (!proc) return;
-  if (platform !== "win32") {
-    proc.kill();
-    return;
-  }
-  if (proc._isReady !== false) {
-    killWithNodeEnv(proc);
-    return;
-  }
-  const started = Date.now();
-  const timer = setInterval(() => {
-    if (proc._isReady === false && Date.now() - started < READY_WAIT_MS) return;
-    clearInterval(timer);
-    try {
-      killWithNodeEnv(proc);
-    } catch {
-      /* already gone */
-    }
-  }, READY_POLL_MS);
-  timer.unref?.();
+function guardConsoleListFork(proc, { platform = process.platform, spawn = childProcess.spawn } = {}) {
+  const agent = proc?._agent;
+  if (platform !== "win32" || !agent || typeof agent._getConsoleProcessList !== "function") return;
+  agent._getConsoleProcessList = () => {
+    killTree(agent._innerPid, spawn);
+    return Promise.resolve([]);
+  };
 }
 
-module.exports = { killPty };
+module.exports = { guardConsoleListFork };
