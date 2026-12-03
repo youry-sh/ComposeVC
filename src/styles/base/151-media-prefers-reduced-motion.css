@@ -1,5 +1,4 @@
 @media (prefers-reduced-motion: reduce) {
-  .memory-dig-bar, .memory-dig-bar.is-running .memory-dig-mark { animation: none; }
   .memory-dig-rail > span { transition: none; }
 }
 

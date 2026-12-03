@@ -1,75 +1,87 @@
-.skill-scout-spin {
+/* ══ Skill scout line above the composer ════════════════════════════════════
+   Same shape as the memory and sub-agent lines: no box, mono text, a 10px ring
+   while it runs, ✓ / ! when it ends, flat 2px buttons. */
+.skill-scout-bar {
+  margin-bottom: 8px;
+  padding: 7px 10px 6px;
+}
+.skill-scout-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.skill-scout-state {
   flex: none;
   width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 2px solid var(--ink-300);
-  border-top-color: var(--ink-950);
-  animation: subagent-spin .7s linear infinite;
+  display: inline-flex;
+  justify-content: center;
+  color: var(--live-ok);
+  font: 11px var(--live-mono);
 }
-.skill-scout-mark { flex: none; color: var(--ink-500); }
-.skill-scout-bar.is-error .skill-scout-mark { color: var(--status-err, #f87171); }
+.skill-scout-bar.is-error .skill-scout-state { color: var(--live-bad); }
+.skill-scout-spin {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  border-top-color: var(--live-run);
+  animation: memory-dig-spin 0.8s linear infinite;
+}
 .skill-scout-title {
   flex: none;
-  font-family: var(--terminal-font);
-  font-size: 12px;
-  letter-spacing: .02em;
-  color: var(--ink-900);
+  font: 12px var(--live-mono);
+  color: var(--ink-950);
 }
 .skill-scout-meta {
   flex: 1 1 auto;
   min-width: 0;
-  font-family: var(--terminal-font);
-  font-size: 11px;
-  letter-spacing: .02em;
-  color: var(--ink-500);
+  font: 11px var(--live-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-600);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.skill-scout-toggle,
-.skill-scout-dismiss {
+.skill-scout-bar.is-running .skill-scout-meta { color: var(--live-run); }
+.skill-scout-btn {
   flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 3px;
   height: 20px;
+  min-width: 20px;
+  padding: 0 6px;
   border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--surface);
+  border-radius: 2px;
+  background: transparent;
   color: var(--ink-700);
-  font-family: var(--terminal-font);
-  font-size: 11px;
-  padding: 0;
+  font: 10px var(--live-mono);
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
-  transition: border-color .12s ease, color .12s ease, background .12s ease;
+  transition: border-color 0.12s ease, color 0.12s ease, background 0.12s ease;
 }
-.skill-scout-toggle { gap: 3px; padding: 0 6px; }
-.skill-scout-dismiss { width: 20px; }
-.skill-scout-toggle:hover,
-.skill-scout-dismiss:hover { border-color: var(--border-strong); color: var(--ink-950); background: var(--hover-bg); }
-.skill-scout-toggle:focus-visible,
-.skill-scout-dismiss:focus-visible { outline: 1px solid var(--focus-ring); outline-offset: 1px; }
-.skill-scout-toggle-count { font-variant-numeric: tabular-nums; }
+.skill-scout-btn.is-icon { padding: 0; }
+.skill-scout-btn:hover { border-color: var(--border-strong); color: var(--ink-950); background: var(--hover-bg); }
+.skill-scout-btn:focus-visible { outline: 1px solid var(--focus-ring); outline-offset: 1px; }
 .skill-scout-list {
   max-height: 172px;
   min-height: 0;
+  margin-top: 6px;
   border-top: 1px solid var(--border);
-  background: var(--surface);
 }
 .skill-scout-row {
   display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  padding: 6px 14px 6px 11px;
-  border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 0 5px 20px;
+  font: 11px var(--live-mono);
 }
-.skill-scout-row:last-child { border-bottom: 0; }
 .skill-scout-index {
   flex: none;
   width: 18px;
-  padding-top: 1px;
-  font-family: var(--terminal-font);
   font-size: 10px;
   font-variant-numeric: tabular-nums;
   color: var(--ink-500);
@@ -79,34 +91,30 @@
   display: flex;
   gap: 8px;
   min-width: 0;
-  font-family: var(--terminal-font);
-  font-size: 12px;
-  letter-spacing: .01em;
   color: var(--ink-950);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .skill-scout-name {
-  min-width: 0;
   color: var(--ink-500);
-  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .skill-scout-why {
   margin-top: 1px;
-  font-size: 11px;
-  line-height: 1.45;
   color: var(--ink-600);
-  overflow-wrap: anywhere;
+  line-height: 1.45;
 }
 .skill-scout-error {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 0 11px 7px;
-  font-size: 11px;
-  color: var(--status-err, #f87171);
+  min-width: 0;
+  padding: 4px 0 0 20px;
+  font: 10.5px var(--live-mono);
+  color: var(--live-bad);
 }
 @media (prefers-reduced-motion: reduce) {
   .skill-scout-spin { animation: none; }
-  .skill-scout-bar { animation: none; }
 }

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { AlertTriangle, ChevronDown, ChevronRight, Search, X } from "lucide-react";
+import { AlertTriangle, ChevronDown, ChevronRight, X } from "lucide-react";
 import ChatMonoScroll from "./ChatMonoScroll";
 
 /** One skill the background scout selected for the current task. */
@@ -43,7 +43,7 @@ type Props = {
 };
 
 /**
- * Compact "skill scout" line above the composer, same pattern as SubagentBar:
+ * Compact "skill scout" line above the composer, same shape as the memory and sub-agent lines:
  * one quiet row while the scout reads the library chunk by chunk, then the
  * ordered list it handed to the agent (expanded on demand).
  *
@@ -59,6 +59,8 @@ const SkillScoutBar: React.FC<Props> = ({ scout, onDismiss }) => {
   const running = scout.phase !== "done" && scout.phase !== "error";
   const failed = scout.phase === "error" || (scout.phase === "done" && matched === 0 && Boolean(scout.error));
   const total = Number(scout.total) || 0;
+  // Only ready skills are scanned, so progress counts against them.
+  const scanTotal = Number(scout.available) || total;
   const scanned = Number(scout.scanned) || 0;
   const chunks = Number(scout.chunks) || 0;
 
@@ -66,8 +68,8 @@ const SkillScoutBar: React.FC<Props> = ({ scout, onDismiss }) => {
   if (running) {
     if (scout.phase === "select") {
       meta = `отбирает из ${Number(scout.candidates) || matched} кандидатов`;
-    } else if (scout.phase === "scan" && total > 0) {
-      meta = `читает ${Math.min(scanned, total)}/${total}${chunks > 1 ? ` · ${chunks} чанков` : ""}`;
+    } else if (scout.phase === "scan" && scanTotal > 0) {
+      meta = `читает ${Math.min(scanned, scanTotal)}/${scanTotal}${chunks > 1 ? ` · ${chunks} чанков` : ""}`;
     } else {
       meta = total > 0 ? `библиотека: ${total}` : "читает библиотеку…";
     }
@@ -92,13 +94,9 @@ const SkillScoutBar: React.FC<Props> = ({ scout, onDismiss }) => {
       title="Агент обязан прочитать каждый скилл из списка перед работой"
     >
       <div className="skill-scout-head">
-        {running ? (
-          <span className="skill-scout-spin" aria-hidden />
-        ) : failed ? (
-          <AlertTriangle size={12} strokeWidth={2} className="skill-scout-mark" aria-hidden />
-        ) : (
-          <Search size={12} strokeWidth={2} className="skill-scout-mark" aria-hidden />
-        )}
+        <span className="skill-scout-state" aria-hidden>
+          {running ? <span className="skill-scout-spin" /> : failed ? <AlertTriangle size={12} strokeWidth={2} /> : "✓"}
+        </span>
         <span className="skill-scout-title">Скаут скиллов</span>
         <span className="skill-scout-meta" title={metaTitle || undefined} role="status" aria-live="polite">
           {meta}
@@ -106,7 +104,7 @@ const SkillScoutBar: React.FC<Props> = ({ scout, onDismiss }) => {
         {skills.length > 0 && (
           <button
             type="button"
-            className="skill-scout-toggle"
+            className="skill-scout-btn"
             onClick={() => setExpanded((value) => !value)}
             aria-expanded={expanded}
             title={expanded ? "Свернуть список" : "Показать отобранные скиллы"}
@@ -116,13 +114,13 @@ const SkillScoutBar: React.FC<Props> = ({ scout, onDismiss }) => {
             ) : (
               <ChevronRight size={11} strokeWidth={2} aria-hidden />
             )}
-            <span className="skill-scout-toggle-count">{skills.length}</span>
+            <span>{skills.length}</span>
           </button>
         )}
         {onDismiss && !running && (
           <button
             type="button"
-            className="skill-scout-dismiss"
+            className="skill-scout-btn is-icon"
             onClick={onDismiss}
             title="Скрыть"
             aria-label="Скрыть скаут скиллов"

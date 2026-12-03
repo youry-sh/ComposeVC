@@ -75,17 +75,6 @@
 /* ══ Memory dig bar + memory lever (composer) ═══════════════════════════════
    The visible half of the per-chat «Память» lever: a clean countdown while the
    digger searches the global memory, then the briefing it handed the agent. */
-.memory-dig-bar {
-  margin-bottom: 8px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface-2);
-  overflow: hidden;
-  animation: thinking-label-swap .25s ease-out;
-}
-.memory-dig-bar.is-running { border-color: color-mix(in srgb, var(--accent) 34%, var(--border)); }
-.memory-dig-bar.is-done { border-color: color-mix(in srgb, var(--accent) 22%, var(--border)); }
-.memory-dig-bar.is-error { border-color: color-mix(in srgb, var(--status-err, #f87171) 32%, var(--border)); }
 .memory-dig-head {
   display: flex;
   align-items: center;
@@ -93,9 +82,6 @@
   min-width: 0;
   padding: 7px 8px 7px 11px;
 }
-.memory-dig-mark { flex: none; color: var(--accent); }
-.memory-dig-bar.is-running .memory-dig-mark { animation: memory-dig-pulse 1.2s ease-in-out infinite; }
-.memory-dig-bar.is-error .memory-dig-mark { color: var(--status-err, #f87171); }
 .memory-dig-title {
   flex: none;
   font-family: var(--terminal-font);

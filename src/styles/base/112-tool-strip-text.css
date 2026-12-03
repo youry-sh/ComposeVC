@@ -95,25 +95,3 @@
 @media (prefers-reduced-motion: reduce) {
   .subagent-bar-spin { animation: none; }
 }
-
-/* ══ Skill scout bar (above the composer) ═══════════════════════════════════
-   The visible half of the «Скиллы» lever: one quiet row while the background
-   scout reads the whole library chunk by chunk, then the ordered list it
-   handed to the agent. Same terminal language as the sub-agent bar. */
-.skill-scout-bar {
-  margin-bottom: 8px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface-2);
-  overflow: hidden;
-  animation: thinking-label-swap .25s ease-out;
-}
-.skill-scout-bar.is-done { border-color: color-mix(in srgb, var(--accent) 26%, var(--border)); }
-.skill-scout-bar.is-error { border-color: color-mix(in srgb, var(--status-err, #f87171) 32%, var(--border)); }
-.skill-scout-head {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-width: 0;
-  padding: 7px 8px 7px 11px;
-}

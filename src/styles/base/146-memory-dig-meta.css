@@ -55,7 +55,3 @@
   color: var(--ink-500);
   overflow-wrap: anywhere;
 }
-@keyframes memory-dig-pulse {
-  0%, 100% { opacity: .45; }
-  50% { opacity: 1; }
-}
