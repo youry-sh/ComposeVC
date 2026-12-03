@@ -412,54 +412,6 @@ async function executeChatRequest(event, request, overrides = {}) {
   };
 
   try {
-    // ── Background skill scout ──────────────────────────────────────────────
-    // The lever is the whole feature: when it is on, the scout reads the FULL
-    // installed library in chunks, receives the user's task, and only then does
-    // the main agent start. The agent waits for this await and must load every
-    // returned skill. Any scout failure degrades (never blocks the task).
-    if (skillScoutEnabled && !skillScoutSignal.aborted) {
-      try {
-        const userDataPath = app.getPath("userData");
-        const scoutSettings = skillScout.readScoutSettings(userDataPath);
-        const scoutModel = skillScout.resolveScoutModel(config, scoutSettings, model, provider);
-        const library = await skillsService.listLibrary();
-        const report = await skillScout.runSkillScout({
-          library: Array.isArray(library?.skills) ? library.skills : [],
-          task: lastUserText,
-          provider: scoutModel.provider,
-          model: scoutModel.model,
-          settings: scoutSettings,
-          signal: skillScoutSignal,
-          onEvent: emitSkillScout,
-        });
-        if (skillScoutSignal.aborted) {
-          stoppedFlag = true;
-          emitSkillScout({ phase: "error", error: "Остановлено" });
-          return { text: "Остановлено.", provider, model, sessionId: runSessionId, stopped: true };
-        }
-        if (report && Array.isArray(report.skills) && report.skills.length) {
-          skillScoutSection = agentPrompts.buildSkillScoutSection({
-            skills: report.skills,
-            note: report.note || skillScout.describeReport(report),
-          });
-          if (skillScoutSection && !skillScoutSignal.aborted) {
-            systemPrompt += `\n\n${skillScoutSection}`;
-          }
-        }
-      } catch (scoutError) {
-        if (skillScoutSignal.aborted) {
-          stoppedFlag = true;
-          emitSkillScout({ phase: "error", error: "Остановлено" });
-          return { text: "Остановлено.", provider, model, sessionId: runSessionId, stopped: true };
-        }
-        console.warn("skill scout failed:", scoutError?.message || scoutError);
-        emitSkillScout({
-          phase: "error",
-          error: skillScout.failureText(scoutError) || "Скаут скиллов недоступен",
-        });
-      }
-    }
-
     // ── Global memory dig ───────────────────────────────────────────────────
     // Per-chat memory lever: a separate model digs through the shared global
     // memory and every chat transcript for the configured minutes (the clock is
@@ -492,7 +444,54 @@ async function executeChatRequest(event, request, overrides = {}) {
     const chatDigMinutes = globalMemory.store.clampDigMinutes(request.memoryDig?.minutes);
     const memoryDigEnabled =
       request.memoryDig && typeof request.memoryDig === "object" && request.memoryDig.enabled === true;
-    if (memoryDigEnabled && !skillScoutSignal.aborted) {
+    const STOPPED = Symbol("stopped");
+
+    // ── Background skill scout ──────────────────────────────────────────────
+    // When the lever is on, the scout reads the FULL installed library in
+    // chunks against the user's task. Any failure degrades (never blocks).
+    const runScoutStage = async () => {
+      if (!skillScoutEnabled || skillScoutSignal.aborted) return "";
+      try {
+        const userDataPath = app.getPath("userData");
+        const scoutSettings = skillScout.readScoutSettings(userDataPath);
+        const scoutModel = skillScout.resolveScoutModel(config, scoutSettings, model, provider);
+        const library = await skillsService.listLibrary();
+        const report = await skillScout.runSkillScout({
+          library: Array.isArray(library?.skills) ? library.skills : [],
+          task: lastUserText,
+          provider: scoutModel.provider,
+          model: scoutModel.model,
+          settings: scoutSettings,
+          signal: skillScoutSignal,
+          onEvent: emitSkillScout,
+        });
+        if (skillScoutSignal.aborted) {
+          emitSkillScout({ phase: "error", error: "Остановлено" });
+          return STOPPED;
+        }
+        if (report && Array.isArray(report.skills) && report.skills.length) {
+          return agentPrompts.buildSkillScoutSection({
+            skills: report.skills,
+            note: report.note || skillScout.describeReport(report),
+          });
+        }
+      } catch (scoutError) {
+        if (skillScoutSignal.aborted) {
+          emitSkillScout({ phase: "error", error: "Остановлено" });
+          return STOPPED;
+        }
+        console.warn("skill scout failed:", scoutError?.message || scoutError);
+        emitSkillScout({
+          phase: "error",
+          error: skillScout.failureText(scoutError) || "Скаут скиллов недоступен",
+        });
+      }
+      return "";
+    };
+
+    // ── Global memory dig (per-chat lever) ──────────────────────────────────
+    const runMemoryStage = async () => {
+      if (!memoryDigEnabled || skillScoutSignal.aborted) return "";
       try {
         const minutes = chatDigMinutes;
         const report = await runMemoryDigFor({
@@ -501,13 +500,9 @@ async function executeChatRequest(event, request, overrides = {}) {
           minutes,
           signal: skillScoutSignal,
         });
-        memoryDigSection = globalMemory.buildDigSection(report, minutes);
-        if (memoryDigSection) systemPrompt += `\n\n${memoryDigSection}`;
+        return globalMemory.buildDigSection(report, minutes) || "";
       } catch (digError) {
-        if (skillScoutSignal.aborted) {
-          stoppedFlag = true;
-          return { text: "Остановлено.", provider, model, sessionId: runSessionId, stopped: true };
-        }
+        if (skillScoutSignal.aborted) return STOPPED;
         console.warn("memory dig failed:", digError?.message || digError);
         try {
           mainProgress?.({
@@ -518,8 +513,21 @@ async function executeChatRequest(event, request, overrides = {}) {
         } catch {
           /* */
         }
+        return "";
       }
+    };
+
+    // Both levers prepare the agent independently: run them side by side, then
+    // add their sections in a fixed order (skills first, then memory).
+    const [scoutResult, memoryResult] = await Promise.all([runScoutStage(), runMemoryStage()]);
+    if (scoutResult === STOPPED || memoryResult === STOPPED || skillScoutSignal.aborted) {
+      stoppedFlag = true;
+      return { text: "Остановлено.", provider, model, sessionId: runSessionId, stopped: true };
     }
+    skillScoutSection = scoutResult;
+    memoryDigSection = memoryResult;
+    if (skillScoutSection) systemPrompt += `\n\n${skillScoutSection}`;
+    if (memoryDigSection) systemPrompt += `\n\n${memoryDigSection}`;
 
     try {
       result = await runAgentLoop({
