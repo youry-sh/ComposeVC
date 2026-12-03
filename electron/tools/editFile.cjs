@@ -528,6 +528,7 @@ function buildNotFoundError(content, oldString) {
 }
 
 const MAX_BATCH_EDITS = 50;
+const REWRITE_GUARD_MIN_LINES = 40;
 
 function pickOld(edit) {
   return edit.old_string ?? edit.oldString ?? edit.old ?? edit.old_text ?? edit.oldText ?? edit.before ?? edit.search;
@@ -581,15 +582,14 @@ function applyOneEdit(content, original, edit, label) {
     throw new Error(`${label}old_string cannot be empty for edit_file; include the exact lines you are replacing`);
   }
 
-  // Hard anti-rewrite guard: agents must edit lines, not re-emit the file.
+  // Anti-rewrite guard: agents must edit lines, not re-emit a large file.
+  // Small files (under REWRITE_GUARD_MIN_LINES) may legitimately be replaced whole.
   const normalizedOld = oldString.replace(/\r\n|\r/g, "\n").trim();
   const normalizedContent = original.replace(/\r\n|\r/g, "\n").trim();
   const oldLines = normalizedOld ? normalizedOld.split("\n").length : 0;
   const oldBytes = Buffer.byteLength(normalizedOld, "utf8");
   const contentBytes = Buffer.byteLength(normalizedContent, "utf8");
-  const wholeFile = Boolean(normalizedOld) && normalizedOld === normalizedContent;
-  const nearWholeFile = contentBytes > 0 && oldLines >= 40 && oldBytes >= contentBytes * 0.9;
-  if (wholeFile || nearWholeFile) {
+  if (contentBytes > 0 && oldLines >= REWRITE_GUARD_MIN_LINES && oldBytes >= contentBytes * 0.9) {
     throw new Error(
       `${label}Whole-file rewrite refused by edit_file. Read the exact region and change ONLY the lines that actually need to change. ` +
         "Put every changed region of the file into one call as `edits: [...]`; never replace the entire file body or a large unchanged block."
