@@ -1,0 +1,115 @@
+.chat-stage-unpin {
+  position: absolute;
+  /* 34px header: (34 - 24) / 2 = 5, right aligned with the header's 12px gutter. */
+  top: 5px;
+  right: 12px;
+  z-index: 4;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--ink-600);
+  line-height: 0;
+  cursor: pointer;
+  transition: background .14s ease, color .14s ease, border-color .14s ease;
+}
+.chat-stage-unpin svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  shape-rendering: geometricPrecision;
+}
+.chat-stage-unpin:hover {
+  background: var(--active-bg);
+  border-color: var(--border-strong);
+  color: var(--ink-950);
+}
+.chat-stage-unpin:focus-visible { outline: 1px solid var(--focus-ring); outline-offset: 1px; }
+/* Fills its grid column edge to edge — the hairlines are the only separation
+   between the rail, the chat and the reserved column. */
+.chat-stage-frame {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  background: var(--bg);
+}
+
+/* Flat panel chrome inside the shell — no accent bar, no glass. */
+.chat-shell .multi-slot { background: transparent; }
+.chat-shell .multi-slot::before { display: none; }
+.chat-shell .multi-slot-header {
+  height: 34px;
+  gap: 10px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border);
+}
+.chat-shell .multi-slot-index {
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: var(--ink-500);
+}
+.chat-shell .multi-slot-folder { font-size: 11px; color: var(--ink-600); }
+.chat-shell .chat-col-glass { background: transparent; }
+.chat-shell .chat-header-bar {
+  height: 34px;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+}
+/* Skills lever — the chat's own switch, sitting in the top-right corner of the
+   pane next to the row's close control. It is a two-state lever, not an icon:
+   a 22×10 track whose 8px knob slides, so the state reads before the tooltip.
+   The model picks the skills itself; this only decides whether the catalog is
+   part of the turn. */
+.chat-stage-tools {
+  position: absolute;
+  top: 5px;
+  right: 12px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+/* Inside the cluster the close control is laid out by flex, not by the corner. */
+.chat-stage-tools .chat-stage-unpin {
+  position: static;
+  top: auto;
+  right: auto;
+}
+.chat-skill-lever {
+  flex: none;
+  width: 32px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  cursor: pointer;
+  transition: background .12s ease, border-color .12s ease;
+}
+.chat-skill-lever:hover { background: var(--hover-bg); border-color: var(--border); }
+.chat-skill-lever:focus-visible { outline: 1px solid var(--focus-ring); outline-offset: 1px; }
+.chat-skill-lever-track {
+  position: relative;
+  width: 22px;
+  height: 10px;
+  border: 1px solid var(--ink-500);
+  border-radius: 1px;
+  background: var(--bg);
+  transition: border-color .12s ease;
+}

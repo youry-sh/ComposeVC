@@ -1,0 +1,150 @@
+/* Status chip — the same square hairline as `.runner-status-interrupted.is-chip`,
+   one step shorter so it sits inside the metadata line. */
+.runner-chip {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  height: 17px;
+  padding: 0 5px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 1px;
+  background: transparent;
+  font: 500 9px/1 var(--terminal-font);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-600);
+}
+.runner-chip.is-ok { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok); }
+.runner-chip.is-warn { border-color: var(--warn-border); background: var(--warn-bg); color: var(--warn); }
+.runner-chip.is-err { border-color: var(--danger-border); background: var(--danger-bg); color: var(--danger); }
+
+/* ── M10 · steps toolbar: counter + 26px «Все / только ошибки» segment ── */
+.runner-report-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 34px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.runner-report-toolbar-title {
+  flex: 0 0 auto;
+  font: 600 9px/1 var(--terminal-font);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-500);
+}
+.runner-report-count {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  border: 1px solid var(--border);
+  border-radius: 1px;
+  background: var(--bg);
+  font: 500 10px/1 var(--terminal-font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  color: var(--ink-800);
+}
+.runner-report-count.is-warn { color: var(--warn); }
+/* Local segment: `.proxy-seg` anatomy, square, 26px outer height. */
+.runner-seg-group {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  height: 26px;
+  margin-left: auto;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 1px;
+  background: var(--bg);
+}
+.runner-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 100%;
+  padding: 0 10px;
+  border: 0;
+  border-right: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-500);
+  font: 600 9px/1 var(--terminal-font);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition: background .12s ease, color .12s ease;
+}
+.runner-seg:last-child { border-right: 0; }
+.runner-seg:hover:not(.is-active) { color: var(--ink-800); background: var(--hover-bg); }
+.runner-seg.is-active {
+  color: var(--accent);
+  background: var(--active-bg);
+  box-shadow: inset 0 -1px 0 var(--accent);
+}
+.runner-seg:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+.runner-seg:disabled { opacity: .55; cursor: not-allowed; }
+.runner-seg-count { font-variant-numeric: tabular-nums; opacity: .8; }
+
+/* ── M10 · tool steps: fixed 280px window, own scroll, sticky row header ── */
+.runner-report-steps {
+  position: relative;
+  height: 280px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  scrollbar-width: thin;
+}
+
+/* Schedule editor (ScheduleField): one compact row per control. */
+.runner-field .runner-seg-group + .rsched-row { margin-top: 8px; }
+.rsched-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.rsched-cap {
+  min-width: 46px;
+  font-size: 11px;
+  color: var(--ink-500);
+}
+.rsched-num { width: 64px; height: 26px; padding: 0 8px; border-radius: 6px; font-size: 12px; }
+.rsched-unit { width: auto; height: 26px; }
+.rsched-time,
+.rsched-datetime { height: 26px; padding: 0 8px; border-radius: 6px; font-size: 12px; color-scheme: dark; }
+.rsched-quick { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: 4px; }
+.rsched-chip {
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-600);
+  font-size: 11px;
+  cursor: pointer;
+  transition: color .15s ease, border-color .15s ease, background .15s ease;
+}
+.rsched-chip:hover { color: var(--ink-950); border-color: var(--border-strong); }
+.rsched-chip.is-active {
+  color: var(--ink-950);
+  border-color: var(--border-strong);
+  background: color-mix(in srgb, var(--ink-950) 8%, transparent);
+}

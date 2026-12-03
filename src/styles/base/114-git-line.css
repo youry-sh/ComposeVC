@@ -1,0 +1,119 @@
+/* ══ Git ═══════════════════════════════════════════════════════════════════
+   Rail: one line of numbers under the chat, nothing to click.
+   Right column: branches, files and the real `git log --graph`. No modal. */
+.git-line {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 8px 7px 25px;
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-500);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.git-line.is-plain { opacity: .45; }
+.git-line-icon { flex: none; opacity: .75; }
+.git-line-branch {
+  min-width: 0;
+  max-width: 16ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink-700);
+}
+
+/* Shared number chips — same language in the rail and in the right column. */
+.git-num { flex: none; }
+.git-num.is-ahead,
+.git-num.is-behind { color: var(--ink-600); }
+.git-num.is-staged { color: var(--ok); }
+.git-num.is-modified { color: var(--warn); }
+.git-num.is-untracked { color: var(--ink-600); }
+.git-num.is-conflicted { color: var(--danger); }
+.git-num.is-clean { opacity: .5; }
+.git-num.is-auto {
+  padding: 0 4px;
+  border-radius: 3px;
+  background: var(--active-bg);
+  color: var(--ink-800);
+  font-size: 9px;
+  letter-spacing: .04em;
+}
+
+/* ── Right column panel ── */
+.git-panel { display: flex; flex-direction: column; min-height: 0; }
+.git-panel-nums {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-500);
+}
+.git-panel-branch {
+  max-width: 18ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-900);
+}
+.git-panel-total { margin-left: auto; opacity: .6; }
+.git-panel-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.git-panel-actions button {
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink-700);
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  cursor: pointer;
+  transition: background .12s ease, border-color .12s ease, color .12s ease;
+}
+.git-panel-actions button:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--hover-bg);
+  color: var(--ink-950);
+}
+.git-panel-actions button:disabled { opacity: .4; cursor: not-allowed; }
+.git-panel-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  color: var(--ink-600);
+  cursor: pointer;
+  user-select: none;
+}
+.git-panel-switch input {
+  width: 11px;
+  height: 11px;
+  accent-color: var(--ink-800);
+  cursor: pointer;
+}
+.git-panel-notice {
+  margin-top: 7px;
+  padding: 5px 7px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface-2);
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  line-height: 1.4;
+  color: var(--ink-700);
+  white-space: pre-wrap;
+  max-height: 70px;
+  overflow-y: auto;
+}

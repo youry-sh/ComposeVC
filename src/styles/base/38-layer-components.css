@@ -1,0 +1,112 @@
+@layer components  {
+
+
+  .chat-history-sub {
+    margin-top: 1px;
+    font-size: 10px;
+    color: var(--ink-500);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chat-bookmark-save-btn {
+    border: 1px solid color-mix(in srgb, var(--accent) 58%, var(--border));
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--accent-fg);
+    padding: 0 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter .14s ease, opacity .14s ease;
+  }
+  .chat-bookmark-save-btn:hover:not(:disabled) { filter: brightness(1.08); }
+  .chat-bookmark-save-btn:disabled { cursor: wait; opacity: .55; }
+
+  .chat-bookmark-import-btn {
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    margin-right: 6px;
+    padding: 0 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink-800);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .chat-bookmark-import-btn:hover:not(:disabled) { background: var(--hover-bg); color: var(--ink-950); }
+  .chat-bookmark-import-btn:disabled { cursor: wait; opacity: .55; }
+  .chat-bookmark-import-btn:focus-visible { outline: 1px solid var(--focus-ring); outline-offset: 1px; }
+  .chat-bookmark-info {
+    color: var(--ink-700);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .chat-history-close {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--ink-500);
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease;
+  }
+
+  .chat-history-close:hover {
+    background: var(--hover-bg);
+    color: var(--ink-950);
+  }
+
+  .chat-history-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    margin: 10px 12px 0;
+    padding: 0 10px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--input-border, var(--border));
+    background: var(--input-bg, var(--surface-2));
+    transition: border-color 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .chat-history-search:focus-within {
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+
+  .chat-history-search-icon {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    color: var(--ink-500);
+  }
+
+  .chat-history-search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 12px;
+  }
+
+  .chat-history-search-input::placeholder {
+    color: var(--ink-500);
+  }
+}

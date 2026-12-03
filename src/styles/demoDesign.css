@@ -1,0 +1,332 @@
+/* demo_design — the chat card and the large variant viewer (portaled to body). */
+
+.demo-design-card {
+  margin: 2px 0 6px 10px;
+}
+.demo-design-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 26px;
+}
+/* Status dot — same language as the timeline: orange pulse while waiting. */
+.demo-design-row::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-500);
+}
+.demo-design-card.is-waiting .demo-design-row::before {
+  background: var(--graph-orange, #f0883e);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--graph-orange, #f0883e) 20%, transparent);
+  animation: demo-wait 1.4s ease-in-out infinite;
+}
+.demo-design-card.is-rejected .demo-design-row::before { background: var(--danger, #f85149); }
+@keyframes demo-wait { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--graph-orange, #f0883e) 6%, transparent); } }
+.demo-design-state {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 10.5px/1.4 var(--terminal-font, ui-monospace, monospace);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-600);
+}
+.demo-design-card.is-waiting .demo-design-state { color: var(--graph-orange, #f0883e); }
+
+/* Every demo control is the composer's hairline chip: 24px, mono caps, 2px. */
+.demo-design-open,
+.demo-choose,
+.demo-viewer-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 2px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--ink-700);
+  font: 500 10.5px var(--terminal-font, ui-monospace, monospace);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.12s ease, color 0.12s ease, background 0.12s ease;
+}
+.demo-design-open svg,
+.demo-choose svg { width: 12px; height: 12px; }
+.demo-design-open:hover,
+.demo-viewer-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--ink-950);
+}
+.demo-design-card.is-waiting .demo-design-open {
+  border-color: var(--border-strong);
+  color: var(--ink-950);
+}
+/* «Выбрать» is the one decisive action: ink border, green on hover. */
+.demo-choose {
+  border-color: var(--ink-600);
+  color: var(--ink-950);
+}
+.demo-choose:hover {
+  border-color: var(--graph-green, #898988);
+  color: var(--graph-green, #898988);
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-design-card.is-waiting .demo-design-row::before { animation: none; }
+}
+
+/* ── viewer ── */
+.demo-viewer-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.72);
+  animation: demo-fade 0.14s ease;
+}
+@keyframes demo-fade { from { opacity: 0; } }
+.demo-viewer {
+  width: min(1600px, 96vw);
+  height: 92vh;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--bg);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+.demo-viewer-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px 12px 10px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.demo-viewer-kick {
+  font: 10px var(--terminal-font, ui-monospace, monospace);
+  letter-spacing: 0.25em;
+  color: var(--ink-500);
+}
+.demo-viewer-title { font-weight: 600; color: var(--ink-950); white-space: nowrap; }
+.demo-viewer-q {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-600);
+  font-size: 12px;
+}
+
+.demo-grid {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+  padding: 16px;
+}
+.demo-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.demo-card.is-chosen { border-color: var(--graph-green, #898988); }
+.demo-card-preview {
+  position: relative;
+  height: 420px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: #131312;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.demo-card-preview .demo-frame { pointer-events: none; transform-origin: 0 0; }
+.demo-card-open {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-900);
+  font: 10.5px var(--terminal-font, ui-monospace, monospace);
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.demo-card-preview:hover .demo-card-open { opacity: 1; }
+.demo-card-foot,
+.demo-single-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+}
+.demo-card-name {
+  font: 600 12px var(--terminal-font, ui-monospace, monospace);
+  color: var(--ink-950);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.demo-card-desc { margin-top: 2px; font-size: 11.5px; line-height: 1.4; color: var(--ink-600); }
+.demo-card-foot > .min-w-0 { flex: 1; }
+.demo-chosen-mark {
+  flex: none;
+  font: 10.5px var(--terminal-font, ui-monospace, monospace);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--graph-green, #898988);
+}
+.demo-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #131312;
+  color-scheme: dark;
+}
+
+.demo-single {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+}
+.demo-single-list {
+  overflow: auto;
+  padding: 8px;
+  border-right: 1px solid var(--border);
+}
+.demo-single-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink-700);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.demo-single-item b { font: 500 10.5px var(--terminal-font, ui-monospace, monospace); color: var(--ink-500); }
+.demo-single-item span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.demo-single-item:hover { background: var(--surface-2); color: var(--ink-950); }
+.demo-single-item.is-on { border-color: var(--border-strong); background: var(--surface-3, #161615); color: var(--ink-950); }
+.demo-single-item.is-chosen b { color: var(--graph-green, #898988); }
+.demo-single-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.demo-single-stage { flex: 1; min-height: 0; background: #131312; }
+.demo-single-bar { border-top: 1px solid var(--border); }
+.demo-comment {
+  width: min(360px, 40%);
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--ink-950);
+  font-size: 12px;
+  outline: none;
+}
+.demo-comment:focus { border-color: var(--focus-border); }
+
+@media (max-width: 760px) {
+  .demo-single { grid-template-columns: 1fr; }
+  .demo-single-list { display: flex; gap: 4px; border-right: 0; border-bottom: 1px solid var(--border); }
+  .demo-single-item { width: auto; flex: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-viewer-scrim { animation: none; }
+}
+
+/* «Ничего не подошло»: a reason line under the viewer header. */
+.demo-reject-btn { color: var(--ink-600); }
+.demo-reject-btn:hover { border-color: var(--danger, #f85149); color: var(--danger, #f85149); }
+.demo-reject-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 12px 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--danger, #f85149) 6%, var(--surface));
+}
+.demo-reject-label {
+  flex: none;
+  font: 10.5px var(--terminal-font, ui-monospace, monospace);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-700);
+}
+.demo-reject-input { flex: 1; width: auto; min-width: 120px; }
+.demo-design-card.is-rejected .demo-design-state { color: var(--ink-700); }
+@media (max-width: 760px) {
+  .demo-reject-bar { flex-wrap: wrap; }
+  .demo-reject-label { width: 100%; }
+}
+
+/* Confirm line after «Выбрать»: the pick plus optional extra wishes. */
+.demo-confirm-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 12px 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--graph-green, #898988) 6%, var(--surface));
+}
+.demo-confirm-label {
+  flex: none;
+  max-width: 34%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 600 10.5px/28px var(--terminal-font, ui-monospace, monospace);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--graph-green, #898988);
+}
+.demo-confirm-input {
+  flex: 1;
+  width: auto;
+  min-width: 120px;
+  height: auto;
+  min-height: 28px;
+  max-height: 120px;
+  padding: 5px 10px;
+  resize: vertical;
+  font: 12px/1.45 var(--terminal-font, ui-monospace, monospace);
+}
+.demo-confirm-bar .demo-choose,
+.demo-confirm-bar .demo-viewer-btn { margin-top: 2px; }
+.demo-choose.is-on {
+  border-color: var(--graph-green, #898988);
+  color: var(--graph-green, #898988);
+}
+@media (max-width: 760px) {
+  .demo-confirm-bar { flex-wrap: wrap; }
+  .demo-confirm-label { max-width: 100%; }
+}

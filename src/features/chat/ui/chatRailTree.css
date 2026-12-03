@@ -1,0 +1,280 @@
+/* Left rail — "Explorer tree" skin (.chat-rail.is-tree).
+   Workspaces read as folders (▸ collapsed / ▾ open), the open workspace's chat
+   panels hang under it as ├─ / └─ branches, statuses are glyphs. Dense, mono,
+   theme tokens only. Unlayered and scoped, so it overrides the base rail CSS. */
+
+.chat-rail.is-tree {
+  --tree-mono: var(--terminal-font, "JetBrains Mono", ui-monospace, monospace);
+  --tree-line: var(--border-strong, #272726);
+  --tree-run: var(--graph-orange, #f0883e);
+  --tree-ok: var(--graph-green, #898988);
+  font-family: var(--tree-mono);
+  background: color-mix(in srgb, var(--bg) 70%, var(--surface));
+}
+.chat-rail.is-tree .chat-rail-head:not(.chat-rail-subhead) {
+  height: 36px;
+}
+/* One control scale for the whole rail: 26px header squares, 24px row actions,
+   icons sized by the component (14-16px), same hover everywhere. */
+.chat-rail.is-tree .chat-rail-actions { gap: 3px; }
+.chat-rail.is-tree .chat-rail-add,
+.chat-rail.is-tree .chat-rail-add.chat-rail-add-workspace {
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  color: var(--ink-600);
+}
+.chat-rail.is-tree .chat-rail-add svg { width: auto; height: auto; }
+.chat-rail.is-tree .chat-rail-title {
+  font: 10.5px var(--tree-mono);
+  letter-spacing: 0.14em;
+}
+
+/* ── folders (workspaces) ── */
+.chat-rail.is-tree .chat-workspace-list {
+  gap: 0;
+  padding: 4px 4px 0;
+  border-bottom: 0;
+}
+.chat-rail.is-tree .chat-workspace-list.is-after {
+  padding-top: 2px;
+}
+.chat-rail.is-tree .chat-workspace-item {
+  border-radius: 3px;
+  box-shadow: none;
+  background: transparent;
+  color: var(--ink-700);
+}
+.chat-rail.is-tree .chat-workspace-item::before,
+.chat-rail.is-tree .chat-workspace-item::after {
+  display: none;
+}
+.chat-rail.is-tree .chat-workspace-item:hover { background: var(--hover-bg); color: var(--ink-950); }
+.chat-rail.is-tree .chat-workspace-item.is-active { color: var(--ink-950); }
+.chat-rail.is-tree .chat-workspace-btn {
+  min-height: 28px;
+  gap: 6px;
+  padding: 4px 4px 4px 6px;
+}
+.chat-rail.is-tree .chat-workspace-btn:not(.is-editing)::before {
+  content: "▸";
+  flex: none;
+  width: 10px;
+  color: var(--ink-500);
+  font-size: 10px;
+}
+.chat-rail.is-tree .chat-workspace-item.is-active .chat-workspace-btn::before { content: "▾"; }
+/* The dot becomes the folder glyph; it pulses orange while a chat inside runs. */
+.chat-rail.is-tree .chat-workspace-btn .chat-rail-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: transparent;
+  border: 1px solid var(--ink-500);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--bg) 100%, transparent);
+}
+.chat-rail.is-tree .chat-workspace-item.is-active .chat-rail-dot {
+  border-color: var(--ink-950);
+  background: var(--ink-950);
+}
+.chat-rail.is-tree .chat-workspace-item.is-running .chat-rail-dot {
+  border-color: var(--tree-run);
+  background: var(--tree-run);
+  animation: none;
+}
+.chat-rail.is-tree .chat-workspace-name {
+  font: 12px var(--tree-mono);
+}
+.chat-rail.is-tree .chat-workspace-item.is-active .chat-workspace-name { font-weight: 600; }
+/* working · done → [1|2] */
+.chat-rail.is-tree .chat-workspace-stats {
+  gap: 0;
+  color: var(--ink-500);
+  font: 10.5px var(--tree-mono);
+}
+.chat-rail.is-tree .chat-workspace-stats::before { content: "["; }
+.chat-rail.is-tree .chat-workspace-stats::after { content: "]"; }
+.chat-rail.is-tree .chat-workspace-stat { font-size: 10.5px; }
+.chat-rail.is-tree .chat-workspace-stat.is-working { color: var(--tree-run); font-weight: 500; }
+.chat-rail.is-tree .chat-workspace-stat-divider { font-size: 0; }
+.chat-rail.is-tree .chat-workspace-stat-divider::before { content: "|"; font-size: 10.5px; color: var(--ink-400); }
+.chat-rail.is-tree .chat-workspace-actions { gap: 2px; margin-right: 2px; }
+.chat-rail.is-tree .chat-workspace-action,
+.chat-rail.is-tree .chat-workspace-close {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  color: var(--ink-600);
+}
+.chat-rail.is-tree .chat-workspace-action svg,
+.chat-rail.is-tree .chat-workspace-close svg { width: auto; height: auto; }
+.chat-rail.is-tree .chat-workspace-close:hover {
+  color: var(--danger, var(--ink-950));
+  box-shadow: none;
+}
+
+/* Pager row (only shown when the workspace pages) — a quiet indented line. */
+.chat-rail.is-tree .chat-rail-subhead {
+  height: 30px;
+  padding: 0 6px 0 22px;
+  border-bottom: 0;
+}
+.chat-rail.is-tree .chat-rail-pager {
+  gap: 2px;
+  padding: 1px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.chat-rail.is-tree .chat-rail-pager-btn {
+  width: 24px;
+  height: 22px;
+  border-radius: 3px;
+  color: var(--ink-600);
+}
+.chat-rail.is-tree .chat-rail-pager-btn svg { width: auto; height: auto; }
+.chat-rail.is-tree .chat-rail-pager-label {
+  min-width: 34px;
+  font: 11px var(--tree-mono);
+  color: var(--ink-800);
+}
+.chat-rail.is-tree .chat-rail-subhead .chat-rail-title { display: none; }
+.chat-rail.is-tree .chat-rail-subhead:not(:has(.chat-rail-pager)) { display: none; }
+
+/* ── branches (chat panels of the open workspace) ── */
+.chat-rail.is-tree .chat-rail-list {
+  flex: 0 1 auto;
+  gap: 0;
+  padding: 0 4px 2px 4px;
+}
+.chat-rail.is-tree .chat-rail-item {
+  padding-left: 22px;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: none;
+}
+.chat-rail.is-tree .chat-rail-item:hover { background: var(--hover-bg); }
+/* Vertical trunk + horizontal tick; the last branch stops at its tick (└─). */
+.chat-rail.is-tree .chat-rail-item::before,
+.chat-rail.is-tree .chat-rail-item.is-active::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  height: auto;
+  border-radius: 0;
+  background: var(--tree-line);
+  box-shadow: none;
+}
+.chat-rail.is-tree .chat-rail-item:last-child::before { bottom: auto; height: 12px; }
+.chat-rail.is-tree .chat-rail-item::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 12px;
+  width: 8px;
+  height: 1px;
+  background: var(--tree-line);
+  pointer-events: none;
+}
+.chat-rail.is-tree .chat-rail-item.is-active,
+.chat-rail.is-tree .chat-rail-item.is-open {
+  box-shadow: none;
+}
+.chat-rail.is-tree .chat-rail-item.is-active {
+  background: color-mix(in srgb, var(--ink-950) 8%, transparent);
+}
+/* Active branch: its tick turns solid white, like a selected tree node. */
+.chat-rail.is-tree .chat-rail-item.is-active::after { background: var(--ink-950); width: 9px; }
+.chat-rail.is-tree .chat-rail-btn {
+  padding: 4px 4px 4px 2px;
+  gap: 1px;
+}
+.chat-rail.is-tree .chat-rail-head-row {
+  gap: 6px;
+  min-height: 16px;
+}
+.chat-rail.is-tree .chat-rail-dot { display: none; }
+.chat-rail.is-tree .chat-rail-index {
+  font: 10.5px var(--tree-mono);
+  color: var(--ink-500);
+}
+.chat-rail.is-tree .chat-rail-index::before { content: "T"; }
+.chat-rail.is-tree .chat-rail-name {
+  font: 12px var(--tree-mono);
+  color: var(--ink-800);
+}
+.chat-rail.is-tree .chat-rail-item.is-active .chat-rail-name { color: var(--ink-950); font-weight: 600; }
+/* Message count: one right-aligned column for every branch, so short and long
+   names end the row at the same edge; a running chat gets a small dot before it. */
+.chat-rail.is-tree .chat-rail-name { flex: 0 1 auto; }
+.chat-rail.is-tree .chat-rail-count {
+  margin-left: auto;
+  min-width: 26px;
+  height: 16px;
+  padding: 0;
+  gap: 4px;
+  justify-content: flex-end;
+  border: 0;
+  background: transparent;
+  font: 10.5px/16px var(--tree-mono);
+  color: var(--ink-500);
+}
+.chat-rail.is-tree .chat-rail-item.is-running .chat-rail-count { color: var(--tree-run); }
+.chat-rail.is-tree .chat-rail-item.is-running .chat-rail-count::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--tree-run);
+}
+/* The full path is in the tooltip; the tree shows it only for the open branch. */
+.chat-rail.is-tree .chat-rail-path {
+  display: none;
+  font: 10px var(--tree-mono);
+}
+.chat-rail.is-tree .chat-rail-item.is-active .chat-rail-path { display: block; opacity: 0.6; }
+/* Running chat: a sub-branch line "└─ ✦ think". */
+.chat-rail.is-tree .chat-rail-think {
+  position: relative;
+  padding-left: 18px;
+  color: var(--tree-run);
+}
+.chat-rail.is-tree .chat-rail-think::before {
+  content: "└─";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-400);
+  font: 10px var(--tree-mono);
+}
+.chat-rail.is-tree .chat-rail-think .thinking-status { color: var(--tree-run); }
+/* Close sits on the name row, centred on it (not floating above the count). */
+.chat-rail.is-tree .chat-rail-close {
+  width: 22px;
+  height: 22px;
+  margin: 1px 2px 0 2px;
+  border-radius: 4px;
+  align-self: flex-start;
+  color: var(--ink-600);
+}
+.chat-rail.is-tree .chat-rail-close svg { width: auto; height: auto; }
+.chat-rail.is-tree .chat-rail-close:hover { color: var(--danger, var(--ink-950)); box-shadow: none; }
+
+/* Git badge under a branch: one dim line, same indent as the path. */
+.chat-rail.is-tree .chat-rail-item > :last-child:not(.chat-rail-main) {
+  font-family: var(--tree-mono);
+  font-size: 10px;
+}
+
+/* Footer log sits at the bottom even though the tree does not stretch. */
+.chat-rail.is-tree .chat-rail-foot {
+  margin-top: auto;
+}
+.chat-rail.is-tree .chat-rail-log-row,
+.chat-rail.is-tree .chat-rail-log-head {
+  font-family: var(--tree-mono);
+}

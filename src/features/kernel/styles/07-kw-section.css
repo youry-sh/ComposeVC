@@ -1,0 +1,116 @@
+.kw-section {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  padding: 8px 10px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.kw-section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.kw-section-head h3 {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.kw-section-aside {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-dim);
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.kw-muted {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.kw-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+
+.kw-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.12s linear, border-color 0.12s linear;
+}
+
+.kw-chip:hover {
+  border-color: var(--border-strong);
+  background: var(--hover-bg);
+}
+
+.kw-chip.is-static {
+  cursor: default;
+}
+
+.kw-chip.is-static:hover {
+  border-color: var(--border);
+  background: var(--surface-2);
+}
+
+.kw-chip.is-optional {
+  border-style: dashed;
+}
+
+.kw-chip.is-missing {
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+}
+
+.kw-chip svg {
+  width: 11px;
+  height: 11px;
+  opacity: 0.7;
+}
+
+.kw-chip-tag {
+  color: var(--text-dim);
+  font-size: 9px;
+  letter-spacing: 0.03em;
+}
+
+/* ── изоляция ───────────────────────────────────────────────────────────── */
+
+.kw-iso {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.kw-iso-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}

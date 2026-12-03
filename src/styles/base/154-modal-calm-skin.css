@@ -1,0 +1,159 @@
+.theme-scrim {
+  background: rgba(4, 4, 3, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.vc-modal {
+  background: var(--panel-bg, var(--surface)) !important;
+  border: 1px solid color-mix(in srgb, var(--ink-950) 8%, transparent) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.85), 0 6px 18px -12px rgba(0, 0, 0, 0.6) !important;
+  color: var(--ink-800);
+  font-family: var(--coding-sans, Inter, system-ui, sans-serif);
+}
+.vc-modal-head {
+  padding: 14px 18px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink-950) 7%, transparent);
+}
+.vc-modal-foot {
+  padding: 12px 18px;
+  border-top: 1px solid color-mix(in srgb, var(--ink-950) 7%, transparent);
+}
+.vc-modal-head .text-\[13px\],
+.vc-modal-head .text-\[13px\].font-medium {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em;
+  color: var(--ink-950);
+}
+.vc-modal-head .text-\[11px\] {
+  font-size: 11.5px !important;
+  color: var(--ink-500) !important;
+}
+.vc-modal .theme-input {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 10px !important;
+  border: 1px solid color-mix(in srgb, var(--ink-950) 8%, transparent) !important;
+  background: color-mix(in srgb, var(--ink-950) 4%, transparent) !important;
+  color: var(--ink-950);
+}
+.vc-modal .theme-input:hover {
+  background: color-mix(in srgb, var(--ink-950) 6%, transparent) !important;
+}
+.vc-modal textarea.theme-input {
+  height: 100% !important;
+  padding: 12px 14px !important;
+  line-height: 1.6;
+  font-family: var(--coding-mono, ui-monospace, monospace);
+  font-size: 12px !important;
+}
+.vc-modal .theme-input:focus {
+  border-color: color-mix(in srgb, var(--ink-950) 20%, transparent) !important;
+  box-shadow: none !important;
+}
+.vc-modal .theme-primary {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+  font-size: 12px !important;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.vc-modal .theme-primary:hover:not(:disabled) {
+  box-shadow: none !important;
+}
+.vc-modal button.rounded-md,
+.vc-modal button.rounded-lg {
+  border-radius: 9px !important;
+}
+.vc-modal .theme-scrim {
+  background: transparent;
+}
+
+.chat-history-modal {
+  border-radius: 18px;
+}
+.chat-history-modal:has(.chat-bookmarks-list) {
+  width: min(680px, 94vw);
+  height: min(720px, 86vh);
+}
+.chat-history-title {
+  font: 500 14px/1.2 var(--coding-sans, Inter, system-ui, sans-serif);
+  letter-spacing: -0.01em;
+}
+.chat-history-sub {
+  font-size: 11.5px;
+  color: var(--ink-500);
+}
+.chat-history-head-icon {
+  color: var(--ink-500);
+}
+.chat-history-search-input {
+  border-radius: 10px;
+  border-color: color-mix(in srgb, var(--ink-950) 8%, transparent);
+  background: color-mix(in srgb, var(--ink-950) 4%, transparent);
+}
+.chat-history-search-input:focus {
+  border-color: color-mix(in srgb, var(--ink-950) 20%, transparent);
+  outline: none;
+}
+.chat-bookmark-save-btn,
+.chat-bookmark-import-btn {
+  border-radius: 9px;
+  font-size: 11.5px;
+  min-height: 30px;
+}
+.chat-bookmarks-list table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.chat-bookmarks-list thead th {
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  background: transparent;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink-950) 7%, transparent);
+}
+.chat-bookmarks-list tbody td {
+  border-bottom: 1px solid color-mix(in srgb, var(--ink-950) 5%, transparent);
+}
+.chat-bookmarks-list tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.chat-switcher-scrim,
+.prompt-copy-scrim {
+  background: rgba(4, 4, 3, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.pm-shell,
+.chat-switcher,
+.mcp-market,
+.prompt-copy-modal,
+.skills-modal {
+  border-radius: 18px !important;
+  border: 1px solid color-mix(in srgb, var(--ink-950) 8%, transparent) !important;
+  background: var(--panel-bg, var(--surface)) !important;
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.85), 0 6px 18px -12px rgba(0, 0, 0, 0.6) !important;
+}
+
+.pm-head,
+.chat-switcher-head,
+.prompt-copy-head {
+  border-bottom: 1px solid color-mix(in srgb, var(--ink-950) 7%, transparent) !important;
+  background: transparent !important;
+}
+
+.pm-head-title,
+.chat-switcher-title {
+  font: 500 14px/1.2 var(--coding-sans, Inter, system-ui, sans-serif) !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+  color: var(--ink-950) !important;
+}

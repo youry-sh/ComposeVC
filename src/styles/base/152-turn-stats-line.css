@@ -1,0 +1,17 @@
+/* Answer without file changes: the summary is one quiet line, details on hover. */
+.turn-stats-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 0;
+  margin-top: 4px;
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--ink-500);
+  cursor: default;
+}
+.turn-stats-line > span { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.turn-stats-line > span + span::before { content: "·"; margin: 0 7px; color: var(--ink-400); }
+.turn-stats-line-time { color: var(--ink-800); font-weight: 600; }
+.turn-stats-line-model { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }

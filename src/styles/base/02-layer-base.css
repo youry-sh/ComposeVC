@@ -1,0 +1,138 @@
+@layer base  {
+
+  /*
+   * Theme tokens — every surface/control should use these.
+   * One palette only: <html data-theme="mono"> (no switcher).
+   *
+   * ink-0 … ink-950: chrome ladder (bg → text), 0 = darkest.
+   */
+
+  /* ── Mono — neutral enterprise chrome ──────────────────────────────────
+     Black enterprise chrome: neutral grey ladder, no hue anywhere. The
+     "accent" is plain white so glows/underlines read as light, not colour. */
+  [data-theme="mono"] {
+    color-scheme: dark;
+    --ink-0: #141413;
+    --ink-50: #141413;
+    --ink-100: #151514;
+    --ink-150: #161615;
+    --ink-200: #161615;
+    --ink-250: #1d1d1c;
+    --ink-300: #232322;
+    --ink-400: #323231;
+    --ink-500: #565655;
+    --ink-600: #7b7b7a;
+    --ink-700: #9c9c9b;
+    --ink-800: #c2c2c1;
+    --ink-900: #d8d8d7;
+    --ink-950: #e8e8e7;
+
+    --bg: #141413;
+    --surface: #141413;
+    --surface-2: #151514;
+    --surface-3: #161615;
+    --border: #191918;
+    --border-strong: #272726;
+    /* Профиль: календари активности (оранжевый — заходы, зелёный — чекпоинты). */
+    --graph-orange: #f0883e;
+    --graph-green: #898988;
+    --graph-cell-empty: var(--border);
+    --text: #e0e0df;
+    --text-muted: #6f6f6e;
+    --text-dim: #9a9a99;
+    --text-soft: #7d7d7c;
+
+    --accent: #e0e0df;
+    --accent-fg: #141413;
+    --accent-hover: #f1f1f0;
+    --accent-soft: #cdcdcc;
+    --accent-muted: rgba(255, 255, 255, 0.07);
+    --accent-2: #b8b8b7;
+    --focus-ring: rgba(255, 255, 255, 0.16);
+    --focus-border: #4a4a49;
+    --selection: rgba(255, 255, 255, 0.14);
+    --glow: rgba(255, 255, 255, 0.05);
+
+    --btn-primary-bg: #e4e4e3;
+    --btn-primary-fg: #141413;
+    --btn-primary-hover: #f1f1f0;
+    --btn-primary-border: #cdcdcc;
+    --btn-secondary-bg: #161615;
+    --btn-secondary-fg: #cdcdcc;
+    --btn-secondary-border: #222221;
+    --btn-secondary-hover: #181817;
+    --btn-secondary-fg-hover: #f1f1f0;
+    --btn-secondary-border-hover: #343433;
+
+    --btn-ok-bg: #1c1c1b;
+    --btn-ok-fg: #e0e0df;
+    --btn-ok-hover: #232322;
+    --btn-ok-border: #2e2e2d;
+    --btn-warn-bg: #1c1c1b;
+    --btn-warn-fg: #e3cf9f;
+    --btn-warn-hover: #222221;
+    --btn-warn-border: #2d2d2c;
+    --btn-danger-bg: #1a1a19;
+    --btn-danger-fg: #f0d6d6;
+    --btn-danger-hover: #1f1f1e;
+    --btn-danger-border: #452020;
+    --btn-info-bg: #1c1c1b;
+    --btn-info-fg: #e0e0df;
+    --btn-info-hover: #232322;
+    --btn-info-border: #2e2e2d;
+    --btn-soft-bg: #161615;
+    --btn-soft-fg: #cdcdcc;
+    --btn-soft-border: #222221;
+    --btn-soft-hover: #181817;
+    --btn-ghost-hover: rgba(255, 255, 255, 0.06);
+    --btn-ghost-hover-fg: #e8e8e7;
+
+    --input-bg: #151514;
+    --input-fg: #e0e0df;
+    --input-border: #20201f;
+    --input-border-hover: #2e2e2d;
+    --panel-bg: #141413;
+    --panel-border: #191918;
+    --panel-header-bg: #151514;
+    --hover-bg: rgba(255, 255, 255, 0.045);
+    --active-bg: rgba(255, 255, 255, 0.085);
+    --active-fg: #e8e8e7;
+    --active-border: #343433;
+
+    --toggle-on: #dededd;
+    --toggle-on-border: #dededd;
+    --toggle-thumb: #141413;
+    --toggle-off-bg: #171716;
+    --toggle-off-border: #292928;
+
+    --danger: #d97070;
+    --danger-bg: #151514;
+    --danger-border: #252524;
+    --warn: #c9a35e;
+    --warn-bg: #161615;
+    --warn-border: #2c2c2b;
+    --ok: #9b9b9a;
+    --ok-bg: #151514;
+    --ok-border: #292928;
+    --info: #a4a4a3;
+    --info-bg: #151514;
+    --info-border: #292928;
+
+    --scrim: rgba(0, 0, 0, 0.82);
+    --shadow-modal: 0 24px 80px rgba(0, 0, 0, 0.80);
+    --shadow-menu: 0 12px 40px rgba(0, 0, 0, 0.70);
+    --scrollbar: #222221;
+    --scrollbar-hover: #3d3d3c;
+    --thinking-dot: #cececd;
+    --code-link: #c8c8c7;
+    --code-link-hover: #f1f1f0;
+    --chat-user-bg: #151514;
+    --chat-assistant-bg: transparent;
+    --sidebar-tint: #141413;
+    --terminal-bg: #141413;
+
+    --radius-control: 6px;
+    --radius-card: 10px;
+    --radius-modal: 12px;
+  }
+}

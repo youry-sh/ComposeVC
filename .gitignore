@@ -1,0 +1,105 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  ComposeVC — what never goes to GitHub
+#  The repo is PUBLIC. When in doubt, ignore it here first, commit later.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Dependencies ─────────────────────────────────────────────────────────────
+node_modules/
+.pnpm-store/
+.yarn/
+.npm/
+
+# ── Build / packaging output ─────────────────────────────────────────────────
+dist/
+dist-ssr/
+release/
+release-assets/
+out/
+build/
+*.tsbuildinfo
+.vite/
+.cache/
+coverage/
+.nyc_output/
+.stryker-tmp/
+reports/
+
+# ── Secrets & credentials (never, ever) ──────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.keystore
+*.jks
+id_rsa*
+id_ed25519*
+secrets.*
+credentials.*
+*.secret
+*token*.txt
+oauth-clients.local.json
+oauth-clients.json
+updater.json
+.npmrc
+.netrc
+
+# ── Data the IDE writes into a project while you work ────────────────────────
+# per-project instructions, tasks, chat/agent state, memory index, worktrees
+.lopster/
+.composevc/
+.agent-memory/
+.backup/
+*.sqlite
+*.sqlite-journal
+*.db
+*.jsonl
+
+# ── Local coding agent (mcp-agent): runtime + secrets ────────────────────────
+mcp-agent/.env
+mcp-agent/.venv/
+mcp-agent/__pycache__/
+mcp-agent/bin/
+mcp-agent/.backup/
+mcp-agent/approved_zones.json
+mcp-agent/audit.log
+mcp-agent/.server_pid
+mcp-agent/.cf_pid
+mcp-agent/.public_url
+
+# ── Research dumps with real keys ────────────────────────────────────────────
+docs/litellm-hunt/
+
+# ── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+logs/
+build-log.txt
+build-error.txt
+start-*.txt
+npm-debug.log*
+yarn-error.log*
+
+# ── Editors / OS ─────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Local scratch ────────────────────────────────────────────────────────────
+*.local
+tmp/
+temp/

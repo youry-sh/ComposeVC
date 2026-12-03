@@ -1,0 +1,116 @@
+/* ─── Flat console tool stream (no cards / indicators) ─── */
+@layer components  {
+
+
+  .tool-subagent-child.is-ask-child .tool-ask,
+  .tool-subagent-child.is-ask-child .tool-otp {
+    margin-top: 2px;
+  }
+
+  .tool-subagent-answer {
+    font-size: 10.5px;
+    line-height: 1.45;
+    color: var(--ink-600);
+    white-space: pre-wrap;
+    word-break: break-word;
+    padding-left: 12px;
+  }
+
+  .tool-subagent-more {
+    display: inline;
+    margin-left: 6px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--ink-600);
+    font: inherit;
+    font-size: 10px;
+    cursor: pointer;
+  }
+
+  .tool-subagent-more:hover {
+    color: var(--ink-800);
+  }
+
+  .tool-detail {
+    padding-left: 0.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .tool-detail-line {
+    font-size: 10.5px;
+    line-height: 1.45;
+    color: var(--ink-500);
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  .tool-detail-line.dim {
+    color: var(--ink-300);
+  }
+
+  .tool-detail-line.strong {
+    color: var(--ink-600);
+  }
+
+  .tool-detail-pre {
+    margin: 0;
+    max-height: none;
+    overflow: visible;
+    scrollbar-width: none;
+    font: inherit;
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: var(--ink-600);
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  .tool-detail-pre::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  /* ── edit_file diff — flat console, no card chrome ── */
+  .tool-diff {
+    margin: 1px 0 2px;
+    padding: 0 0 0 1.35em;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .tool-diff-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 2px;
+  }
+
+  .tool-diff-stat {
+    display: inline-flex;
+    align-items: center;
+    height: auto;
+    padding: 0;
+    border-radius: 0;
+    font-size: 10.5px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+    background: transparent;
+  }
+
+  .tool-diff-stat.add {
+    color: #a3a3a2;
+    background: transparent;
+  }
+
+  .tool-diff-stat.del {
+    color: #8a8a89;
+    background: transparent;
+  }
+}

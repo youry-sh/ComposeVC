@@ -1,0 +1,117 @@
+.webengine-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel-bg);
+  box-shadow: var(--shadow-menu);
+  color: var(--ink-950);
+  font-size: 12px;
+  animation: webengine-toast-in .14s ease;
+}
+@keyframes webengine-toast-in {
+  from { opacity: 0; transform: translate(-50%, 4px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (max-width: 900px) {
+  .webengine-side { flex-basis: 240px; }
+}
+
+@media (max-width: 720px) {
+  .webengine-btn-hideable { display: none; }
+  .webengine-side { flex-basis: 210px; }
+  .webengine-bar { padding: 0 5px; gap: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .webengine-spin, .webengine-live-dot { animation: none; }
+  .webengine-btn[data-tooltip]::after { transition: none; }
+}
+.ascii-war {
+  position: relative;
+  overflow: hidden;
+  opacity: .55;
+  transition: opacity .2s ease;
+}
+.ascii-war:hover { opacity: .9; }
+.ascii-war-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  letter-spacing: .1em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-500);
+}
+.ascii-war-vs { opacity: .6; }
+/* Full bleed: the column count is measured from this box, so the battlefield
+   runs from the left base to the right one whatever the aside width is. */
+.ascii-war-field {
+  display: block;
+  width: 100%;
+  margin: 0;
+  font-family: var(--terminal-font);
+  font-size: 11px;
+  line-height: 1.05;
+  color: var(--ink-600);
+  white-space: pre;
+  overflow: hidden;
+  user-select: none;
+  cursor: crosshair;
+}
+/* Off-screen ruler for one character of the field font. */
+.ascii-war-probe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+  font-family: var(--terminal-font);
+  font-size: 11px;
+  white-space: pre;
+}
+
+/* ══ Live tool strip ═══════════════════════════════════════════════════════
+   Status line above the live tool cards: spinner, a phrase with a highlight
+   travelling across it and the tool-call counter. It is informational — the
+   cards themselves are always rendered below, nothing is folded behind it. */
+.tool-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface-2);
+  color: var(--ink-700);
+  text-align: left;
+}
+.tool-strip.is-static { cursor: default; }
+.tool-strip-spin {
+  flex: none;
+  width: 12px;
+  font-family: var(--terminal-font);
+  font-size: 12px;
+  line-height: 1;
+  color: var(--ink-600);
+}
+.tool-strip-spin.is-running {
+  animation: tool-strip-spin .72s steps(10, end) infinite;
+  transform-origin: 50% 50%;
+}
+@keyframes tool-strip-spin {
+  to { transform: rotate(360deg); }
+}

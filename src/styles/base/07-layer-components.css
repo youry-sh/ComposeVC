@@ -1,0 +1,115 @@
+@layer components  {
+
+  .ide-library-editor-body {
+    background: var(--bg);
+  }
+  .ide-library-footer {
+    background: var(--panel-header-bg);
+  }
+  .ide-prompt-panel {
+    background: var(--surface);
+  }
+  .ide-search-input {
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 0 10px;
+    background: var(--input-bg);
+  }
+  .ide-search-input::placeholder {
+    color: var(--ink-500);
+  }
+  /* A single hairline that brightens one step — not the 2px `--focus-border`
+     frame the search used to draw (it read as a white outline on the dark
+     toolbar). The caret already marks the field as active. */
+  .ide-search-input:focus {
+    border-color: var(--ink-500);
+    outline: none;
+  }
+  .ide-library-row {
+    border: 1px solid transparent;
+    border-radius: 2px;
+    position: relative;
+  }
+  .ide-library-row:hover {
+    background: var(--hover-bg);
+    border-color: var(--border);
+  }
+  .ide-library-row.is-active {
+    background: var(--active-bg);
+    border-color: var(--active-border);
+  }
+  .ide-library-row.is-active::before {
+    content: "";
+    position: absolute;
+    left: -2px;
+    top: 5px;
+    bottom: 5px;
+    width: 2px;
+    background: var(--accent);
+  }
+  .ide-switch {
+    border: 1px solid color-mix(in srgb, var(--accent) 60%, var(--border));
+  }
+  .ide-field {
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: var(--input-bg);
+    transition: border-color 120ms linear, background 120ms linear;
+  }
+  .ide-field:focus {
+    border-color: var(--focus-border);
+    background: var(--surface);
+  }
+  .ide-field-label {
+    color: var(--text-muted);
+  }
+  .ide-code-editor {
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: var(--input-bg);
+  }
+  .ide-code-editor:focus,
+  .ide-prompt-panel:focus-within {
+    border-color: var(--focus-border);
+  }
+  .ide-compact-select {
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+  .ide-quiet-btn,
+  .ide-primary-btn,
+  .ide-danger-btn {
+    border-radius: 2px !important;
+  }
+  .ide-tools-shell > .ide-library-header {
+    min-height: 42px;
+  }
+  .ide-tools-shell .ide-library-row {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  /* ── Agent Prompts workspace ── */
+
+	  .agent-prompt-card {
+	    border-radius: 12px;
+	    border: 1px solid var(--border);
+	    background: var(--surface-1);
+	    display: flex;
+	    flex-direction: column;
+	    min-width: 0;
+	  }
+	  .agent-prompt-card-system {
+	    grid-column: 1 / -1;
+	    margin-bottom: 8px;
+	  }
+	  .agent-prompt-card-head {
+	    display: flex;
+	    align-items: center;
+	    gap: 8px;
+	    padding: 10px 12px 6px;
+	    font-size: 11.5px;
+	    font-weight: 600;
+	    color: var(--ink-900);
+	  }
+}

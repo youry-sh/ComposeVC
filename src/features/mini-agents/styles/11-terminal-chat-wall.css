@@ -1,0 +1,12 @@
+.terminal-chat-wall .multi-slot + .multi-slot .multi-slot-header {
+  border-left: 1px solid var(--border);
+}
+
+.chat-header-icon.is-mini-agents {
+  color: var(--accent-soft);
+}
+
+.chat-header-icon.is-mini-agents:hover {
+  color: var(--text);
+  background: var(--hover-bg);
+}

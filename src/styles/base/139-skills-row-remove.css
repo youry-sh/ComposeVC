@@ -1,0 +1,115 @@
+/* Row delete: the same 22px box as the header icon buttons, but the hover turns
+   the glyph red instead of tinting the row — and an inert one stays neutral,
+   because a red trash that cannot be clicked lies about the action. */
+.skills-row-remove {
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink-500);
+  cursor: pointer;
+  transition: color 0.12s linear, opacity 0.12s linear;
+}
+.skills-row-remove:hover:not(:disabled) {
+  background: transparent;
+  color: var(--danger);
+}
+.skills-row-remove:disabled {
+  color: var(--ink-400);
+  cursor: not-allowed;
+}
+
+/* Row switch — the same 28×16 / 10px-dot anatomy as the Tools tab
+   (`.pgp-switch`), so the whole IDE shows one toggle. The dot is positioned
+   from `top: 50%` and translated, which keeps it optically centred instead of
+   relying on a hard-coded 2px that can land on a half pixel. */
+.skills-switch {
+  position: relative;
+  box-sizing: border-box;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 16px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--input-bg);
+  cursor: pointer;
+  transition: background-color 0.12s linear, border-color 0.12s linear;
+}
+.skills-switch:hover:not(:disabled) {
+  border-color: var(--ink-500);
+}
+.skills-switch.is-on {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.skills-switch.is-on:hover:not(:disabled) {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+.skills-switch:disabled {
+  border-color: var(--border);
+  background: var(--input-bg);
+  cursor: not-allowed;
+}
+.skills-switch:disabled.is-on {
+  border-color: var(--border);
+  background: var(--ink-500);
+}
+.skills-switch-dot {
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink-500);
+  transform: translateY(-50%);
+  transition: transform 0.12s linear, background-color 0.12s linear;
+}
+.skills-switch.is-on .skills-switch-dot {
+  background: var(--accent-fg);
+  transform: translate(12px, -50%);
+}
+.skills-switch:disabled .skills-switch-dot {
+  background: var(--ink-400);
+}
+.skills-switch:disabled.is-on .skills-switch-dot {
+  background: var(--ink-950);
+}
+
+/* SKILL.md preview + raw file view ----------------------------------------- */
+.skills-md { max-width: 900px; }
+.skills-file-view {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--input-bg);
+  color: var(--ink-800);
+  font: 400 11px/1.55 var(--terminal-font);
+  white-space: pre;
+  overflow-x: auto;
+  tab-size: 2;
+}
+.skills-file-view:focus-visible {
+  outline: 1px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+.skills-empty { background: var(--surface); }
+
+/* “Add skill from Git” dialog ---------------------------------------------- */
+@keyframes skills-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.skills-modal-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: color-mix(in srgb, var(--scrim) 96%, #131312);
+  animation: skills-fade-in 0.12s linear;
+}

@@ -1,0 +1,117 @@
+@layer components  {
+
+	  .agent-prompt-card-title {
+	    min-width: 0;
+	    overflow: hidden;
+	    text-overflow: ellipsis;
+	    white-space: nowrap;
+	  }
+	  .agent-prompt-card-badge {
+	    font-size: 9px;
+	    font-weight: 600;
+	    text-transform: uppercase;
+	    letter-spacing: 0.06em;
+	    padding: 1px 7px;
+	    border-radius: 999px;
+	    background: color-mix(in srgb, var(--accent) 14%, transparent);
+	    color: var(--accent-soft);
+	    flex-shrink: 0;
+	    margin-left: auto;
+	  }
+	  .agent-prompt-override-dot {
+	    width: 6px;
+	    height: 6px;
+	    border-radius: 999px;
+	    background: var(--status-green);
+	    flex-shrink: 0;
+	    box-shadow: 0 0 6px color-mix(in srgb, var(--status-green) 60%, transparent);
+	  }
+	  .agent-prompt-card-body {
+	    padding: 6px 12px 12px;
+	    display: flex;
+	    flex-direction: column;
+	    gap: 8px;
+	    flex: 1;
+	  }
+	  .agent-prompt-override-row {
+	    display: flex;
+	    flex-direction: column;
+	    gap: 8px;
+	  }
+	  .agent-prompt-default {
+	    position: relative;
+	  }
+	  .agent-prompt-pre {
+	    margin: 0;
+	    padding: 8px 10px;
+	    border-radius: 8px;
+	    background: color-mix(in srgb, var(--surface-2) 80%, #131312 10%);
+	    border: 1px solid var(--border);
+	    font-family: inherit;
+	    font-size: 11px;
+	    line-height: 1.5;
+	    color: var(--ink-650);
+	    white-space: pre-wrap;
+	    word-break: break-word;
+	    max-height: 90px;
+	    overflow-y: auto;
+	  }
+	  .agent-prompt-textarea {
+	    width: 100%;
+	    min-height: 52px;
+	    padding: 8px 10px;
+	    border-radius: 8px;
+	    resize: vertical;
+	    font-family: inherit;
+	    font-size: 11px;
+	    line-height: 1.5;
+	  }
+	  .agent-prompt-card-actions {
+	    display: flex;
+	    align-items: center;
+	    gap: 6px;
+	  }
+	  .agent-prompt-btn {
+	    display: inline-flex;
+	    align-items: center;
+	    justify-content: center;
+	    gap: 4px;
+	    padding: 5px 10px;
+	    border-radius: 7px;
+	    border: 1px solid var(--border);
+	    background: var(--surface-2);
+	    color: var(--ink-700);
+	    font-size: 10.5px;
+	    font-weight: 600;
+	    cursor: pointer;
+	    transition: background 0.12s, border-color 0.12s;
+	    white-space: nowrap;
+	  }
+	  .agent-prompt-btn:hover {
+	    background: color-mix(in srgb, var(--accent) 8%, var(--surface-2));
+	    border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
+	  }
+	  .agent-prompt-btn:disabled {
+	    opacity: 0.45;
+	    cursor: default;
+	  }
+	  .agent-prompt-btn-primary {
+	    background: var(--accent);
+	    border-color: var(--accent);
+	    color: var(--accent-fg);
+	  }
+	  .agent-prompt-btn-primary:hover {
+	    background: color-mix(in srgb, var(--accent) 85%, #131312);
+	    border-color: color-mix(in srgb, var(--accent) 85%, #131312);
+	  }
+	  .agent-prompt-search-row {
+	    display: flex;
+	    align-items: center;
+	    gap: 8px;
+	    padding: 6px 0 10px;
+	    position: sticky;
+	    top: 0;
+	    z-index: 1;
+	    background: var(--bg);
+	  }
+}

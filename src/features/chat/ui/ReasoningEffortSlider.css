@@ -1,0 +1,175 @@
+/* Reasoning effort — a flat composer chip with four discrete steps.
+   Same footprint as the chips beside it (26px, hairline, control radius), but
+   inside is a small level meter: one tick per step, lit up to the current
+   depth. Everything is drawn from the ink ladder, because the composer row is
+   monochrome — the gauge glyph and the ticks are the whole read-out. */
+
+.effort-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--surface-2);
+  color: var(--ink-700);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  flex: 0 0 auto;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+
+.effort-chip:hover:not(.is-disabled),
+.effort-chip:focus-within {
+  border-color: var(--ink-500);
+  background: var(--ink-150);
+  color: var(--ink-950);
+}
+
+/* Keyboard only: one hairline, like every other control in the shell. */
+.effort-chip:has(.effort-chip-range:focus-visible) {
+  border-color: var(--focus-border);
+  color: var(--ink-950);
+}
+
+/* Disabled: only the meter and the label step back. Fading the whole chip to
+   40% turned it into a washed-out smudge; here it stays a readable dead
+   control — dim scale, no hover paint, not-allowed cursor. */
+.effort-chip.is-disabled {
+  color: var(--ink-500);
+  cursor: not-allowed;
+}
+.effort-chip.is-disabled:hover {
+  border-color: var(--border);
+  background: transparent;
+}
+
+.effort-chip-icon {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  color: var(--ink-500);
+  transition: color 0.12s ease;
+}
+
+.effort-chip:hover:not(.is-disabled) .effort-chip-icon,
+.effort-chip:has(.effort-chip-range:focus-visible) .effort-chip-icon {
+  color: var(--ink-800);
+}
+
+/* ── meter ─────────────────────────────────────────────────────────────── */
+
+/* The range input sits invisibly on top of the ticks, so dragging, clicking
+   and arrow keys keep working exactly as before. */
+.effort-chip-scale {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 74px;
+  height: 12px;
+  flex: 0 0 auto;
+}
+
+.effort-chip-ticks {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  pointer-events: none;
+}
+
+/* Steps rise left to right, so depth is readable from the silhouette alone. */
+.effort-chip-tick {
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 1px;
+  background: var(--ink-250);
+  transition: background 0.12s ease;
+}
+.effort-chip-tick:nth-child(1) { height: 3px; }
+.effort-chip-tick:nth-child(2) { height: 5px; }
+.effort-chip-tick:nth-child(3) { height: 7px; }
+.effort-chip-tick:nth-child(4) { height: 9px; }
+
+.effort-chip-tick.is-on { background: var(--ink-800); }
+.effort-chip:hover:not(.is-disabled) .effort-chip-tick.is-on { background: var(--ink-950); }
+
+.effort-chip.is-disabled .effort-chip-tick { background: var(--ink-200); }
+.effort-chip.is-disabled .effort-chip-tick.is-on { background: var(--ink-500); }
+
+.effort-chip-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.effort-chip-range:disabled {
+  cursor: not-allowed;
+}
+
+.effort-chip-range::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+
+.effort-chip-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 0;
+  background: transparent;
+}
+
+.effort-chip-range::-moz-range-track {
+  background: transparent;
+}
+
+.effort-chip-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  background: transparent;
+}
+
+.effort-chip-value {
+  min-width: 22px;
+  color: var(--ink-700);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  transition: color 0.12s ease;
+}
+
+.effort-chip:hover:not(.is-disabled) .effort-chip-value,
+.effort-chip:has(.effort-chip-range:focus-visible) .effort-chip-value {
+  color: var(--ink-950);
+}
+
+.effort-chip.is-disabled .effort-chip-value {
+  color: var(--ink-500);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .effort-chip,
+  .effort-chip-icon,
+  .effort-chip-tick,
+  .effort-chip-value {
+    transition: none;
+  }
+}

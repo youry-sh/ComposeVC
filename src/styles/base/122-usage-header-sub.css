@@ -1,0 +1,116 @@
+.usage-header-sub {
+  font-size: 10px;
+  color: var(--ink-500);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.usage-header-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-500);
+  cursor: pointer;
+  outline: none;
+  flex-shrink: 0;
+}
+.usage-header-icon:hover { background: var(--hover-bg); color: var(--ink-800); }
+.usage-header-icon:focus-visible { box-shadow: inset 0 0 0 1px var(--accent); }
+
+.usage-error-banner {
+  margin: 10px 14px 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--border));
+  background: color-mix(in srgb, var(--warn-bg, rgba(245, 158, 11, 0.12)) 70%, transparent);
+  color: var(--warn);
+  font-size: 11px;
+  font-family: var(--terminal-font, ui-monospace, Menlo, Consolas, monospace);
+}
+
+/* ChatMonoScroll owns the scroll; padding lives on the content, not the wrapper. */
+.usage-scroll { flex: 1; min-height: 0; }
+.usage-scroll .chat-mono-scroll-viewport { padding: 14px; }
+
+.usage-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding-bottom: 24px;
+}
+
+.usage-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.usage-kpi {
+  min-width: 0;
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 12px 14px;
+}
+.usage-kpi-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 6px;
+}
+.usage-kpi-icon {
+  display: grid;
+  place-items: center;
+  color: var(--ink-500);
+}
+.usage-kpi-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.usage-kpi-value {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: var(--ink-950);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.usage-kpi-hint {
+  margin-top: 5px;
+  font-size: 10px;
+  color: var(--ink-500);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.usage-charts {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 12px;
+}
+.usage-panel { min-height: 220px; }
+
+.usage-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 24px;
+  text-align: center;
+  color: var(--ink-500);
+}

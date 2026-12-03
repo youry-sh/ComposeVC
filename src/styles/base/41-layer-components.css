@@ -1,0 +1,33 @@
+@layer components  {
+
+
+  .chat-bookmark-copy:focus-visible {
+    outline: 1px solid var(--focus-ring);
+    outline-offset: 1px;
+  }
+
+  .chat-bookmark-copy:active:not(:disabled) {
+    background: var(--hover-bg);
+  }
+
+  .chat-bookmark-copy.is-busy:disabled {
+    opacity: 1;
+    cursor: progress;
+  }
+
+  /* Settings / generic toggles painted with theme when using bg-ink tracks */
+  .theme-toggle-on {
+    background: var(--toggle-on) !important;
+    border-color: var(--toggle-on-border) !important;
+  }
+  .theme-toggle-thumb {
+    background: var(--toggle-thumb) !important;
+  }
+
+  /* Tool stack / status chips pick accent when live */
+  .tool-subagent.is-live .tool-subagent-dot,
+  .tool-row.is-live .tool-status-dot {
+    background: var(--accent) !important;
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+}

@@ -1,0 +1,188 @@
+/* Chat levers right in the composer toolbar: icon = on/off, value = popover. */
+.cvl {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.cvl-lever {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.cvl-lever.is-on {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+}
+.cvl-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(236, 236, 234, 0.38);
+  cursor: pointer;
+  transition: color .15s ease;
+}
+.cvl-icon:hover { color: rgba(236, 236, 234, 0.8); }
+.cvl-lever.is-on .cvl-icon { color: #f2f2f0; }
+.cvl-icon:disabled { cursor: default; opacity: .5; }
+/* Small dot: memory asks before sending. */
+.cvl-mark {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent, #e0895a);
+}
+.cvl-val {
+  height: 22px;
+  margin-left: -3px;
+  padding: 0 8px 0 3px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(236, 236, 234, 0.32);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: color .15s ease;
+}
+.cvl-val:hover,
+.cvl-val[aria-expanded="true"] { color: #f2f2f0; }
+.cvl-lever.is-on .cvl-val { color: rgba(236, 236, 234, 0.7); }
+
+/* Popover above the lever. */
+.cvl-pop {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  z-index: 60;
+  width: 248px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(22, 22, 21, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 18px 44px -16px rgba(0, 0, 0, 0.9);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 12px;
+  color: rgba(236, 236, 234, 0.86);
+  animation: cvl-pop-in .14s ease-out;
+}
+@keyframes cvl-pop-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.cvl-pop-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  color: #f2f2f0;
+}
+.cvl-state {
+  margin-left: auto;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(236, 236, 234, 0.45);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+.cvl-state.is-on { color: #f2f2f0; background: rgba(255, 255, 255, 0.12); }
+.cvl-pop-hint {
+  font-size: 11px;
+  line-height: 1.4;
+  color: rgba(236, 236, 234, 0.42);
+}
+.cvl-value { display: flex; flex-direction: column; gap: 6px; }
+.cvl-field {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  line-height: 26px;
+}
+.cvl-field:focus-within { border-color: rgba(255, 255, 255, 0.24); }
+.cvl-field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #f2f2f0;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+}
+.cvl-field span { font-size: 10.5px; color: rgba(236, 236, 234, 0.4); }
+.cvl-presets { display: flex; gap: 4px; }
+.cvl-preset {
+  flex: 1;
+  height: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 7px;
+  background: transparent;
+  color: rgba(236, 236, 234, 0.55);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  cursor: pointer;
+  transition: color .15s ease, background .15s ease, border-color .15s ease;
+}
+.cvl-preset:hover { color: #f2f2f0; border-color: rgba(255, 255, 255, 0.18); }
+.cvl-preset.is-on { color: #f2f2f0; background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.18); }
+.cvl-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 2px 0;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: transparent;
+  color: rgba(236, 236, 234, 0.55);
+  font: inherit;
+  font-size: 11.5px;
+  text-align: left;
+  cursor: pointer;
+}
+.cvl-opt > span:first-of-type { flex: 1; }
+.cvl-opt:hover,
+.cvl-opt.is-on { color: #f2f2f0; }
+.cvl-switch {
+  position: relative;
+  flex: none;
+  width: 26px;
+  height: 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  transition: background .2s ease;
+}
+.cvl-switch > span {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgba(236, 236, 234, 0.55);
+  transition: transform .2s cubic-bezier(0.2, 0.8, 0.2, 1), background .2s ease;
+}
+.cvl-switch.is-on { background: rgba(236, 236, 234, 0.85); }
+.cvl-switch.is-on > span { transform: translateX(11px); background: #161615; }

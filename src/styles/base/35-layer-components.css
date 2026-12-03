@@ -1,0 +1,106 @@
+@layer components  {
+
+  .activity-btn-bar {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 2px;
+    height: 1rem;
+    border-radius: 999px;
+    transform: translateY(-50%);
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--glow);
+  }
+
+  .chat-header-bar {
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 10px;
+    border-bottom: 0;
+    background: transparent;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .chat-status-rings {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding-right: 2px;
+  }
+  .chat-status-ring {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1px solid var(--ink-400);
+    background: transparent;
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink-300) 35%, transparent);
+    opacity: .4;
+  }
+  .chat-status-ring.is-on {
+    opacity: 1;
+    border-color: var(--ink-950);
+    box-shadow:
+      inset 0 0 0 2px var(--ink-800),
+      0 0 0 3px color-mix(in srgb, var(--ink-950) 12%, transparent);
+  }
+  .chat-status-ring.is-live {
+    animation: chat-rail-pulse 1.6s ease-in-out infinite;
+  }
+  .chat-header-icon {
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    border: 0;
+    background: transparent;
+    color: #727271;
+    cursor: pointer;
+    transition: color 0.12s ease, background 0.12s ease;
+  }
+  .chat-header-icon:hover {
+    color: #dfdfde;
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .chat-header-icon.is-active {
+    color: #dfdfde;
+    background: rgba(255, 255, 255, 0.07);
+  }
+  .chat-header-icon.is-oneshot {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.12);
+  }
+  .chat-header-icon.is-skillscout {
+    color: #9a9a99;
+    background: rgba(154, 154, 153, 0.12);
+  }
+  .chat-header-icon.is-autoinsert {
+    color: #a0a09f;
+    background: rgba(160, 160, 159, 0.12);
+  }
+  /* Hand-written note under the header — what this chat is about.
+     One line, terminal face, tinted per chat; empty state stays nearly silent. */
+  .chat-note-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    height: 28px;
+    padding: 0 10px;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .chat-note-row.is-empty {
+    opacity: 0.42;
+    transition: opacity 0.12s ease;
+  }
+  .chat-note-row.is-empty:hover,
+  .chat-note-row.is-empty:focus-within {
+    opacity: 0.85;
+  }
+}

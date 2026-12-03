@@ -1,0 +1,118 @@
+/* ─── Flat console tool stream (no cards / indicators) ─── */
+@layer components  {
+
+
+  /* Compact above-composer agents: they stay as small, readable chips until
+     explicitly opened, rather than expanding a wall of worker rows in chat. */
+  .tool-subagent-toggle {
+    flex-shrink: 0;
+    padding: 1px 6px 2px;
+    border: 1px solid var(--ink-300);
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--ink-100) 80%, transparent);
+    color: var(--ink-600);
+    font: inherit;
+    font-size: 9px;
+    line-height: 1.25;
+    cursor: pointer;
+  }
+
+  .tool-subagent-toggle:hover {
+    border-color: var(--ink-500);
+    color: var(--ink-800);
+  }
+
+  /* No pulse dots — console prompt only */
+  .tool-subagent-dot,
+  .tool-subagent-unit-dot {
+    display: none;
+  }
+
+  @keyframes tool-subagent-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(160, 160, 159, 0.35);
+    }
+    70% {
+      box-shadow: 0 0 0 6px rgba(160, 160, 159, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(160, 160, 159, 0);
+    }
+  }
+
+  .tool-subagent-title {
+    min-width: 0;
+    flex: 1 1 auto;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-800);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tool-subagent-mode {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 40%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 10px;
+    color: var(--ink-500);
+    letter-spacing: 0.02em;
+  }
+
+  .tool-subagent-status {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--ink-600);
+    max-width: 40%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tool-subagent-count {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--ink-700);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tool-subagent.is-live .tool-subagent-status {
+    color: var(--ink-700);
+  }
+
+  /* Batch: list of units (all N rows visible) */
+  .tool-subagent.is-batch {
+    gap: 6px;
+  }
+
+  .tool-subagent-units {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .tool-subagent-unit {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    padding: 1px 0 2px 0;
+    border-left: 0;
+    background: transparent;
+    border-radius: 0;
+  }
+
+  .tool-subagent-unit.is-running,
+  .tool-subagent-unit.is-done,
+  .tool-subagent-unit.is-fail {
+    border-left: 0;
+  }
+}

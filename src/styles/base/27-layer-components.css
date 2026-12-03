@@ -1,0 +1,113 @@
+@layer components  {
+
+  .provider-preset-btn {
+    display: inline-flex;
+    height: 32px;
+    align-items: center;
+    gap: 5px;
+    padding: 0 8px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface-2);
+    color: var(--ink-700);
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .14s ease, border-color .14s ease, color .14s ease;
+  }
+  .provider-preset-btn:hover {
+    background: var(--hover-bg);
+    border-color: var(--border-strong);
+    color: var(--ink-950);
+  }
+  .provider-preset-btn img {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    object-fit: cover;
+  }
+  .settings-providers-detail {
+    min-width: 0;
+    flex: 1;
+    overflow-y: auto;
+    padding: 22px 26px 32px;
+    background: var(--bg);
+  }
+  .settings-providers-detail-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .provider-model-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 8px;
+  }
+  .provider-model-tile {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr) 20px;
+    align-items: center;
+    min-height: 42px;
+    gap: 7px;
+    padding: 7px 8px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
+    transition: border-color 0.14s ease, background 0.14s ease;
+  }
+  .provider-model-tile:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-2);
+  }
+  .provider-model-tile.is-selected {
+    border-color: var(--active-border);
+    background: color-mix(in srgb, var(--active-bg) 76%, var(--surface));
+  }
+  .provider-model-select,
+  .provider-model-delete {
+    display: grid;
+    width: 20px;
+    height: 26px;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    color: var(--ink-400);
+    cursor: pointer;
+    outline: none;
+  }
+  .provider-model-delete:hover {
+    color: var(--danger);
+  }
+  .provider-model-indicator {
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--ink-400);
+    border-radius: 2px;
+  }
+  .provider-model-tile.is-selected .provider-model-indicator {
+    border-color: var(--accent);
+    background: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+  .provider-model-input {
+    min-width: 0;
+    height: 26px;
+    border: 0;
+    background: transparent;
+    color: var(--ink-950);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    outline: none;
+  }
+  .provider-model-input::placeholder {
+    color: var(--ink-500);
+  }
+  .settings-empty {
+    padding: 36px 16px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-500);
+  }
+}

@@ -1,0 +1,103 @@
+/* Tasks — единственный цветной вход в полосе: тёмно-оранжевая плашка.
+   Оранжевый разбавлен приглушённым ink, а не белым: тон остаётся узнаваемым,
+   но не светится на чёрной панели. */
+.quickbar-btn.is-tasks {
+  border-color: color-mix(in srgb, var(--graph-orange, #f0883e) 26%, transparent);
+  background: color-mix(in srgb, var(--graph-orange, #f0883e) 11%, var(--surface));
+  color: color-mix(in srgb, var(--graph-orange, #f0883e) 62%, var(--text-muted, #6f6f6e));
+}
+.quickbar-btn.is-tasks svg { opacity: .9; }
+.quickbar-btn.is-tasks:hover {
+  border-color: color-mix(in srgb, var(--graph-orange, #f0883e) 38%, transparent);
+  background: color-mix(in srgb, var(--graph-orange, #f0883e) 16%, var(--surface));
+  color: color-mix(in srgb, var(--graph-orange, #f0883e) 70%, var(--text-muted, #6f6f6e));
+}
+.quickbar-btn.is-tasks.is-active {
+  border-color: color-mix(in srgb, var(--graph-orange, #f0883e) 52%, transparent);
+  background: color-mix(in srgb, var(--graph-orange, #f0883e) 24%, var(--surface));
+  color: color-mix(in srgb, var(--graph-orange, #f0883e) 80%, var(--text-muted, #6f6f6e));
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--graph-orange, #f0883e) 50%, transparent);
+}
+/* Narrow window: every entry stays reachable and clickable; the captions go
+   first so the strip never starts eating the workspace width. */
+@media (max-width: 940px) {
+  .quickbar { gap: 5px; padding: 0 5px; }
+  .quickbar-btn { padding: 0 6px; }
+  .quickbar-btn span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quickbar-btn { transition: none; }
+}
+
+/* ─── Saved chat IDs — instant name search + the shared mono scrollbar ──────
+   The modal used a plain `overflow-auto` box; the list now scrolls with
+   ChatMonoScroll, so it gets the same hairline rail as the rest of the app.
+   The row sits directly under the save form and filters as you type. */
+
+.chat-bookmarks-search { margin-top: 10px; }
+
+.chat-bookmarks-count {
+  flex: 0 0 auto;
+  font: 400 9.5px/1 var(--terminal-font);
+  color: var(--ink-500);
+  font-variant-numeric: tabular-nums;
+}
+
+.chat-bookmarks-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: 8px;
+}
+
+.chat-bookmarks-list .chat-mono-scroll-viewport {
+  padding: 0 12px 12px;
+}
+
+.chat-bookmarks-list .chat-history-empty {
+  min-height: 220px;
+}
+
+/* ─── Chat tool stream: status mark is a glyph, not a pill ───────────────────
+   The done state used to paint a green badge behind the tick, which shouted
+   over the tool name. The mark is now one small mono glyph that sits on the
+   text baseline: neutral when done, dim when running, muted red only on fail.
+   Declared last so no older pill rule (radius/background/padding) survives. */
+.tool-row .tool-line .tool-status-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 10px;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-family: var(--terminal-font);
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  text-align: center;
+  color: var(--ink-500);
+  transition: color .12s ease;
+}
+.tool-row.is-done .tool-line .tool-status-mark {
+  color: var(--ink-500);
+}
+.tool-row.is-running .tool-line .tool-status-mark {
+  color: var(--ink-600);
+  animation: tool-status-pulse 1.1s ease-in-out infinite;
+}
+.tool-row.is-fail .tool-line .tool-status-mark {
+  color: color-mix(in srgb, var(--danger, #ef4444) 72%, var(--ink-500));
+}
+@media (prefers-reduced-motion: reduce) {
+  .tool-row.is-running .tool-line .tool-status-mark {
+    animation: none;
+  }
+}

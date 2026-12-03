@@ -1,0 +1,111 @@
+@layer components  {
+
+
+  .chat-history-search-clear {
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--ink-500);
+    cursor: pointer;
+  }
+
+  .chat-history-search-clear:hover {
+    background: var(--hover-bg);
+    color: var(--ink-900);
+  }
+
+  .chat-history-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    margin-top: 8px;
+    padding: 0 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .chat-history-empty {
+    flex: 1 1 auto;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 24px 16px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-500);
+  }
+
+  .chat-history-empty-icon {
+    width: 18px;
+    height: 18px;
+    opacity: 0.55;
+    color: var(--ink-500);
+  }
+
+  .chat-history-row {
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+
+  .chat-history-row:hover {
+    background: var(--hover-bg);
+    border-color: color-mix(in srgb, var(--border) 80%, transparent);
+  }
+
+  .chat-history-row.is-active {
+    background: var(--active-bg);
+    border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+  }
+
+  .chat-history-row-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 9px 10px;
+    text-align: left;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .chat-history-row-title-line {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .chat-history-row-title {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink-900);
+  }
+
+  .chat-history-row.is-active .chat-history-row-title {
+    color: var(--ink-950);
+  }
+}

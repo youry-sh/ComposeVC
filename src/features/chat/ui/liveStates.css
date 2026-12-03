@@ -1,0 +1,540 @@
+/* Live states of a turn, in the timeline language:
+   A4 waveform thinking · B5 sub-agents as timeline events · C1 memory countdown.
+   Motion is CSS only (no per-frame React). Theme tokens; 2px controls. */
+
+:root {
+  --live-run: var(--graph-orange, #f0883e);
+  --live-ok: var(--graph-green, #898988);
+  --live-bad: var(--danger, #f85149);
+  --live-mono: var(--terminal-font, "JetBrains Mono", ui-monospace, monospace);
+}
+
+/* ── A4 · thinking: three breathing dots, no label chrome ─────────────── */
+.thinking-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.thinking-block.has-meta {
+  padding-top: 2px;
+}
+.thinking-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 18px;
+  user-select: none;
+}
+.thinking-dots {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 12px;
+}
+.thinking-dots i {
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--live-ok);
+  opacity: 0.3;
+  animation: thinking-dot-breathe 1.35s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.thinking-dots i:nth-child(2) { animation-delay: 0.16s; }
+.thinking-dots i:nth-child(3) { animation-delay: 0.32s; }
+@keyframes thinking-dot-breathe {
+  0%, 100% { opacity: 0.28; transform: scale(0.8); box-shadow: none; }
+  32% { opacity: 1; transform: scale(1.1); box-shadow: 0 0 7px color-mix(in srgb, var(--live-ok) 70%, transparent); }
+}
+.thinking-status {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 11.5px/1.5 var(--live-mono);
+  letter-spacing: 0.01em;
+  color: var(--ink-600);
+}
+.thinking-rate {
+  flex: none;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-500);
+  font: 10.5px var(--live-mono);
+  font-variant-numeric: tabular-nums;
+}
+.thinking-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding-left: 18px;
+  font: 10.5px var(--live-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-500);
+}
+.chat-rail-think .thinking-dots { gap: 2px; height: 10px; }
+.chat-rail-think .thinking-dots i { width: 3px; height: 3px; }
+.chat-rail-think .thinking-indicator { gap: 5px; min-height: 15px; }
+.chat-rail-think .thinking-status { font-size: 10px; }
+@media (prefers-reduced-motion: reduce) {
+  .thinking-dots i { animation: none; opacity: 0.55; transform: none; }
+}
+
+/* ── B5 · sub-agents as timeline events ───────────────────────────────── */
+.tool-subagent {
+  gap: 6px;
+  padding: 4px 0 2px 2px;
+}
+.tool-subagent-head {
+  align-items: center;
+  gap: 6px;
+}
+/* Event dot: orange pulse while running, green when done, red on failure. */
+.sa-dot {
+  flex: none;
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid var(--ink-600);
+  background: var(--bg);
+}
+.tool-subagent.is-live > .tool-subagent-head .sa-dot,
+.tool-subagent-unit.is-running .sa-dot {
+  border-color: var(--live-run);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--live-run) 20%, transparent);
+  animation: sa-pulse 1.4s ease-in-out infinite;
+}
+.tool-subagent.is-done > .tool-subagent-head .sa-dot,
+.tool-subagent-unit.is-done .sa-dot {
+  border-color: var(--live-ok);
+  background: var(--live-ok);
+}
+.tool-subagent.is-fail > .tool-subagent-head .sa-dot,
+.tool-subagent-unit.is-fail .sa-dot {
+  border-color: var(--live-bad);
+  background: var(--live-bad);
+}
+@keyframes sa-pulse {
+  50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--live-run) 6%, transparent); }
+}
+.tool-subagent-title {
+  font: 500 12px var(--live-mono);
+  color: var(--ink-950);
+}
+.tool-subagent-mode,
+.tool-subagent-count {
+  height: 17px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  border-radius: 2px;
+  background: var(--surface-3, #161615);
+  color: var(--ink-600);
+  font: 10px var(--live-mono);
+}
+.tool-subagent-status {
+  margin-left: auto;
+  font: 10px var(--live-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+.tool-subagent.is-live .tool-subagent-status { color: var(--live-run); }
+.tool-subagent.is-done .tool-subagent-status { color: var(--live-ok); }
+.tool-subagent-toggle {
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 2px;
+  border-color: var(--border);
+  background: transparent;
+  font: 10px var(--live-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Units: each agent is its own event on a shared vertical rail. */
+.tool-subagent-units {
+  position: relative;
+  gap: 0;
+  padding-left: 0;
+}
+.tool-subagent-unit,
+.tool-subagent-unit.is-running,
+.tool-subagent-unit.is-done,
+.tool-subagent-unit.is-fail {
+  position: relative;
+  padding: 0 0 10px 18px;
+  border: 0;
+}
+.tool-subagent-unit::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 12px;
+  bottom: 0;
+  width: 1px;
+  background: var(--border-strong);
+}
+.tool-subagent-unit:last-child::before { display: none; }
+.tool-subagent-unit-head {
+  position: relative;
+  align-items: center;
+  gap: 8px;
+}
+.tool-subagent-unit-head .sa-dot {
+  position: absolute;
+  left: -18px;
+  top: 50%;
+  margin-top: -4.5px;
+}
+.tool-subagent-unit-idx {
+  font: 10px var(--live-mono);
+  letter-spacing: 0.12em;
+  color: var(--ink-500);
+}
+.tool-subagent-unit.is-running .tool-subagent-unit-idx { color: var(--live-run); }
+.tool-subagent-unit.is-done .tool-subagent-unit-idx { color: var(--live-ok); }
+.tool-subagent-unit-title {
+  font: 11.5px var(--live-mono);
+  color: var(--ink-900);
+}
+.tool-subagent-unit-status {
+  font: 10px var(--live-mono);
+  color: var(--ink-500);
+}
+
+/* The newest calls of a running agent: indented under it, each one rises in. */
+.tool-subagent-children,
+.tool-subagent-unit .tool-subagent-children {
+  margin: 4px 0 0 0;
+  padding-left: 10px;
+  border-left: 1px solid var(--border-strong);
+  gap: 1px;
+}
+.tool-subagent.is-live > .tool-subagent-children { margin-left: 4px; }
+.tool-subagent-child {
+  font: 10.5px/1.6 var(--live-mono);
+  animation: sa-rise 0.35s ease both;
+}
+.tool-subagent-child .tool-prompt { display: none; }
+.tool-subagent-child-name { color: var(--ink-700); }
+.tool-subagent-child.is-running .tool-subagent-child-name { color: var(--live-run); }
+.tool-subagent-child-sub { color: var(--ink-500); }
+@keyframes sa-rise {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.sa-done {
+  margin-top: 2px;
+  font: 10.5px var(--live-mono);
+  color: var(--live-ok);
+}
+.tool-subagent.is-live > .sa-done { display: none; }
+.sa-done.is-fail { color: var(--live-bad); }
+.tool-subagent-answer,
+.tool-subagent-unit-answer {
+  padding: 2px 0 0 10px;
+  border-left: 2px solid color-mix(in srgb, var(--live-ok) 55%, var(--border));
+  font: 11px/1.5 var(--live-mono);
+  color: var(--ink-800);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sa-dot, .tool-subagent-child { animation: none; }
+}
+
+/* ── C1 · memory countdown above the composer ─────────────────────────── */
+.memory-dig-bar.is-countdown {
+  margin-bottom: 8px;
+  padding: 7px 10px 8px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  animation: none;
+}
+.memory-dig-bar.is-countdown .memory-dig-head {
+  gap: 8px;
+  padding: 0;
+}
+.memory-dig-state {
+  flex: none;
+  width: 12px;
+  display: inline-flex;
+  justify-content: center;
+  color: var(--live-ok);
+  font: 11px var(--live-mono);
+}
+.memory-dig-bar.is-error .memory-dig-state { color: var(--live-bad); }
+/* Braille-free spinner: a 2px ring with an orange arc, pure CSS. */
+.memory-dig-spin {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  border-top-color: var(--live-run);
+  animation: memory-dig-spin 0.8s linear infinite;
+}
+@keyframes memory-dig-spin { to { transform: rotate(360deg); } }
+.memory-dig-bar.is-countdown .memory-dig-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font: 12px var(--live-mono);
+  color: var(--ink-950);
+}
+.memory-dig-phase { color: var(--ink-600); }
+.memory-dig-bar.is-running .memory-dig-phase { color: var(--live-run); }
+.memory-dig-bar.is-countdown .memory-dig-timer {
+  min-width: 0;
+  font: 11px var(--live-mono);
+  color: var(--ink-600);
+}
+.memory-dig-bar.is-countdown .memory-dig-btn {
+  height: 20px;
+  border-radius: 2px;
+  background: transparent;
+  font: 10px var(--live-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.memory-dig-bar.is-countdown .memory-dig-rail {
+  height: 3px;
+  margin: 6px 0;
+  border-radius: 2px;
+  background: var(--border);
+  overflow: hidden;
+}
+.memory-dig-bar.is-countdown .memory-dig-rail > span {
+  border-radius: 2px;
+  background: var(--live-run);
+}
+.memory-dig-bar.is-done .memory-dig-rail > span { background: var(--live-ok); }
+.memory-dig-stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding-left: 20px;
+  font: 10.5px var(--live-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-500);
+}
+.memory-dig-stats > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+.memory-dig-stats .memory-dig-last {
+  display: block;
+  flex: 1 1 auto;
+  text-align: right;
+  min-width: 0;
+  justify-content: flex-end;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-400);
+}
+.memory-dig-error { color: var(--live-bad); }
+@media (prefers-reduced-motion: reduce) {
+  .memory-dig-spin { animation: none; }
+}
+
+/* ── sub-agents line above the composer — same shape as the memory line ── */
+.subagent-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 7px 10px 6px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.subagent-bar-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.subagent-bar .subagent-bar-spin {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin: 0 1px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  border-top-color: var(--live-run);
+  background: none;
+  animation: memory-dig-spin 0.8s linear infinite;
+}
+.subagent-bar .subagent-bar-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 12px var(--live-mono);
+  color: var(--ink-950);
+}
+.subagent-bar-phase { color: var(--live-run); }
+.subagent-bar .subagent-bar-count {
+  flex: none;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 11px var(--live-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-600);
+}
+.subagent-bar-rail {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--border);
+  overflow: hidden;
+}
+.subagent-bar-rail > span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--live-run);
+  transform-origin: left center;
+  transition: transform 0.4s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .subagent-bar .subagent-bar-spin { animation: none; }
+}
+
+/* ── memory «итог» modal ── */
+.memory-brief-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.66);
+  animation: memory-brief-in 0.14s ease;
+}
+@keyframes memory-brief-in { from { opacity: 0; } }
+.memory-brief {
+  width: min(760px, 100%);
+  max-height: min(80vh, 820px);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background: var(--bg);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+.memory-brief-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 10px 10px 10px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.memory-brief-kick {
+  flex: none;
+  font: 10.5px var(--live-mono);
+  letter-spacing: 0.22em;
+  color: var(--ink-950);
+}
+.memory-brief-stats {
+  display: flex;
+  gap: 12px;
+  min-width: 0;
+  font: 10.5px var(--live-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-500);
+}
+.memory-brief-stats > span { display: inline-flex; align-items: center; gap: 4px; }
+.memory-brief-close {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink-500);
+  cursor: pointer;
+}
+.memory-brief-close:hover { border-color: var(--border); color: var(--ink-950); }
+.memory-brief-scroll { flex: 1 1 auto; min-height: 0; }
+.memory-brief-body {
+  padding: 14px 18px 18px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.memory-brief-label {
+  margin: 4px 0 8px;
+  font: 10px var(--live-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+.memory-brief-label:not(:first-child) { margin-top: 18px; }
+.memory-brief-findings {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.memory-brief-findings li {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  gap: 2px 10px;
+  padding: 6px 0 6px 10px;
+  border-left: 2px solid var(--border-strong);
+}
+.memory-brief-findings li.is-critical { border-left-color: var(--live-bad); }
+.memory-brief-findings li.is-high { border-left-color: var(--live-run); }
+.memory-brief-findings li.is-medium { border-left-color: var(--ink-500); }
+.memory-brief-rel {
+  font: 10px/1.9 var(--live-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+.memory-brief-findings li.is-critical .memory-brief-rel { color: var(--live-bad); }
+.memory-brief-findings li.is-high .memory-brief-rel { color: var(--live-run); }
+.memory-brief-finding { color: var(--ink-900); font-size: 12.5px; }
+.memory-brief-source {
+  grid-column: 2;
+  font: 10.5px var(--live-mono);
+  color: var(--ink-500);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.memory-brief-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 8px 16px;
+  border-top: 1px solid var(--border);
+  font: 10.5px var(--live-mono);
+  color: var(--ink-500);
+}
+.memory-brief-foot > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .memory-brief-scrim { animation: none; }
+}

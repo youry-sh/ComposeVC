@@ -1,0 +1,121 @@
+/* ─── Flat console tool stream (no cards / indicators) ─── */
+@layer components  {
+
+
+  .tool-subagent-unit-head {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .tool-subagent-unit-idx {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--ink-600);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tool-subagent-unit-title {
+    min-width: 0;
+    flex: 1 1 auto;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-800);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tool-subagent-unit-status {
+    flex-shrink: 0;
+    font-size: 10px;
+    color: var(--ink-600);
+    max-width: 45%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tool-subagent-unit.is-running .tool-subagent-unit-status {
+    color: var(--ink-700);
+  }
+
+  .tool-subagent-unit-answer {
+    font-size: 10px;
+    line-height: 1.4;
+    color: var(--ink-500);
+    padding-left: 11px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .tool-subagent-children {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-left: 12px;
+    border-left: 1px solid var(--ink-250);
+    min-width: 0;
+  }
+
+  .tool-subagent-unit .tool-subagent-children {
+    margin-left: 4px;
+  }
+
+  .tool-subagent-child {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+    font-size: 10.5px;
+    line-height: 1.35;
+  }
+
+  /* Full ask/otp cards under a unit: stack header + card (parallel asks stay independent) */
+  .tool-subagent-child.is-ask-child {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 4px 0 6px;
+  }
+
+  .tool-subagent-child-line {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .tool-subagent-child-name {
+    flex-shrink: 0;
+    color: var(--ink-600);
+  }
+
+  .tool-subagent-child.is-running .tool-subagent-child-name {
+    color: var(--ink-700);
+  }
+
+  .tool-subagent-child-unit {
+    flex-shrink: 1;
+    max-width: 40%;
+    color: #747473;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 10px;
+  }
+
+  .tool-subagent-child-sub {
+    min-width: 0;
+    flex: 1 1 auto;
+    color: var(--ink-500);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

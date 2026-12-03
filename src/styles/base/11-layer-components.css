@@ -1,0 +1,110 @@
+@layer components  {
+
+
+  .chat-composer-shell {
+    position: relative;
+    min-width: 0;
+    border-radius: 2px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: border-color 0.15s ease;
+    overflow: visible;
+  }
+  .chat-composer-shell:focus-within {
+    border-color: var(--focus-border);
+  }
+  .chat-composer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    padding: 0 8px 8px;
+    overflow: visible;
+  }
+  .chat-composer-icon-btn {
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    border-radius: 2px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-500);
+    cursor: pointer;
+    outline: none;
+    transition: color 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+  }
+  .chat-composer-icon-btn:hover {
+    color: var(--ink-950);
+    background: var(--hover-bg);
+    border-color: var(--border);
+  }
+  .chat-composer-icon-btn:focus-visible {
+    border-color: var(--focus-border);
+    color: var(--ink-950);
+  }
+  .chat-composer-icon-btn svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
+  }
+  /* Text buttons that replace the two composer icon buttons while the agent
+     runs (Queue / Stop) — same height and radius as the icon row. */
+  .chat-composer-text-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 26px;
+    padding: 0 8px;
+    flex: none;
+    border-radius: 2px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--ink-900);
+    font-family: var(--terminal-font);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    outline: none;
+    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  }
+  .chat-composer-text-btn:hover:not(:disabled) {
+    background: var(--ink-200);
+    border-color: var(--ink-500);
+    color: var(--ink-950);
+  }
+  .chat-composer-text-btn:focus-visible {
+    border-color: var(--focus-border);
+  }
+  .chat-composer-text-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  .chat-composer-text-btn.is-danger {
+    border-color: var(--danger-border);
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
+  .chat-composer-text-btn.is-danger:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--danger) 16%, var(--surface-2));
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+
+  .context-ring {
+    position: relative;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    overflow: visible;
+  }
+}

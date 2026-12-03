@@ -1,0 +1,115 @@
+@layer components  {
+
+  .proxy-log-row {
+    display: flex;
+    gap: 8px;
+    padding: 3px 6px;
+    border-radius: 6px;
+    transition: background 0.12s ease;
+  }
+  .proxy-log-row:hover {
+    background: var(--hover-bg);
+  }
+  .proxy-terminal {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 8px 10px;
+    margin: 0 6px 6px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--bg) 92%, #131312 8%);
+    border: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    line-height: 1.55;
+    scrollbar-width: thin;
+  }
+  .proxy-terminal-row {
+    display: flex;
+    gap: 10px;
+    padding: 1px 2px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .proxy-terminal-row:hover {
+    background: var(--hover-bg);
+  }
+  .proxy-term-time {
+    flex-shrink: 0;
+    color: var(--ink-500);
+    font-size: 10px;
+    user-select: none;
+  }
+  .proxy-term-model {
+    color: var(--ink-500);
+    margin-right: 6px;
+  }
+  .proxy-term-msg {
+    flex: 1;
+    min-width: 0;
+    font-size: 11px;
+    color: var(--ink-800);
+  }
+  .proxy-term-msg.is-err {
+    color: var(--status-err, #f87171);
+  }
+  .proxy-error-banner {
+    padding: 8px 14px;
+    font-size: 11px;
+    color: var(--danger, #f87171);
+    border-bottom: 1px solid color-mix(in srgb, var(--danger, #f87171) 20%, transparent);
+    background: color-mix(in srgb, var(--danger, #f87171) 8%, transparent);
+  }
+  .proxy-oauth-card {
+    margin: 8px 14px 0;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+    background: var(--surface);
+    padding: 10px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .proxy-detail-strip {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 14px;
+    border-bottom: 0;
+    background: transparent;
+  }
+  .proxy-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-bottom: 0;
+    background: color-mix(in srgb, var(--panel-header-bg) 30%, transparent);
+  }
+  /* Calm proxy layout: hierarchy comes from spacing and surfaces, not outlines. */
+  .proxy-workspace .proxy-sidebar,
+  .proxy-workspace .proxy-soft-card,
+  .proxy-workspace .proxy-provider-icon,
+  .proxy-workspace .proxy-provider-icon-custom,
+  .proxy-workspace .proxy-pill,
+  .proxy-workspace .proxy-mono-box,
+  .proxy-workspace .proxy-pin-chip,
+  .proxy-workspace .proxy-oauth-card,
+  .proxy-workspace .proxy-modal,
+  .proxy-workspace .proxy-modal-head,
+  .proxy-workspace .proxy-modal-foot {
+    border: 0;
+  }
+  .proxy-workspace .proxy-soft-card.is-fav {
+    box-shadow: none;
+  }
+
+  .proxy-empty {
+    padding: 40px 16px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-500);
+  }
+}

@@ -1,0 +1,117 @@
+@layer components  {
+
+	  .agent-prompt-search-ico {
+	    width: 14px;
+	    height: 14px;
+	    color: var(--ink-500);
+	    flex-shrink: 0;
+	  }
+	  .agent-prompt-search-input {
+	    flex: 1;
+	    padding: 7px 10px;
+	    border-radius: 8px;
+	    font-size: 11.5px;
+	  }
+	  .agent-prompt-grid {
+	    display: grid;
+	    grid-template-columns: repeat(4, 1fr);
+	    gap: 10px;
+	  }
+	  @media (max-width: 1100px) {
+	    .agent-prompt-grid {
+	      grid-template-columns: repeat(3, 1fr);
+	    }
+	  }
+	  @media (max-width: 780px) {
+	    .agent-prompt-grid {
+	      grid-template-columns: repeat(2, 1fr);
+	    }
+	  }
+	  @media (max-width: 480px) {
+	    .agent-prompt-grid {
+	      grid-template-columns: 1fr;
+	    }
+	  }
+	  .agent-prompt-toast {
+	    position: fixed;
+	    bottom: 48px;
+	    left: 50%;
+	    transform: translateX(-50%);
+	    display: flex;
+	    align-items: center;
+	    gap: 6px;
+	    padding: 8px 16px;
+	    border-radius: 10px;
+	    background: var(--surface-2);
+	    border: 1px solid var(--border);
+	    color: var(--status-green);
+	    font-size: 11.5px;
+	    font-weight: 600;
+	    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+	    z-index: 9999;
+	    animation: agentPromptToastIn 0.2s ease-out;
+	  }
+	  @keyframes agentPromptToastIn {
+	    from { opacity: 0; transform: translateX(-50%) translateY(8px); }
+	    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+	  }
+
+
+  .shell-rail-footer {
+    margin-top: auto;
+    padding: 12px 10px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .shell-user-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: color-mix(in srgb, var(--accent) 28%, var(--surface-2));
+    color: var(--accent-soft);
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .shell-user-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-900);
+    line-height: 1.2;
+  }
+  .shell-user-plan {
+    font-size: 10px;
+    color: var(--ink-500);
+  }
+
+  .multi-slot {
+    position: relative;
+    background: var(--bg);
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  .multi-slot::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      var(--accent) 0%,
+      color-mix(in srgb, var(--accent) 18%, transparent) 55%,
+      transparent 100%
+    );
+    pointer-events: none;
+    z-index: 2;
+  }
+  .multi-slot + .multi-slot {
+    border-left: 0 !important;
+  }
+}

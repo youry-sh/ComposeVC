@@ -1,0 +1,102 @@
+.devins-modal {
+  width: min(980px, 96vw);
+  height: min(720px, 92vh);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--panel-bg);
+  box-shadow: 0 32px 110px rgba(0, 0, 0, 0.66);
+  overflow: hidden;
+  animation: devins-modal-in 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes devins-modal-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.994); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .devins-scrim,
+  .devins-modal { animation: none; }
+  
+}
+
+.devins-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+  padding: 11px 12px 11px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-header-bg);
+}
+
+.devins-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background: var(--surface-2);
+  color: var(--ink-900);
+}
+
+.devins-badge svg {
+  width: 15px;
+  height: 15px;
+}
+
+.devins-head-text {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.devins-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-950);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.devins-model-tag {
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface-2);
+  color: var(--ink-600);
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.devins-sub {
+  margin-top: 3px;
+  color: var(--ink-500);
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.devins-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}

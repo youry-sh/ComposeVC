@@ -1,0 +1,119 @@
+/* ─── Flat console tool stream (no cards / indicators) ─── */
+@layer components  {
+
+
+  .tool-sub {
+    min-width: 0;
+    flex: 1 1 auto;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--ink-500);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tool-row.is-running .tool-sub {
+    color: var(--ink-600);
+  }
+
+  .tool-body {
+    margin: 0;
+    padding: 0 0 0 1.35em;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .tool-body-line {
+    font-size: 10.5px;
+    line-height: 1.45;
+    color: var(--ink-500);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .tool-body-line.is-fail {
+    color: #7e7e7d;
+  }
+
+  .changed-files-summary {
+    margin-top: 14px;
+    border-top: 1px solid var(--border-subtle, #d5d5d4);
+    padding-top: 10px;
+    font-family: "JetBrains Mono", "Fira Code", monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .changed-files-title {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .changed-files-list {
+    display: grid;
+    gap: 4px;
+    margin-top: 8px;
+  }
+
+  .changed-file-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 10px;
+    align-items: baseline;
+  }
+
+  .changed-file-path {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .changed-files-add { color: var(--ok); }
+  .changed-files-del { color: var(--danger); }
+
+  /* Quiet tool detail lines (no shouty body text) */
+  .tool-row .tool-detail-line {
+    font-size: 10.5px;
+    font-weight: 400;
+    color: var(--ink-500);
+  }
+
+  .tool-row .tool-detail {
+    margin: 0;
+    padding: 0 0 0 1.35em;
+    border-top: 0;
+  }
+
+  /* ask_user — human-in-the-loop, same mono family as tools */
+  .tool-row.is-ask.is-running {
+    gap: 4px;
+  }
+
+  .tool-ask {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 2px 0 2px 1.35em;
+  }
+
+  .tool-ask-q {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-800);
+    line-height: 1.4;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .tool-ask-a {
+    font-size: 10.5px;
+    color: var(--ink-600);
+    line-height: 1.4;
+  }
+}

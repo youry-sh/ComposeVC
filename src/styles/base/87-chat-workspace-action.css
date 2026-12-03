@@ -1,0 +1,118 @@
+.chat-workspace-action {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink-500);
+  line-height: 1;
+  cursor: pointer;
+  transition: background .14s ease, color .14s ease, border-color .14s ease;
+}
+.chat-workspace-action:focus-visible {
+  outline: 1px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+.chat-workspace-action:hover {
+  background: var(--active-bg);
+  border-color: var(--border-strong);
+  color: var(--ink-950);
+}
+.chat-rail-subhead {
+  height: 24px;
+  border-bottom: 1px solid var(--border);
+}
+/* Pager for a workspace that holds more chats than the stage can show at once:
+   `n / total` between two arrows, and both arrows do exactly what ← / → do, so
+   the count and the keys can never disagree. */
+.chat-rail-pager {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+.chat-rail-pager-btn {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink-500);
+  line-height: 0;
+  cursor: pointer;
+  transition: background .12s ease, color .12s ease, border-color .12s ease;
+}
+.chat-rail-pager-btn svg { display: block; width: 12px; height: 12px; }
+.chat-rail-pager-btn:hover {
+  background: var(--active-bg);
+  border-color: var(--border-strong);
+  color: var(--ink-950);
+}
+.chat-rail-pager-btn:active { background: var(--hover-bg); }
+.chat-rail-pager-btn:focus-visible { outline: 1px solid var(--focus-ring); outline-offset: 1px; }
+.chat-rail-pager-label {
+  min-width: 26px;
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--ink-600);
+  white-space: nowrap;
+}
+.chat-rail-pager-sep { opacity: .45; margin: 0 1px; }
+
+.chat-rail-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.chat-rail-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border-radius: 0;
+  color: var(--ink-600);
+  cursor: grab;
+  transition: background .12s ease, color .12s ease;
+}
+.chat-rail-item:active { cursor: grabbing; }
+.chat-rail-item.is-open:not(.is-active) {
+  box-shadow: inset 3px 0 0 color-mix(in srgb, var(--ink-500) 70%, transparent);
+}
+/* Row 1 — the panel button and its close control; row 2 is the git badge. */
+.chat-rail-main {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.chat-rail-item:hover { background: var(--hover-bg); color: var(--ink-800); }
+.chat-rail-item.is-active {
+  background: color-mix(in srgb, var(--ink-950) 10%, var(--surface));
+  color: var(--ink-950);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink-950) 28%, var(--border));
+}
+.chat-rail-item.is-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 0;
+  background: var(--ink-950);
+}

@@ -1,0 +1,110 @@
+@layer utilities  {
+
+  .chat-mono-scroll:hover .chat-mono-scroll-thumb,
+  .chat-mono-scroll.is-active .chat-mono-scroll-thumb {
+    opacity: 0.9;
+    background: linear-gradient(
+      180deg,
+      var(--accent-hover) 0%,
+      color-mix(in srgb, var(--accent) 55%, transparent) 42%,
+      color-mix(in srgb, var(--accent) 18%, transparent) 80%,
+      transparent 100%
+    );
+  }
+  .chat-mono-scroll-thumb:active {
+    cursor: grabbing;
+    opacity: 1;
+  }
+  /* Floating «jump to bottom» — terminal monochrome, only visible once the user scrolls away. */
+  .chat-mono-scroll-jump {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 6;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border-radius: 2px;
+    border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border));
+    background: color-mix(in srgb, var(--surface-2) 55%, transparent);
+    color: color-mix(in srgb, var(--accent) 70%, var(--ink-700));
+    font-family: var(--terminal-font);
+    opacity: 0.55;
+    cursor: pointer;
+    backdrop-filter: none;
+    animation: chat-jump-in 0.14s ease-out;
+    transition: opacity 0.15s ease, background 0.15s ease, transform 0.15s ease,
+      border-color 0.15s ease;
+  }
+  .chat-mono-scroll-jump:hover:not(:disabled) {
+    opacity: 0.95;
+    background: color-mix(in srgb, var(--accent) 16%, var(--surface-2));
+    border-color: color-mix(in srgb, var(--accent) 48%, var(--border));
+    transform: translateY(-1px);
+  }
+  .chat-mono-scroll-jump:active {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  .chat-mono-scroll-jump:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 1px;
+  }
+  .chat-mono-scroll-jump svg {
+    width: 14px;
+    height: 14px;
+  }
+  @keyframes chat-jump-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 0.55;
+      transform: translateY(0);
+    }
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Markdown editor styles */
+  .prose-editor {
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--ink-800);
+    line-height: 1.7;
+    font-size: 14px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .prose-editor .md-h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--ink-950);
+    margin: 24px 0 12px;
+    line-height: 1.3;
+  }
+  .prose-editor .md-h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink-900);
+    margin: 20px 0 10px;
+    line-height: 1.3;
+  }
+  .prose-editor .md-h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink-900);
+    margin: 16px 0 8px;
+  }
+  .prose-editor .md-p {
+    margin: 8px 0;
+  }
+}

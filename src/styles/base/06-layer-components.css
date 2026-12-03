@@ -1,0 +1,120 @@
+@layer components  {
+
+  .shell-workspace-sub {
+    font-size: 10px;
+    color: var(--ink-500);
+    margin-top: 2px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .shell-rail-scroll {
+    padding: 8px 0;
+  }
+  .shell-nav-section {
+    padding: 8px 8px 2px;
+  }
+  .shell-nav-section.has-divider {
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .shell-nav-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .shell-nav-label {
+    display: none;
+  }
+  .shell-nav-foot {
+    flex-shrink: 0;
+    border-top: 1px solid var(--border);
+    background: var(--sidebar-tint);
+  }
+  .shell-nav-section-foot {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .shell-nav-btn {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 0;
+    border-radius: 2px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-align: center;
+    cursor: pointer;
+    transition: background 120ms linear, border-color 120ms linear, color 120ms linear;
+    position: relative;
+  }
+  .shell-nav-btn:hover {
+    background: var(--hover-bg);
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .shell-nav-btn:focus-visible {
+    outline: 1px solid var(--focus-border);
+    outline-offset: 1px;
+  }
+  .shell-nav-btn:active {
+    transform: none;
+  }
+  .shell-nav-btn.is-active {
+    background: var(--active-bg);
+    border-color: var(--active-border);
+    color: var(--active-fg);
+  }
+  .shell-nav-btn.is-active::before {
+    content: "";
+    position: absolute;
+    left: -9px;
+    top: 7px;
+    bottom: 7px;
+    width: 2px;
+    background: var(--accent);
+    pointer-events: none;
+  }
+  .shell-nav-btn.is-active .shell-nav-ico {
+    color: var(--accent);
+  }
+  .shell-nav-ico {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--text-muted);
+    stroke-width: 1.6;
+    transition: color 120ms linear;
+  }
+  .shell-nav-btn:hover .shell-nav-ico {
+    color: var(--text);
+  }
+
+  .ide-tools-shell {
+    border-radius: 0;
+  }
+  .ide-library-header {
+    background: var(--panel-header-bg);
+    color: var(--text);
+  }
+  .ide-library-sidebar {
+    background: var(--sidebar-tint);
+  }
+  /* Installed list: one calm line per entry — the row grid and its height come
+     from the component, so this file keeps only the breathing room around it. */
+  .ide-library-list {
+    padding: 3px 0 6px;
+  }
+  .ide-library-editor {
+    background: var(--bg);
+  }
+}

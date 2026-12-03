@@ -1,0 +1,117 @@
+/* ── Runner header: muted value line + one mono number (M12) ─────────────
+   One line only: the tagline is decorative, the number is the fact. Both sit
+   on the same baseline, the tagline gives up its space first. */
+.runner-head-value {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+.runner-head-value-text {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--ink-500);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.runner-head-value-num {
+  flex: 0 0 auto;
+  font: 500 11px/1 var(--terminal-font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+  color: var(--ink-800);
+}
+.runner-head-value-num.is-warn { color: var(--warn); }
+/* The old ≤800px rule hides the third header line (the long tagline). The value
+   line carries the number, so it must survive on its own higher specificity. */
+.runner-header > div:first-child > div:first-child > div:last-child.runner-head-value { display: flex; }
+
+/* ── Runner "⋯" menu ─────────────────────────────────────────────────────
+   Positioning + row metrics only; the surface reuses the project panel tokens
+   (same hairline menu as `.ui-menu`, but square and one row = one control). */
+.runner-menu-anchor { position: relative; display: inline-flex; flex: 0 0 auto; }
+.runner-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 60;
+  min-width: 176px;
+  max-width: min(260px, calc(100vw - 24px));
+  padding: 3px;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--panel-bg);
+  box-shadow: var(--shadow-menu);
+}
+/* Inside the scrolling table body the caller places the menu itself. */
+.runner-menu.is-fixed { position: fixed; top: auto; right: auto; }
+.runner-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 27px;
+  padding: 0 8px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 1px;
+  background: transparent;
+  font: 500 11px/1 var(--terminal-font);
+  color: var(--ink-800);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.runner-menu-item > svg { flex: 0 0 auto; width: 12px; height: 12px; color: var(--ink-500); }
+.runner-menu-item:hover,
+.runner-menu-item:focus-visible {
+  border-color: var(--border);
+  background: var(--hover-bg) !important;
+  color: var(--ink-950);
+}
+.runner-menu-item:hover > svg,
+.runner-menu-item:focus-visible > svg { color: var(--ink-800); }
+.runner-menu-item:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+.runner-menu-item:disabled,
+.runner-menu-item[aria-disabled="true"] { color: var(--ink-500); opacity: .55; }
+.runner-menu-item.is-danger { color: var(--danger); }
+.runner-menu-item.is-danger > svg { color: var(--danger); }
+.runner-menu-sep { height: 1px; margin: 3px 0; background: var(--border); }
+.runner-menu-btn {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 1px;
+  background: transparent;
+  color: var(--ink-600);
+}
+.runner-menu-btn:hover {
+  border-color: var(--border);
+  background: var(--hover-bg) !important;
+  color: var(--ink-950);
+}
+.runner-menu-btn[aria-expanded="true"] {
+  border-color: var(--border-strong);
+  background: var(--active-bg) !important;
+  color: var(--ink-950);
+}
+.runner-menu-btn > svg { width: 13px; height: 13px; }
+
+/* ── Runner statuses: `interrupted` reuses the project warning tokens ────
+   No new colour: the same `--warn` / `--warn-bg` / `--warn-border` family as
+   `.ui-notice-warn` and `.ui-status-dot.is-warn`. */
+.runner-status { font-family: var(--terminal-font); font-variant-numeric: tabular-nums; }
+.runner-table .runner-status-interrupted,
+.runner-card .runner-status-interrupted { color: var(--warn); }
+.runner-status-interrupted.is-chip {
+  padding: 0 5px;
+  border: 1px solid var(--warn-border);
+  border-radius: 1px;
+  background: var(--warn-bg);
+}

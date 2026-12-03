@@ -1,0 +1,114 @@
+@layer components  {
+
+  .proxy-seg {
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px;
+    border-radius: 0;
+    border: 0;
+    border-right: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--text-muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    cursor: pointer;
+    outline: none;
+    transition: background 0.12s ease, color 0.12s ease;
+  }
+  .proxy-seg:last-child {
+    border-right: 0;
+  }
+  .proxy-seg:hover:not(.is-active) {
+    color: var(--text);
+    background: var(--hover-bg);
+  }
+  .proxy-seg.is-active {
+    background: var(--active-bg);
+    color: var(--accent);
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+  .proxy-action {
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 11px;
+    border-radius: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    outline: none;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+    flex-shrink: 0;
+  }
+  .proxy-action:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .proxy-action-ghost {
+    border: 0;
+    background: transparent;
+    color: var(--ink-600);
+  }
+  .proxy-action-ghost:hover:not(:disabled) {
+    color: var(--ink-950);
+    background: var(--hover-bg);
+  }
+  .proxy-action-quiet {
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--text-dim);
+  }
+  .proxy-action-quiet:hover:not(:disabled) {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--active-bg);
+  }
+  /* Quiet command row: no frame around the controls, they align to the
+     content edge; the counter closes the row on the right. */
+  .proxy-provider-toolbar {
+    min-height: 30px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .proxy-provider-toolbar .proxy-terminal-search {
+    max-width: 30rem;
+  }
+  .proxy-toolbar-count {
+    margin-left: auto;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-left: 12px;
+    border-left: 1px solid var(--border);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-500);
+    white-space: nowrap;
+  }
+  .proxy-toolbar-count b {
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-900);
+  }
+  .proxy-toolbar-count em {
+    font-style: normal;
+    letter-spacing: 0.06em;
+    color: var(--ink-600);
+    font-variant-numeric: tabular-nums;
+  }
+}

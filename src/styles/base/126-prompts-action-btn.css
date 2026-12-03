@@ -1,0 +1,109 @@
+.prompts-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--ink-700);
+  font: 500 11px/1 var(--terminal-font);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.prompts-action-btn:hover:not(:disabled) { border-color: var(--border-strong); color: var(--ink-950); }
+.prompts-action-btn:disabled { opacity: 0.5; cursor: default; }
+.prompts-action-btn.is-danger:hover:not(:disabled) { border-color: var(--danger, #e5534b); color: var(--danger, #e5534b); }
+.prompts-editor { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.prompts-editor-form {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  overflow: hidden;
+}
+.prompts-title-field,
+.prompts-text-field { display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+/* The title row keeps its height — the growing prompt text never squeezes it. */
+.prompts-title-field { flex: 0 0 auto; }
+.prompts-title-field > span,
+.prompts-text-field > span {
+  flex: none;
+  font: 500 9px/1.2 var(--terminal-font);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+.prompts-title-field input {
+  flex: none;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--input-bg);
+  color: var(--ink-900);
+  font: 500 13px/1 var(--terminal-font);
+  outline: none;
+}
+.prompts-title-field input:focus { border-color: var(--border-strong); }
+.prompts-title-field input::placeholder { color: var(--ink-400); }
+.prompts-text-field { flex: 1 1 0; min-height: 0; overflow: hidden; }
+/* Prompt text auto-grows with its content; the ChatMonoScroll wrapper owns the scrollbar. */
+.prompts-text-scroll { flex: 1 1 0; min-height: 0; }
+.prompts-text-scroll textarea {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 100%;
+  flex: none;
+  resize: none;
+  overflow: hidden;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--input-bg);
+  color: var(--ink-800);
+  font: 400 13px/1.6 var(--terminal-font);
+  outline: none;
+  white-space: pre-wrap;
+}
+.prompts-text-scroll textarea:focus { border-color: var(--border-strong); }
+.prompts-text-scroll textarea::placeholder { color: var(--ink-400); }
+.prompts-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  color: var(--ink-500);
+}
+.prompts-state svg { color: var(--ink-300); }
+.prompts-state p { font: 500 13px/1.5 var(--terminal-font); color: var(--ink-700); max-width: 460px; }
+.prompts-state span { font: 400 11px/1.5 var(--terminal-font); color: var(--ink-500); max-width: 460px; }
+.prompts-state.is-error svg { color: var(--danger, #e5534b); }
+.prompts-footer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-top: 1px solid var(--border);
+}
+.prompts-footer-status {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 400 11px/1 var(--terminal-font);
+  color: var(--ink-500);
+}
+.prompts-saved { display: inline-flex; align-items: center; gap: 5px; color: var(--accent-soft); }
+.prompts-save-error { color: var(--danger, #e5534b); overflow-wrap: anywhere; }
+.prompts-chars { color: var(--ink-500); }

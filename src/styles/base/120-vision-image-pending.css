@@ -1,0 +1,116 @@
+.vision-image-pending {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 140px;
+  min-height: 84px;
+  padding: 8px;
+  border: 1px dashed var(--border);
+  background: var(--surface);
+  color: var(--ink-500);
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vision-image-caption {
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  line-height: 1.3;
+  color: var(--ink-500);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Three columns are narrow: chips on their own line, send and its neighbours
+   in one even row on the right so they do not wrap into the chips. */
+.chat-stage.is-split .chat-chip-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  flex: 1 0 100%;
+  width: 100%;
+  padding: 0 16px 6px;
+  gap: 4px;
+  overflow: visible;
+}
+.chat-stage.is-split .model-picker {
+  max-width: none;
+  min-width: 0;
+  width: 100%;
+}
+.chat-stage.is-split .chat-chip-model {
+  max-width: none;
+  width: 100%;
+  min-width: 0;
+}
+.chat-stage.is-split .model-picker-trigger-text {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+.chat-stage.is-split .model-picker-trigger-provider,
+.chat-stage.is-split .model-picker-trigger-sep,
+.chat-stage.is-split .model-picker-ico {
+  display: none;
+}
+.chat-stage.is-split .model-picker-trigger-model {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+.chat-stage.is-split .chat-composer-actions {
+  flex: 1 0 100%;
+  width: 100%;
+  margin-left: 0;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 16px 9px;
+}
+.chat-stage.is-split .chat-composer-icon-btn,
+.chat-stage.is-split .context-ring,
+.chat-stage.is-split .context-ring-btn {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+}
+.chat-stage.is-split .chat-send-fab {
+  width: auto;
+  min-width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  padding: 0 7px;
+  gap: 4px;
+}
+.chat-stage.is-split .chat-send-fab svg { width: 12px; height: 12px; }
+.chat-stage.is-split .chat-send-label { font-size: 10px; }
+.chat-stage.is-split .chat-composer-actions > button:not(.chat-composer-icon-btn):not(.chat-send-fab) {
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+/* Narrow windows: give the chat the room instead of the reserved column. */
+@media (max-width: 1320px) {
+  .chat-shell {
+    grid-template-columns: 196px minmax(0, 1fr) 196px;
+  }
+}
+@media (max-width: 1080px) {
+  .chat-shell { grid-template-columns: 196px minmax(0, 1fr); }
+  .chat-aside { display: none; }
+}
+
+.mcp-market { box-shadow: 0 28px 90px rgba(0,0,0,.55), 0 0 0 1px var(--accent-muted); }
+.mcp-market-card { min-height: 108px; transition: border-color .15s ease, background .15s ease; }
+.mcp-market-card:hover { border-color: var(--ink-400); background: var(--accent-muted); }
+/* Marketplace list/detail share the chat's mono scroller (glowing thumb). */
+.mcp-market-list .chat-mono-scroll-viewport { padding: 12px; }
+.mcp-market-detail .chat-mono-scroll-viewport { padding: 16px; }
+/* Registry loading skeletons — shimmering cards in the same grid as the results. */
+.mcp-skeleton-card { min-height: 108px; border: 1px solid var(--border); padding: 10px 12px; }

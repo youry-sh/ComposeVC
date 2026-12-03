@@ -1,0 +1,117 @@
+.runner-report-steps-head,
+.runner-report-step {
+  display: grid;
+  grid-template-columns: 14px minmax(88px, 138px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+}
+.runner-report-steps-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 26px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-header-bg);
+  font: 600 9px/1 var(--terminal-font);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+.runner-report-steps-head > :last-child { text-align: right; }
+.runner-report-step {
+  min-height: 26px;
+  border-bottom: 1px solid var(--border);
+  font: 400 10px/1.4 var(--terminal-font);
+  color: var(--ink-800);
+}
+.runner-report-step:last-child { border-bottom: 0; }
+.runner-report-step:hover { background: var(--hover-bg); }
+.runner-report-step-mark {
+  flex: 0 0 auto;
+  font-family: var(--terminal-font);
+  color: var(--ink-500);
+}
+.runner-report-step.is-error { box-shadow: inset 2px 0 0 var(--danger); }
+.runner-report-step.is-error .runner-report-step-mark { color: var(--danger); }
+.runner-report-step-name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink-800);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.runner-report-step-label {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink-500);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.runner-report-step.is-error .runner-report-step-label { color: var(--danger); }
+.runner-report-step-time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
+  color: var(--ink-500);
+}
+.runner-report-steps-empty {
+  display: flex;
+  align-items: center;
+  height: calc(100% - 26px);
+  padding: 0 12px;
+  font: 400 10px/1.4 var(--terminal-font);
+  color: var(--ink-500);
+}
+
+/* ── M10 · report text: first screen by default, full text on expand ── */
+.runner-report-text {
+  max-height: min(52vh, 460px);
+  padding: 10px 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 0;
+  background: var(--bg);
+  font: 400 11px/1.62 var(--terminal-font);
+  color: var(--ink-800);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+  scrollbar-width: thin;
+  transition: max-height .18s ease;
+}
+.runner-report-text.is-expanded { max-height: 6000px; }
+.runner-report-text-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font: 500 10px/1 var(--terminal-font);
+  color: var(--ink-600);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.runner-report-text-toggle:hover { color: var(--ink-950); }
+.runner-report-text-toggle:focus-visible { outline: 1px solid var(--accent); outline-offset: 1px; }
+
+/* ── M13 · create modal: three fields, one 26px select rhythm ── */
+.runner-editor.runner-create { width: min(560px, calc(100vw - 36px)) !important; }
+.runner-create-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.runner-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}

@@ -1,0 +1,330 @@
+/* ── ComposeVC Multitool Hub & Mode Switcher ───────────────────────────── */
+.cvc-hub {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #131312;
+  color: #e9e9e8;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+
+.cvc-hub-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+}
+
+
+/* Global reduce-motion override when toggle is enabled */
+html.cvc-reduce-motion *,
+html.cvc-reduce-motion *::before,
+html.cvc-reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Shimmering multi-color text for active/running tabs (Proxy, Coding, Cli-fast) */
+@keyframes cvc-rainbow-text {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+.cvc-hub-tab-rainbow {
+  background: linear-gradient(
+    90deg,
+    #9c9c9b,
+    #80807f,
+    #f43f5e,
+    #f59e0b,
+    #a7a7a6,
+    #9c9c9b
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+  animation: cvc-rainbow-text 2.4s linear infinite;
+  filter: drop-shadow(0 0 8px rgba(128, 128, 127, 0.35));
+}
+
+/* ── Hub top bar */
+.cvc-hub-header {
+  position: relative;
+  z-index: 20;
+  height: 58px;
+  padding: 0 18px 0 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  -webkit-app-region: drag;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.55) 75%, rgba(0, 0, 0, 0) 100%);
+}
+.cvc-hub-brand {
+  justify-self: start;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  transition: transform 140ms ease, filter 180ms ease;
+}
+.cvc-hub-brand:hover {
+  filter: brightness(1.12);
+}
+.cvc-hub-brand:active {
+  transform: scale(0.98);
+}
+.cvc-hub-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1;
+}
+.cvc-hub-word-main {
+  background: linear-gradient(180deg, #f1f1f0 0%, #e1e1e0 46%, #959594 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.16));
+}
+.cvc-hub-word-vc {
+  background: linear-gradient(180deg, #ff637a 0%, #e11d48 56%, #9f1239 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 12px rgba(225, 29, 72, 0.52));
+}
+.cvc-hub-right {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  -webkit-app-region: no-drag;
+}
+.cvc-hub-winbtns {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.cvc-hub-winbtn {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.56);
+  cursor: pointer;
+  transition: background-color 130ms ease, color 130ms ease;
+}
+.cvc-hub-winbtn:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #f1f1f0;
+}
+.cvc-hub-winbtn.is-close:hover {
+  background: rgba(239, 68, 68, 0.85);
+  color: #f1f1f0;
+}
+.cvc-hub-left {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  -webkit-app-region: no-drag;
+}
+.cvc-hub-gear-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.62);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+.cvc-hub-gear-btn:hover {
+  color: #f1f1f0;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.cvc-hub-gear-btn.is-active {
+  color: #141413;
+  background: #f1f1f0;
+  border-color: #f1f1f0;
+}
+
+/* ── Celestial network: the mode tabs sit on one straight rail above the hands,
+   evenly spaced; each hangs on a string of halftone squares from a fingertip.
+   The rail, strings, glints and star dust are painted on the canvas
+   (starNetwork.ts); the node is the same Thinking glyph the chat uses. */
+.cvc-constellation {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+.cvc-star {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: auto;
+  animation: cvc-star-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 200ms);
+}
+@keyframes cvc-star-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.cvc-star-node {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  filter: drop-shadow(0 0 6px rgba(214, 222, 255, 0.45));
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 220ms ease;
+}
+.cvc-star:hover .cvc-star-node,
+.cvc-star:focus-within .cvc-star-node {
+  transform: scale(1.25);
+  filter: drop-shadow(0 0 10px rgba(232, 238, 255, 0.85));
+}
+.cvc-star.is-running .cvc-star-node {
+  animation: cvc-star-pulse 1.4s ease-in-out infinite;
+}
+@keyframes cvc-star-pulse {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(214, 222, 255, 0.45)); }
+  50% { filter: drop-shadow(0 0 12px rgba(244, 63, 94, 0.7)); }
+}
+
+/* Name tag centred above the glyph, so every tab reads the same way along the rail. */
+.cvc-star-tag {
+  position: absolute;
+  left: 0;
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  background: rgba(14, 14, 16, 0.72);
+  border: 1px solid rgba(214, 222, 255, 0.14);
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+.cvc-star:hover .cvc-star-tag,
+.cvc-star:focus-within .cvc-star-tag {
+  border-color: rgba(214, 222, 255, 0.36);
+  background: rgba(18, 18, 22, 0.88);
+}
+.cvc-star-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 26px;
+  padding: 0 9px 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(232, 234, 240, 0.78);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: color 160ms ease, transform 100ms ease;
+}
+.cvc-star:hover .cvc-star-label,
+.cvc-star-label:focus-visible {
+  color: #f4f6ff;
+  outline: none;
+}
+.cvc-star-label:active { transform: scale(0.97); }
+.cvc-star-badge {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.42);
+}
+.cvc-star-key {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 9.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid rgba(214, 222, 255, 0.14);
+  color: rgba(214, 222, 255, 0.5);
+}
+/* The detach button folds away until hover, keeping the tags narrow. */
+.cvc-star-detach {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0;
+  height: 22px;
+  padding: 0;
+  overflow: hidden;
+  opacity: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(228, 228, 227, 0.7);
+  cursor: pointer;
+  transition: width 160ms ease, opacity 160ms ease, color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+.cvc-star:hover .cvc-star-detach,
+.cvc-star:focus-within .cvc-star-detach,
+.cvc-star-detach.is-open {
+  width: 22px;
+  opacity: 1;
+}
+.cvc-star-detach:hover {
+  color: #f1f1f0;
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12);
+}
+.cvc-star-detach.is-open {
+  color: #c9d2ff;
+  border-color: rgba(201, 210, 255, 0.4);
+  background: rgba(201, 210, 255, 0.12);
+}
+
+/* Reserved places for future tabs: a small dim glyph on the rail, no tag, no string. */
+.cvc-star-free .cvc-star-node {
+  cursor: default;
+  opacity: 0.4;
+  filter: none;
+}

@@ -1,0 +1,119 @@
+.mini-agent-tool-log {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 4px 10px 10px;
+  border-top: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  scrollbar-width: thin;
+}
+
+.mini-agent-tool-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 2px 0;
+  font-family: var(--terminal-font);
+  font-size: 9.5px;
+  color: var(--text-soft);
+}
+
+.mini-agent-tool-mark {
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+
+.mini-agent-tool-mark.is-error {
+  background: var(--danger);
+}
+
+.mini-agent-tool-name {
+  flex: 0 0 auto;
+  color: var(--text);
+}
+
+.mini-agent-tool-path {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-dim);
+}
+
+.mini-agent-reports-empty {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 30px;
+  font-family: var(--terminal-font);
+  font-size: 11px;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .mini-agent-editor-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mini-agent-field-model {
+    width: 100%;
+  }
+
+  .mini-agent-reports-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 132px minmax(0, 1fr);
+  }
+
+  .mini-agent-report-list {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mini-agent-btn.is-running,
+  .mini-agent-btn.is-fresh,
+  .mini-agent-header-dot {
+    animation: none;
+  }
+}
+
+.terminal-chat-wall {
+  gap: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.terminal-chat-wall .multi-slot {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.terminal-chat-wall .multi-slot::before {
+  display: none;
+}
+
+.terminal-chat-wall .multi-slot:focus-within {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.terminal-chat-wall .multi-slot + .multi-slot {
+  border-left: 0 !important;
+}
+
+.terminal-chat-wall .multi-slot-header {
+  background: transparent;
+  border-bottom-color: var(--border);
+}

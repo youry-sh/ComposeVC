@@ -1,0 +1,114 @@
+.settings-runtime-provider {
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  color: var(--ink-500);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1080px) {
+  .settings-ai-grid { grid-template-columns: minmax(0, 1fr); }
+  .settings-ai-aside { position: static; }
+}
+@media (max-width: 820px) {
+  .settings-routing-row { grid-template-columns: 26px minmax(0, 1fr); }
+  .settings-routing-picker { grid-column: 1 / -1; }
+  .settings-routing-warning { margin-left: 0; }
+}
+
+/* Response stream: a terminal document with quiet one-line tool transcripts.
+   The answer body is mono prose (12px / 1.78, 78ch measure): structure comes from
+   `#`-prefixed headings, dash bullets and hairline tables — no boxes, no chips.
+   Prompts stay in the UI sans; only the answer reads as a document. */
+.md-ai {
+  gap: .62rem;
+  max-width: 78ch;
+  font-family: var(--terminal-font);
+  font-size: 12px;
+  line-height: 1.78;
+  color: var(--ink-800);
+}
+.md-ai .md-p { color: var(--ink-800); }
+.md-ai .md-h1,
+.md-ai .md-h2,
+.md-ai .md-h3,
+.md-ai .md-h4 {
+  padding-left: 0;
+  font-family: var(--terminal-font);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .015em;
+  color: var(--ink-950);
+}
+.md-ai .md-h1::before,
+.md-ai .md-h2::before,
+.md-ai .md-h3::before,
+.md-ai .md-h4::before {
+  content: "#";
+  position: static;
+  display: inline;
+  width: auto;
+  height: auto;
+  margin-right: 6px;
+  background: none;
+  font-weight: 400;
+  color: var(--ink-500);
+}
+.md-ai .md-h3::before,
+.md-ai .md-h4::before { content: "##"; }
+.md-ai .md-h1 { font-size: 13px; }
+.md-ai .md-h2 { font-size: 12.5px; }
+.md-ai .md-h3, .md-ai .md-h4 { font-size: 12px; }
+.md-ai .md-strong { color: var(--ink-950); font-weight: 600; }
+.md-ai .md-em { color: var(--ink-700); }
+.md-ai .md-list { gap: 3px; }
+.md-ai .md-num { margin-top: .42em; font-size: 10.5px; color: var(--ink-500); }
+.md-ai .md-bullet {
+  width: auto;
+  height: auto;
+  margin-top: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.md-ai .md-bullet::before {
+  content: "\2014";
+  font-family: var(--terminal-font);
+  font-size: 11px;
+  line-height: 1.78;
+  color: var(--ink-500);
+}
+.md-ai .md-quote {
+  padding: 0 0 0 10px;
+  border-left: 1px solid var(--border-strong);
+  background: transparent;
+  font-style: normal;
+  color: var(--ink-600);
+}
+.md-ai .md-inline-code {
+  padding: 0 3px;
+  border: 0;
+  border-radius: 0;
+  background: var(--accent-muted);
+  color: var(--ink-950);
+}
+.md-ai .md-code {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--ink-50) 92%, transparent);
+}
+.md-ai .md-code-bar {
+  min-height: 24px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+}
+.md-ai .md-code-lang {
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}

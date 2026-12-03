@@ -1,0 +1,112 @@
+@keyframes mini-agent-card-in {
+  from { opacity: 0; transform: translateX(-3px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.mini-agent-rail.is-right .mini-agent-card {
+  animation-name: mini-agent-card-in-right;
+}
+
+@keyframes mini-agent-card-in-right {
+  from { opacity: 0; transform: translateX(3px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.mini-agent-card.is-right {
+  left: auto;
+  right: calc(100% + 6px);
+}
+
+.mini-agent-card-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mini-agent-card-glyph {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--text);
+  background: var(--surface-3);
+}
+
+.mini-agent-card-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--terminal-font);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.mini-agent-card-status {
+  margin-left: auto;
+  flex: 0 0 auto;
+  padding: 1px 4px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  letter-spacing: .04em;
+  color: var(--text-soft);
+}
+
+.mini-agent-card-status.is-running {
+  color: #e08a3c;
+  border-color: color-mix(in srgb, #e08a3c 40%, transparent);
+}
+
+.mini-agent-card-status.is-done {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 35%, transparent);
+}
+
+.mini-agent-card-status.is-stopped {
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 35%, transparent);
+}
+
+.mini-agent-card-status.is-error {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+}
+
+.mini-agent-card-key,
+.mini-agent-card-scope-key {
+  flex: 0 0 auto;
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  opacity: .7;
+}
+
+.mini-agent-card-prompt-wrap {
+  margin-top: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mini-agent-card-prompt {
+  margin: 0;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--text-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}

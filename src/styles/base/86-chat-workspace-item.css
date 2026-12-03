@@ -1,0 +1,120 @@
+/* Every workspace row is underlined by its own soft hue, sitting right under
+   the name (Workspace-1, Workspace-2, …) so the list is scannable at a glance.
+   Colour comes from the workspace id, so it looks random but stays stable.
+   Decorative only: no pointer events, and both ends fade out so it reads as an
+   accent rather than a hard divider. */
+.chat-workspace-item::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ws-accent, var(--accent));
+  opacity: .42;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #131312 10%, #131312 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #131312 10%, #131312 88%, transparent 100%);
+  transition: opacity .12s ease;
+}
+.chat-workspace-item:hover::after,
+.chat-workspace-item.is-active::after { opacity: .68; }
+.chat-workspace-item.is-active .chat-rail-dot { background: var(--ink-500); }
+.chat-workspace-item.is-running .chat-rail-dot {
+  background: var(--ink-950);
+  animation: chat-rail-pulse 1.4s ease-in-out infinite;
+}
+.chat-workspace-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 4px 7px 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.chat-workspace-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.chat-workspace-item.is-active .chat-workspace-name { font-weight: 650; }
+.chat-workspace-stats {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.chat-workspace-stat { font-size: 10px; line-height: 1; }
+.chat-workspace-stat.is-working { color: var(--ink-950); font-weight: 600; }
+.chat-workspace-stat.is-done { color: var(--ink-500); }
+.chat-workspace-stat-divider { font-size: 10px; line-height: 1; color: var(--ink-400); }
+/* Pencil + delete live together at the row's right edge: one hover target,
+   both always reserved so the workspace name never jumps. */
+.chat-workspace-actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: 4px;
+  opacity: 0;
+  transition: opacity .12s ease;
+}
+.chat-workspace-item:hover .chat-workspace-actions,
+.chat-workspace-item.is-active .chat-workspace-actions,
+.chat-workspace-actions:focus-within { opacity: 1; }
+.chat-workspace-close {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink-500);
+  line-height: 1;
+  cursor: pointer;
+  transition: background .14s ease, color .14s ease, border-color .14s ease, box-shadow .14s ease;
+}
+.chat-workspace-close svg { width: 13px; height: 13px; display: block; transition: transform .16s ease; }
+.chat-workspace-close:focus-visible { outline: 1px solid var(--focus-ring); outline-offset: 1px; }
+.chat-workspace-close:hover {
+  background: var(--active-bg);
+  border-color: var(--border-strong);
+  color: var(--ink-950);
+  box-shadow: 0 0 0 1px var(--accent-muted);
+}
+.chat-workspace-close:hover svg { transform: scale(1.08); }
+/* Inline workspace rename + the rename action that reveals it. */
+.chat-workspace-btn.is-editing {
+  gap: 6px;
+  cursor: text;
+}
+.chat-workspace-rename {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 24px;
+  padding: 0 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background: var(--input-bg);
+  color: var(--ink-950);
+  font: inherit;
+  font-size: 12px;
+  outline: none;
+}
+.chat-workspace-rename:focus {
+  border-color: var(--focus-border);
+}

@@ -1,0 +1,1706 @@
+/* ── ComposeVC Cli-fast IDE Station ───────────────────────────────────────── */
+
+.cf-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: #141413;
+  color: #e0e0df;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Top IDE bar */
+.cf-topbar {
+  height: 44px;
+  flex-shrink: 0;
+  padding: 0 12px 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #141413;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  -webkit-app-region: drag;
+}
+
+.cf-topbar-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cf-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.cf-brand-main {
+  color: #e9e9e8;
+}
+.cf-brand-vc {
+  color: #f1f1f0;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+}
+.cf-brand-sep {
+  margin: 0 6px;
+  color: rgba(255, 255, 255, 0.22);
+  font-weight: 400;
+}
+.cf-brand-mode {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.cf-ws-badge {
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: text;
+  -webkit-app-region: no-drag;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+.cf-ws-badge:hover {
+  border-color: rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.08);
+}
+.cf-ws-name-input {
+  width: 130px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: #141413;
+  color: #f1f1f0;
+  font-size: 11px;
+  outline: none;
+  -webkit-app-region: no-drag;
+}
+
+.cf-grid-badge {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.cf-topbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  -webkit-app-region: no-drag;
+}
+
+.cf-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(228, 228, 227, 0.86);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.cf-top-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #f1f1f0;
+}
+.cf-top-btn.is-accent {
+  background: #f1f1f0;
+  border-color: #f1f1f0;
+  color: #141413;
+  font-weight: 600;
+}
+.cf-top-btn.is-accent:hover {
+  background: #dddddc;
+  border-color: #dddddc;
+  color: #131312;
+}
+
+.cf-winbtns {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  -webkit-app-region: no-drag;
+}
+.cf-winbtn {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.56);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.cf-winbtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f1f1f0;
+}
+.cf-winbtn.is-close:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #f1f1f0;
+}
+
+/* Body: left rail + 3x3 terminal grid */
+.cf-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.cf-rail {
+  width: 58px;
+  flex-shrink: 0;
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: #141413;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cf-rail-sep {
+  width: 28px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.09);
+  margin: 1px 0;
+}
+
+.cf-rail-workspaces {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.cf-rail-workspaces::-webkit-scrollbar {
+  display: none;
+}
+
+.cf-rail-ws-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cf-rail-btn {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: rgba(224, 224, 223, 0.6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+.cf-rail-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.cf-rail-btn:active {
+  transform: scale(0.95);
+}
+.cf-rail-btn.is-active {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.08);
+}
+
+.cf-rail-ws-del {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: #151514;
+  color: rgba(255, 255, 255, 0.78);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  transition: opacity 130ms ease, background-color 130ms ease, color 130ms ease;
+}
+.cf-rail-ws-item:hover .cf-rail-ws-del {
+  opacity: 1;
+  pointer-events: auto;
+}
+.cf-rail-ws-del:hover {
+  background: #f1f1f0;
+  color: #141413;
+}
+
+.cf-rail-add {
+  width: 40px;
+  height: 40px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.72);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
+}
+.cf-rail-add:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #f1f1f0;
+}
+.cf-rail-add:active {
+  transform: scale(0.95);
+}
+
+.cf-rail-tools {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-top: 6px;
+}
+
+.cf-rail-tool {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(228, 228, 227, 0.64);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 110ms ease;
+}
+.cf-rail-tool:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #f1f1f0;
+}
+.cf-rail-tool:active {
+  transform: scale(0.94);
+}
+.cf-rail-tool.is-active {
+  background: #f1f1f0;
+  border-color: #f1f1f0;
+  color: #141413;
+}
+.cf-rail-tool.is-accent {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f1f1f0;
+}
+.cf-rail-tool.is-accent:hover {
+  background: #f1f1f0;
+  border-color: #f1f1f0;
+  color: #141413;
+}
+
+.cf-rail-tool-sub {
+  position: absolute;
+  right: 4px;
+  bottom: 3px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 8px;
+  font-weight: 700;
+  opacity: 0.7;
+  line-height: 1;
+}
+.cf-rail-tool-9 {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+.cf-rail-tool-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #f1f1f0;
+  color: #141413;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+/* Unique white 3D digital-matrix squares */
+.cf-matrix-sq {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.65));
+  transition: transform 150ms ease, filter 150ms ease;
+}
+.cf-rail-btn:hover .cf-matrix-sq {
+  transform: translateY(-1px);
+  filter: drop-shadow(0 5px 12px rgba(255, 255, 255, 0.22));
+}
+.cf-matrix-sq.is-active {
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.35));
+}
+.cf-matrix-svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+
+/* 3x3 terminal grid */
+.cf-grid {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 8px;
+  display: grid;
+  grid-auto-rows: minmax(210px, 1fr);
+  gap: 8px;
+  overflow-y: auto;
+  background: #141413;
+}
+
+/* Individual terminal card */
+.cf-pane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: linear-gradient(180deg, #151514 0%, #141413 100%);
+  overflow: hidden;
+  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.85);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.cf-pane.is-focused {
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 12px 30px -12px rgba(0, 0, 0, 0.92);
+}
+.cf-pane.is-drag-over {
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.cf-pane.is-maximized {
+  height: 100%;
+}
+
+/* Transparent COMPOSEVC ASCII art watermark inside every terminal */
+.cf-pane-ascii {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 0;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: clamp(4.8px, 0.65vw, 8.5px);
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.06);
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.07);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  white-space: pre;
+}
+
+.cf-pane-head {
+  position: relative;
+  z-index: 2;
+  height: 30px;
+  flex-shrink: 0;
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(21, 21, 20, 0.9);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  cursor: grab;
+}
+.cf-pane-head:active {
+  cursor: grabbing;
+}
+
+.cf-pane-grip {
+  color: rgba(255, 255, 255, 0.25);
+  display: inline-flex;
+  align-items: center;
+}
+.cf-pane-head:hover .cf-pane-grip {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.cf-pane-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
+}
+.cf-pane-dot.is-alive {
+  background: #a7a7a6;
+  box-shadow: 0 0 7px rgba(167, 167, 166, 0.65);
+}
+
+.cf-pane-idx {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 9.5px;
+  color: rgba(255, 255, 255, 0.36);
+}
+
+.cf-pane-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(232, 232, 231, 0.9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cf-pane-title-input {
+  width: 110px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: #141413;
+  color: #f1f1f0;
+  font-size: 11px;
+  outline: none;
+}
+
+.cf-pane-cwd {
+  margin-left: auto;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.34);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 110px;
+}
+
+.cf-pane-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 4px;
+}
+
+.cf-pane-btn {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.44);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.cf-pane-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f1f1f0;
+}
+.cf-pane-btn.is-danger:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #f1f1f0;
+}
+
+.cf-pane-xterm {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  padding: 6px 8px;
+  overflow: hidden;
+}
+.cf-pane-xterm .xterm {
+  height: 100%;
+}
+.cf-pane-xterm .xterm-viewport {
+  background: transparent !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+.cf-pane-xterm .xterm-screen {
+  cursor: text;
+}
+
+/* Custom monochrome scrollbars across Cli-fast */
+.cf-grid,
+.cf-table-wrap,
+.cf-install-log,
+.cf-pane-xterm .xterm-viewport {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+.cf-grid::-webkit-scrollbar,
+.cf-table-wrap::-webkit-scrollbar,
+.cf-install-log::-webkit-scrollbar,
+.cf-pane-xterm .xterm-viewport::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.cf-grid::-webkit-scrollbar-track,
+.cf-table-wrap::-webkit-scrollbar-track,
+.cf-install-log::-webkit-scrollbar-track,
+.cf-pane-xterm .xterm-viewport::-webkit-scrollbar-track {
+  background: #141413;
+}
+.cf-grid::-webkit-scrollbar-thumb,
+.cf-table-wrap::-webkit-scrollbar-thumb,
+.cf-install-log::-webkit-scrollbar-thumb,
+.cf-pane-xterm .xterm-viewport::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+}
+.cf-grid::-webkit-scrollbar-thumb:hover,
+.cf-table-wrap::-webkit-scrollbar-thumb:hover,
+.cf-install-log::-webkit-scrollbar-thumb:hover,
+.cf-pane-xterm .xterm-viewport::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.42);
+}
+
+/* ── Setup CLI Agents Modal (Monochrome Black & White Theme) ─────────────── */
+
+.cf-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.cf-modal {
+  width: min(1080px, 94vw);
+  height: min(770px, 89vh);
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #141413;
+  box-shadow:
+    0 32px 110px rgba(0, 0, 0, 0.92),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.cf-modal-head {
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  background: #141413;
+}
+.cf-modal-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #f1f1f0;
+}
+.cf-modal-sub {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.5);
+}
+.cf-modal-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.cf-modal-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.72);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 130ms ease, color 130ms ease, border-color 130ms ease;
+}
+.cf-modal-close:hover {
+  background: #f1f1f0;
+  border-color: #f1f1f0;
+  color: #141413;
+}
+
+.cf-runtime-bar {
+  padding: 9px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #141413;
+  font-size: 11px;
+}
+.cf-runtime-label {
+  color: rgba(255, 255, 255, 0.45);
+  margin-right: 2px;
+}
+.cf-runtime-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px;
+}
+.cf-runtime-chip.is-ok {
+  color: #f1f1f0;
+  border-color: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.1);
+}
+.cf-runtime-chip.is-missing {
+  color: rgba(255, 255, 255, 0.36);
+  background: rgba(255, 255, 255, 0.02);
+}
+.cf-runtime-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.cf-runtime-count {
+  margin-left: auto;
+  color: rgba(255, 255, 255, 0.65);
+}
+.cf-runtime-count strong {
+  color: #f1f1f0;
+}
+
+.cf-modal-toolbar {
+  padding: 11px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #141413;
+}
+.cf-search-box {
+  flex: 1;
+  min-width: 220px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #151514;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: border-color 140ms ease;
+}
+.cf-search-box:focus-within {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+.cf-search-input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  color: #f1f1f0;
+  font-size: 12px;
+  outline: none;
+}
+.cf-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.cf-filter-group {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 8px;
+  background: #151514;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.cf-filter-btn {
+  height: 26px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 130ms ease, color 130ms ease;
+}
+.cf-filter-btn:hover {
+  color: #f1f1f0;
+}
+.cf-filter-btn.is-active {
+  background: #f1f1f0;
+  color: #141413;
+  font-weight: 600;
+}
+
+.cf-bulk-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #dddddc;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 130ms ease, border-color 130ms ease, color 130ms ease, transform 100ms ease;
+}
+.cf-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #f1f1f0;
+}
+.cf-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.cf-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.cf-btn.is-primary {
+  background: #f1f1f0;
+  border-color: #f1f1f0;
+  color: #141413;
+  font-weight: 600;
+}
+.cf-btn.is-primary:hover:not(:disabled) {
+  background: #dddddc;
+  border-color: #dddddc;
+  color: #131312;
+}
+.cf-btn.is-danger {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.38);
+  color: #f1f1f0;
+}
+.cf-btn-xs {
+  height: 25px;
+  padding: 0 10px;
+  font-size: 11px;
+}
+
+.cf-table-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  background: #141413;
+}
+.cf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.cf-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.5);
+  background: #141413;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.cf-table tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+  transition: background-color 120ms ease;
+}
+.cf-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.012);
+}
+.cf-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.cf-table tbody tr.is-selected {
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 2px 0 0 #f1f1f0;
+}
+.cf-table tbody td {
+  padding: 9px 14px;
+  vertical-align: middle;
+}
+
+.cf-checkbox {
+  width: 14px;
+  height: 14px;
+  accent-color: #f1f1f0;
+  cursor: pointer;
+}
+
+.cf-agent-cell {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.cf-agent-ico {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 140ms ease;
+}
+.cf-agent-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+  display: block;
+}
+.cf-table tbody tr:hover .cf-agent-ico {
+  transform: scale(1.04);
+}
+.cf-agent-name {
+  font-weight: 600;
+  color: #f1f1f0;
+  line-height: 1.2;
+}
+.cf-agent-desc {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.48);
+  margin-top: 2px;
+  line-height: 1.25;
+}
+
+.cf-cat-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+}
+
+.cf-cmd-code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e9e9e8;
+}
+
+.cf-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.cf-status-pill.is-installed {
+  color: #f1f1f0;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+}
+.cf-status-pill.is-missing {
+  color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cf-row-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.cf-install-log-wrap {
+  height: 150px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: #141413;
+}
+.cf-install-bar {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.cf-install-bar-fill {
+  height: 100%;
+  background: #f1f1f0;
+  transition: width 220ms ease;
+}
+.cf-install-log {
+  flex: 1;
+  overflow-y: auto;
+  padding: 9px 16px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.82);
+}
+.cf-install-line {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* ── CLI Config Editor Modal (Black Monochrome IDE Editor) ────────────────── */
+
+.cf-cfg-modal {
+  width: min(1140px, 95vw);
+  height: min(790px, 90vh);
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #141413;
+  box-shadow:
+    0 36px 120px rgba(0, 0, 0, 0.94),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.cf-cfg-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.cf-cfg-sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(255, 255, 255, 0.09);
+  background: #141413;
+}
+
+.cf-cfg-side-top {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.cf-cfg-scope-btn {
+  width: 100%;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 10.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 130ms ease, color 130ms ease, border-color 130ms ease;
+}
+.cf-cfg-scope-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f1f1f0;
+}
+.cf-cfg-scope-btn.is-active {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #f1f1f0;
+}
+
+.cf-cfg-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+.cf-cfg-list::-webkit-scrollbar {
+  width: 6px;
+}
+.cf-cfg-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+}
+
+.cf-cfg-empty-side {
+  padding: 18px 12px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.45);
+  text-align: center;
+}
+
+.cf-cfg-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cf-cfg-agent-btn {
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  transition: background-color 130ms ease, border-color 130ms ease;
+}
+.cf-cfg-agent-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.cf-cfg-agent-btn.is-active {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.cf-cfg-agent-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #f1f1f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cf-cfg-agent-meta {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.45);
+  margin-top: 1px;
+}
+
+.cf-cfg-files {
+  padding: 2px 0 4px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cf-cfg-file-btn {
+  width: 100%;
+  height: 27px;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+.cf-cfg-file-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f1f1f0;
+}
+.cf-cfg-file-btn.is-active {
+  background: #f1f1f0;
+  color: #141413;
+  font-weight: 600;
+}
+.cf-cfg-file-btn.is-missing {
+  color: rgba(255, 255, 255, 0.38);
+}
+.cf-cfg-file-btn.is-missing.is-active {
+  color: #141413;
+}
+
+.cf-cfg-dot {
+  margin-left: auto;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+.cf-cfg-dot.is-exists {
+  background: #f1f1f0;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+}
+.cf-cfg-file-btn.is-active .cf-cfg-dot.is-exists {
+  background: #141413;
+  box-shadow: none;
+}
+
+.cf-cfg-editor-wrap {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #141413;
+}
+
+.cf-cfg-toolbar {
+  height: 42px;
+  flex-shrink: 0;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #141413;
+}
+
+.cf-cfg-path {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.cf-cfg-fmt {
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f1f1f0;
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.cf-cfg-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.cf-cfg-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+}
+.cf-cfg-status.is-ok {
+  color: #f1f1f0;
+}
+.cf-cfg-status.is-warn {
+  color: #fbbf24;
+}
+
+.cf-cfg-banner {
+  padding: 8px 14px;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cf-cfg-error-bar {
+  padding: 6px 14px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  color: #fde68a;
+  background: rgba(251, 191, 36, 0.09);
+  border-bottom: 1px solid rgba(251, 191, 36, 0.22);
+}
+
+.cf-cfg-code-box {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: #141413;
+}
+
+.cf-cfg-gutter {
+  width: 48px;
+  flex-shrink: 0;
+  padding: 14px 8px 14px 0;
+  overflow: hidden;
+  text-align: right;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.24);
+  background: #141413;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  user-select: none;
+}
+
+.cf-cfg-textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 14px 16px;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: #141413;
+  color: #e9e9e8;
+  font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+.cf-cfg-textarea::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.cf-cfg-textarea::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+}
+.cf-cfg-textarea::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.cf-cfg-empty-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+/* ── Vertical Session Tabs, Split Switcher & Real-time Status Badges ──────── */
+
+.cf-top-btn.is-active-toggle {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #f1f1f0;
+}
+
+.cf-layout-switch {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+}
+.cf-layout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 130ms ease, color 130ms ease;
+}
+.cf-layout-btn:hover {
+  color: #f1f1f0;
+}
+.cf-layout-btn.is-active {
+  background: #f1f1f0;
+  color: #141413;
+  font-weight: 600;
+}
+
+/* Vertical Tabs Sidebar */
+.cf-vtabs {
+  width: 248px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: #141413;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.cf-vtabs-head {
+  height: 36px;
+  flex-shrink: 0;
+  padding: 0 8px 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: #141413;
+}
+.cf-vtabs-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.72);
+}
+.cf-vtabs-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cf-density-switch {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+.cf-density-btn {
+  width: 22px;
+  height: 20px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.48);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.cf-density-btn:hover {
+  color: #f1f1f0;
+}
+.cf-density-btn.is-active {
+  background: rgba(255, 255, 255, 0.16);
+  color: #f1f1f0;
+}
+
+.cf-vtabs-close {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.cf-vtabs-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f1f1f0;
+}
+
+.cf-vtabs-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+.cf-vtabs-list::-webkit-scrollbar {
+  width: 5px;
+}
+.cf-vtabs-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+.cf-vtab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 8px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.015);
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.cf-vtab.is-compact {
+  padding: 5px 8px;
+}
+.cf-vtab.is-expanded {
+  align-items: flex-start;
+  padding: 8px 9px;
+}
+.cf-vtab:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.cf-vtab.is-focused {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+.cf-vtab.is-in-split:not(.is-focused) {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.cf-vtab-ico-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.cf-vtab-ico-wrap .cf-agent-ico {
+  width: 28px;
+  height: 28px;
+  padding: 3px;
+  border-radius: 7px;
+}
+.cf-vtab-term-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: #151514;
+  color: rgba(255, 255, 255, 0.65);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Status badge overlay on bottom-right of icon */
+.cf-status-badge {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 1.5px solid #141413;
+  color: #141413;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+.cf-status-badge.is-blocked {
+  animation: cf-pulse-blocked 1.5s ease-in-out infinite;
+}
+@keyframes cf-pulse-blocked {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.16); }
+}
+
+.cf-vtab-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cf-vtab-row1 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.cf-vtab-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #e9e9e8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cf-unread-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #9c9c9b;
+  box-shadow: 0 0 8px rgba(156, 156, 155, 0.8);
+  flex-shrink: 0;
+}
+.cf-unread-dot.is-urgent {
+  background: #f59e0b;
+  box-shadow: 0 0 9px rgba(245, 158, 11, 0.9);
+}
+
+.cf-vtab-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.45);
+  min-width: 0;
+}
+.cf-vtab-status-text {
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.cf-vtab-dot-sep {
+  opacity: 0.4;
+}
+.cf-vtab-cwd {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cf-vtab-time {
+  flex-shrink: 0;
+  opacity: 0.75;
+}
+.cf-vtab-detail {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.56);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cf-vtab-split-btn {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 130ms ease, background-color 130ms ease, color 130ms ease;
+}
+.cf-vtab:hover .cf-vtab-split-btn,
+.cf-vtab-split-btn.is-active {
+  opacity: 1;
+}
+.cf-vtab-split-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f1f1f0;
+}
+.cf-vtab-split-btn.is-active {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #f1f1f0;
+}
+
+/* Pane header agent emblem & badge */
+.cf-pane-agent-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.cf-pane-agent-wrap .cf-agent-ico {
+  width: 20px;
+  height: 20px;
+  padding: 2px;
+  border-radius: 5px;
+}
+.cf-pane-agent-wrap .cf-status-badge {
+  width: 11px;
+  height: 11px;
+  right: -3px;
+  bottom: -2px;
+  border-width: 1.5px;
+}
+.cf-pane-agent-tag {
+  font-size: 9.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid;
+  white-space: nowrap;
+  line-height: 1.2;
+}

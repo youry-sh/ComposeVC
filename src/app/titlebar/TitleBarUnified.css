@@ -1,0 +1,181 @@
+/* ── Unified Monochrome TitleBar (Clean White-Square Tabs + Labels) ──────── */
+
+.titlebar-root {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 6px 0 8px;
+  min-width: 0;
+  overflow: hidden;
+  background: #141413;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.titlebar-root .tbar-dock {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-app-region: no-drag;
+}
+
+.titlebar-root .tbar-dock::-webkit-scrollbar {
+  display: none;
+}
+
+.titlebar-root .tbar-btn {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 4px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.58);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.titlebar-root .tbar-btn.has-label {
+  padding: 0 9px 0 5px;
+}
+
+.titlebar-root .tbar-btn.is-icon {
+  width: 28px;
+  padding: 0;
+}
+
+.titlebar-root .tbar-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f1f1f0;
+}
+
+.titlebar-root .tbar-btn.is-active {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f1f1f0;
+}
+
+/* Subtle dark-slate icon square inside every tab (blends seamlessly into dark IDE) */
+.titlebar-root .tbar-ico-box {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  border-radius: 6px;
+  background: transparent;
+  border: 0;
+  color: currentColor;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 150ms ease;
+}
+
+.titlebar-root .tbar-btn:hover .tbar-ico-box {
+  color: #f1f1f0;
+}
+
+.titlebar-root .tbar-btn.is-active .tbar-ico-box {
+  color: #f1f1f0;
+}
+
+.titlebar-root .tbar-btn .topbar-tab-ico {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  color: currentColor;
+  opacity: 1;
+}
+
+.titlebar-root .tbar-btn-label {
+  display: inline;
+  line-height: 1;
+}
+
+.titlebar-root .tbar-sep {
+  flex: 0 0 auto;
+  width: 1px;
+  height: 16px;
+  margin: 0 4px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.titlebar-root .tbar-badge-wrap {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 1px;
+}
+
+/* Spacer holds drag region; cross never overlaps tabs */
+.titlebar-root .tbar-spacer {
+  flex: 0 0 0;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  overflow: visible;
+  -webkit-app-region: drag;
+}
+
+.titlebar-root .tbar-spacer .titlebar-cross {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  transform: translate(-50%, 3px);
+  z-index: 3;
+}
+
+@media (max-width: 1180px) {
+  .titlebar-root .tbar-btn.has-label {
+    width: 28px;
+    padding: 0;
+    gap: 0;
+  }
+  .titlebar-root .tbar-btn.has-label .tbar-btn-label {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .titlebar-root .tbar-btn.is-icon,
+  .titlebar-root .tbar-btn.has-label {
+    width: 26px;
+    height: 26px;
+  }
+  .titlebar-root .tbar-ico-box {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 760px) {
+  .titlebar-root .tbar-spacer .titlebar-cross {
+    display: none;
+  }
+}
+
+/* Tabs moved to the left SideDock: the spacer now fills the bar so the
+   window controls (update, minimize, maximize, close) sit on the right. */
+.titlebar-root .tbar-spacer {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.titlebar-root .titlebar-controls {
+  margin-left: auto;
+  flex: 0 0 auto;
+}

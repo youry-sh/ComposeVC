@@ -1,0 +1,116 @@
+/* ─── Chat tool stream: the prompt marker is a glyph, never a filled shape ───
+   The «$» before «used N tools», the todo and queue heads and the «›» of a
+   subagent head are all the same .tool-prompt span. An older rule painted it as
+   a 7px grey bullet, so the glyph came out as a squashed pill. The marker keeps
+   text only — mono glyph, one weight up from its label, colour from its row.
+   Declared last so no older dot rule (radius / fill / fixed height) survives. */
+.tool-prompt {
+  flex: 0 0 auto;
+  width: 0.75em;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-family: var(--terminal-font);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: inherit;
+  letter-spacing: 0;
+  text-align: center;
+  color: var(--ink-600);
+  user-select: none;
+}
+/* In a history / todo / queue head the marker belongs to the row's own colour. */
+.tool-history-btn .tool-prompt {
+  color: inherit;
+  transition: color .12s ease;
+}
+.tool-row.is-running .tool-prompt {
+  color: var(--ink-700);
+}
+.tool-row.is-fail .tool-prompt {
+  color: color-mix(in srgb, var(--danger, #ef4444) 80%, var(--ink-500));
+}
+
+/* ─── Proxy · Local Coding Agent: промт для Notion-агента ────────────────────
+   Раньше это был <pre> с max-height: 40vh — под ним оставалась мёртвая полоса
+   панели, а сам текст шёл одной простынёй. Теперь блок забирает всю оставшуюся
+   высоту, текст читается как markdown, а прокрутка идёт по общей монорельсе
+   ChatMonoScroll, как в чате. */
+.proxy-prompt-block {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.proxy-prompt-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface-2);
+}
+.proxy-prompt-scroll .chat-mono-scroll-viewport {
+  padding: 10px 12px 12px 12px;
+}
+.proxy-prompt-scroll .chat-mono-scroll-rail {
+  right: 0;
+  top: 4px;
+  bottom: 4px;
+}
+.proxy-prompt-md {
+  min-width: 0;
+  font-family: var(--terminal-font);
+  font-size: 11px;
+  line-height: 1.62;
+  color: var(--ink-700);
+  overflow-wrap: anywhere;
+}
+.proxy-prompt-md .md-ai {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.proxy-prompt-md .md-h1 {
+  margin: 0;
+  font: 600 11.5px/1.45 var(--terminal-font);
+  letter-spacing: .01em;
+  color: var(--ink-950);
+}
+.proxy-prompt-md .md-h2,
+.proxy-prompt-md .md-h3,
+.proxy-prompt-md .md-h4,
+.proxy-prompt-md .md-h5,
+.proxy-prompt-md .md-h6 {
+  margin: 4px 0 0;
+  font: 600 10px/1.5 var(--terminal-font);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+.proxy-prompt-md .md-p {
+  margin: 0;
+}
+.proxy-prompt-md .md-strong {
+  color: var(--ink-900);
+  font-weight: 600;
+}
+.proxy-prompt-md .md-em {
+  color: var(--ink-800);
+}
+.proxy-prompt-md .md-inline-code {
+  padding: 0 4px;
+  border: 1px solid var(--border);
+  border-radius: 1px;
+  background: var(--surface-2);
+  color: var(--ink-900);
+  font-family: var(--terminal-font);
+  font-size: 10.5px;
+}

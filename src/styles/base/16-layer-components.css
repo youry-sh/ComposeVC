@@ -1,0 +1,214 @@
+@layer components  {
+
+  .model-picker-item-main {
+    min-width: 0;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .model-picker-item-name {
+    font-size: 12px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .model-picker-item-meta {
+    font-size: 10px;
+    color: var(--ink-500);
+    font-variant-numeric: tabular-nums;
+  }
+  .model-picker-item.is-active .model-picker-item-meta {
+    color: var(--ink-600);
+  }
+  .model-picker-item-check {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    color: var(--accent);
+  }
+
+  /* Work timer — quiet countdown pill that appears under the model chip when the     agent's minimum work time is active, and disappears when it hits zero. */
+  .work-timer {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    margin: 0 16px 4px;
+    padding: 2px 7px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink-600);
+    font-family: var(--terminal-font);
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .work-timer-ico {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    color: var(--accent);
+    animation: work-timer-pulse 1.6s ease-in-out infinite;
+  }
+  .work-timer-text {
+    color: var(--ink-950);
+    font-weight: 600;
+  }
+  .work-timer-bar {
+    width: 44px;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--border);
+    overflow: hidden;
+  }
+  .work-timer-bar-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent);
+    transition: width 0.4s linear;
+  }
+  @keyframes work-timer-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .work-timer-ico { animation: none; }
+  }
+
+  /* Background shell tasks — one quiet per-chat `shell N` line right above the
+     composer; no pill, no fill. Click for pid + stop. */
+  .bg-tasks {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 16px 4px;
+  }
+  .bg-task-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 1px 4px 1px 2px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink-600);
+    font-family: var(--terminal-font);
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  }
+  .bg-task-summary:hover,
+  .bg-tasks.is-open .bg-task-summary {
+    background: var(--hover-bg);
+    border-color: var(--border);
+    color: var(--ink-950);
+  }
+  .bg-task-ico {
+    width: 11px;
+    height: 11px;
+    flex-shrink: 0;
+    color: var(--ink-500);
+  }
+  .bg-task-summary:hover .bg-task-ico,
+  .bg-tasks.is-open .bg-task-ico {
+    color: var(--ink-950);
+  }
+  .bg-task-shell {
+    letter-spacing: 0.02em;
+  }
+  .bg-task-count {
+    min-width: 0;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--accent);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  .bg-task-pulse {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: bg-task-pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes bg-task-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bg-task-pulse { animation: none; }
+  }
+  .bg-task-menu {
+    position: absolute;
+    left: 16px;
+    bottom: calc(100% + 4px);
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 280px;
+    max-width: min(520px, calc(100% - 32px));
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--panel-bg, var(--surface));
+    box-shadow: 0 8px 24px color-mix(in srgb, #131312 45%, transparent);
+  }
+  .bg-task-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 3px 4px;
+    border-radius: 2px;
+    font-family: var(--terminal-font);
+    font-size: 10px;
+  }
+  .bg-task-row:hover {
+    background: var(--hover-bg);
+  }
+  .bg-task-pid {
+    flex-shrink: 0;
+    color: var(--accent);
+  }
+  .bg-task-cmd {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--ink-800);
+  }
+  .bg-task-close {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink-600);
+    cursor: pointer;
+    transition: border-color 0.12s ease, color 0.12s ease;
+  }
+  .bg-task-close:hover {
+    border-color: var(--border-strong);
+    color: var(--ink-950);
+  }
+  .bg-tasks + .work-timer {
+    margin-top: 2px;
+  }
+}

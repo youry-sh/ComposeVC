@@ -1,0 +1,116 @@
+.proxy-dashboard-workspace.proxy-workspace {
+  --proxy-divider: var(--ink-200);
+  --proxy-divider-strong: var(--ink-300);
+}
+.proxy-dashboard-workspace .proxy-header-bar { min-height: 46px; gap: 8px; border-bottom: 1px solid var(--border); font-family: var(--terminal-font); }
+.proxy-dashboard-workspace .proxy-header-title { font-size: 13px; letter-spacing: 0; text-transform: none; }
+.proxy-dashboard-workspace .proxy-action,
+.proxy-dashboard-workspace .proxy-seg { height: 28px; font-family: var(--terminal-font); font-weight: 500; text-transform: none; letter-spacing: 0; border-radius: 2px; }
+.proxy-dashboard-workspace button:focus-visible { outline: 1px solid var(--ink-900); outline-offset: 2px; }
+.proxy-dashboard { padding: 14px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.proxy-overview { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1fr); border: 1px solid var(--border); border-radius: 2px; background: var(--surface); padding: 18px 0; }
+.proxy-overview > * { min-width: 0; padding: 0 20px; }
+.proxy-overview > * + * { border-left: 1px solid var(--border); }
+.proxy-dashboard-label { font-size: 10px; color: var(--ink-500); font-weight: 400; }
+.proxy-overview-hero { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.proxy-overview-hero > strong { font: 500 clamp(28px, 3.5vw, 48px)/1.1 var(--terminal-font); font-variant-numeric: tabular-nums; letter-spacing: -.04em; color: var(--ink-950); overflow: hidden; text-overflow: ellipsis; }
+.proxy-overview-state { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; color: var(--ink-500); font-size: 10px; }
+.proxy-overview-state i { width: 5px; height: 5px; border-radius: 50%; background: var(--ink-400); }
+.proxy-overview-state i.is-live { background: var(--ok); }
+.proxy-overview-compose { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.proxy-overview-compose > div:not([style]) { display: flex; justify-content: space-between; gap: 10px; font-size: 11px; color: var(--ink-500); }
+.proxy-overview-compose b { color: var(--ink-900); font: 500 12px var(--terminal-font); }
+.proxy-overview-facts { display: flex; flex-direction: column; justify-content: center; gap: 10px; margin: 0; }
+.proxy-overview-facts > div { display: flex; align-items: baseline; gap: 10px; font-size: 11px; }
+.proxy-overview-facts dt { color: var(--ink-500); flex: 1; }
+.proxy-overview-facts dd { margin: 0; color: var(--ink-900); font-family: var(--terminal-font); text-align: right; overflow-wrap: anywhere; }
+.proxy-dashboard-columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+.proxy-dashboard-main, .proxy-dashboard-journal { display: flex; flex-direction: column; gap: 14px; min-width: 0; min-height: 0; }
+.proxy-dashboard-toolbar { border: 1px solid var(--border); background: var(--panel-header-bg); border-radius: 2px; padding: 8px 12px; height: auto; min-height: 44px; }
+.proxy-dashboard-panels { display: flex; flex-direction: column; gap: 14px; }
+.proxy-dashboard-panels > .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.proxy-dashboard-panels > .grid > .proxy-panel { grid-column: auto; min-height: 0; }
+.proxy-dashboard .proxy-panel, .proxy-dashboard-panel { min-width: 0; min-height: 0; border: 1px solid var(--border); border-radius: 2px; background: var(--surface); overflow: hidden; }
+.proxy-dashboard .proxy-panel-head, .proxy-dashboard-panel > header { min-height: 34px; display: flex; align-items: center; gap: 10px; padding: 6px 12px; background: var(--panel-header-bg); border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 500; color: var(--ink-900); }
+.proxy-dashboard-panel > header > :nth-child(2) { margin-left: auto; }
+.proxy-dashboard .proxy-pill { border: 0; border-radius: 2px; background: transparent; font: 10px var(--terminal-font); color: var(--ink-500); }
+.proxy-dashboard [class*="rounded"] { border-radius: 2px; }
+.proxy-dashboard .proxy-panel [style*="box-shadow"], .proxy-overview [style*="box-shadow"] { box-shadow: none !important; }
+.proxy-dashboard-panels .proxy-panel { order: 0; }
+.proxy-dashboard-model-list > div { padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.proxy-dashboard-model-list > div:last-child { padding-bottom: 0; border-bottom: 0; }
+.proxy-dashboard-provider-list { list-style: none; margin: 0; padding: 0; }
+.proxy-dashboard-table-scroll { min-width: 0; }
+.proxy-dashboard-table { width: 100%; min-width: 480px; border-collapse: collapse; font: 11px var(--terminal-font); font-variant-numeric: tabular-nums; }
+.proxy-dashboard-table th { font-size: 9px; font-weight: 400; text-transform: uppercase; color: var(--ink-500); }
+.proxy-dashboard-table th, .proxy-dashboard-table td { padding: 9px 10px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.proxy-dashboard-table th:first-child, .proxy-dashboard-table td:first-child { text-align: left; max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
+.proxy-dashboard-table td { color: var(--ink-800); }
+.proxy-dashboard-table td:last-child { color: var(--ink-950); }
+.proxy-dashboard-table tbody tr:hover { background: var(--hover-bg); }
+.proxy-dashboard-panel > footer { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; font: 10px var(--terminal-font); color: var(--ink-500); background: var(--panel-header-bg); border-top: 1px solid var(--border); }
+.proxy-dashboard-panel > footer b { font-weight: 500; color: var(--ink-900); }
+.proxy-dashboard-empty { padding: 24px 12px; font-size: 11px; line-height: 1.6; color: var(--ink-500); }
+.proxy-settings { padding: 14px; min-width: 0; }
+.proxy-settings-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 0 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+.proxy-settings-title { display: flex; align-items: center; gap: 10px; color: var(--ink-700); }
+.proxy-settings-title h2 { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink-950); }
+.proxy-settings-title p { margin: 3px 0 0; font-size: 11px; color: var(--ink-500); }
+.proxy-settings-grid { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 14px; align-items: start; }
+.proxy-settings-integrations, .proxy-settings-connections { display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; }
+.proxy-settings-section-title { display: flex; align-items: center; gap: 8px; min-height: 30px; font-size: 11px; font-weight: 500; color: var(--ink-600); }
+.proxy-settings-integrations { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+.proxy-settings-integrations > .proxy-seg-group { align-self: center; }
+.proxy-settings-integrations > .proxy-panel { grid-column: 1 / -1; }
+.proxy-settings-integrations .proxy-seg { padding: 0 8px; font-size: 10px; }
+.proxy-settings-connections > .proxy-settings-section-title { height: 30px; }
+.proxy-settings-endpoints { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; }
+.proxy-settings .proxy-panel { min-width: 0; border: 1px solid var(--border); border-radius: 2px; background: var(--surface); overflow: hidden; box-shadow: none; }
+.proxy-settings .proxy-table-header { min-height: 34px; padding: 6px 12px; display: flex; align-items: center; gap: 8px; background: var(--panel-header-bg); border-bottom: 1px solid var(--border); font: 500 12px var(--terminal-font); text-transform: none; letter-spacing: 0; color: var(--ink-900); }
+.proxy-settings .proxy-section-label { font-size: 12px; text-transform: none; letter-spacing: 0; }
+.proxy-settings .proxy-mono-box { min-height: 28px; padding: 5px 8px; border: 1px solid var(--border); background: var(--bg); color: var(--ink-800); border-radius: 2px; font: 11px var(--terminal-font); }
+.proxy-settings input:not([type="checkbox"]), .proxy-settings select { min-width: 0; border: 1px solid var(--border); border-radius: 2px; background: var(--bg); color: var(--ink-900); font: 11px var(--terminal-font); }
+.proxy-settings input:focus-visible, .proxy-settings select:focus-visible { outline: 1px solid var(--ink-800); outline-offset: 1px; }
+.proxy-settings [class*="rounded"] { border-radius: 2px; }
+.proxy-settings button[role="switch"] { border-radius: 2px; }
+.proxy-settings button[role="switch"][aria-checked="true"] { background: var(--ink-800); border-color: var(--ink-800); }
+.proxy-settings button[role="switch"] > span { border-radius: 1px; background: var(--bg); }
+.proxy-settings-integrations > .proxy-panel > .overflow-y-auto { overflow: visible; flex: none; }
+.proxy-settings .proxy-action { border: 1px solid var(--border); background: var(--bg); color: var(--ink-800); box-shadow: none; }
+.proxy-settings .proxy-action:hover:not(:disabled) { background: var(--hover-bg); border-color: var(--ink-500); color: var(--ink-950); }
+.proxy-settings .proxy-action.theme-primary { background: var(--ink-900); color: var(--bg); border-color: var(--ink-900); }
+.proxy-settings .proxy-action.theme-btn-danger { color: var(--danger); }
+.proxy-settings .proxy-header-icon { border-radius: 2px; }
+.proxy-settings-keys-scroll { max-height: 180px; }
+.proxy-settings-log-scroll { height: 240px; min-height: 0; }
+.proxy-settings-terminal { font: 11px/1.5 var(--terminal-font); }
+.proxy-settings-terminal .proxy-terminal-row { padding: 7px 12px; border-bottom: 1px solid var(--border); }
+.proxy-settings-terminal .proxy-term-msg { white-space: pre-wrap; overflow-wrap: anywhere; }
+.proxy-settings .group:focus-within button { opacity: 1; }
+@media (max-width: 680px) {
+  .proxy-settings-grid { grid-template-columns: minmax(0,1fr); }
+  .proxy-dashboard-panels > .grid { grid-template-columns: minmax(0,1fr); }
+  .proxy-settings-integrations { grid-template-columns: minmax(0,1fr); }
+  .proxy-settings-integrations > .proxy-panel { grid-column: auto; }
+}
+@media (max-width: 520px) {
+  .proxy-settings { padding: 8px; }
+  .proxy-settings-heading { align-items: flex-start; flex-direction: column; }
+}
+
+@media (max-width: 1000px) {
+  .proxy-overview { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .proxy-overview-facts { grid-column: 1 / -1; border-left: 0 !important; border-top: 1px solid var(--border); margin-top: 16px; padding-top: 14px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .proxy-dashboard-columns { grid-template-columns: minmax(0,1fr); }
+  .proxy-dashboard-workspace .proxy-header-bar { flex-wrap: wrap; }
+}
+@media (max-width: 520px) {
+  .proxy-dashboard { padding: 8px; gap: 8px; }
+  .proxy-overview { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .proxy-overview > * { padding-left: 12px; padding-right: 12px; border-left: 0; }
+  .proxy-overview-facts { grid-template-columns: minmax(0,1fr); margin-top: 0; }
+  .proxy-dashboard-workspace .proxy-seg { padding: 0 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .proxy-dashboard-workspace *, .proxy-dashboard-workspace *::before, .proxy-dashboard-workspace *::after { transition: none !important; animation: none !important; }
+}

@@ -1,0 +1,117 @@
+@layer utilities  {
+
+  .rt-editor .rt-math {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 0.18em;
+    padding: 0 0.12em;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+    /* Keep formula chips from colliding with surrounding prose */
+    line-height: 1.35;
+    max-width: 100%;
+  }
+  .rt-editor .rt-math-ph {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.88em;
+    color: #9f9f9e;
+    opacity: 0.85;
+    white-space: pre-wrap;
+  }
+  .rt-editor .rt-math-ph-block {
+    display: block;
+    text-align: center;
+    padding: 0.4em 0;
+  }
+  .rt-editor .rt-math:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .rt-editor .rt-math-block {
+    display: block;
+    text-align: center;
+    padding: 0.7em 0.6em;
+    margin: 0.9em 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+    line-height: 1.5;
+  }
+  .rt-editor .rt-math-block:hover {
+    background: rgba(255, 255, 255, 0.04);
+  }
+  /* Paragraph that is only a display formula — no extra text glue */
+  .rt-editor .rt-p:has(> .rt-math-block:only-child) {
+    margin: 0.65em 0;
+  }
+  .rt-editor .katex {
+    font-size: 1.02em;
+  }
+  .rt-editor .katex-display {
+    margin: 0.25em 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .rt-editor .rt-codeblock {
+    display: block;
+    margin: 0.85em 0;
+    padding: 12px 14px;
+    background: var(--ink-50);
+    border: 1px solid var(--ink-250);
+    border-radius: 8px;
+    font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink-900);
+    text-align: left;
+    max-width: 100%;
+    max-height: min(48vh, 420px);
+    white-space: pre;
+    overflow: auto;
+    overflow-wrap: normal;
+    word-break: normal;
+    cursor: pointer;
+    user-select: text;
+    tab-size: 2;
+    transition: border-color 0.12s ease;
+  }
+  .rt-editor .rt-codeblock code {
+    font-family: inherit;
+    font-size: inherit;
+    white-space: inherit;
+  }
+  .rt-editor .rt-codeblock::selection,
+  .rt-editor .rt-codeblock *::selection {
+    background: rgba(159, 159, 158, 0.25);
+  }
+  .rt-editor .rt-codeblock:hover {
+    border-color: var(--ink-300);
+  }
+
+  .rt-toolbar {
+    position: fixed;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    background: var(--ink-150);
+    border: 1px solid var(--ink-300);
+    border-radius: 8px;
+    padding: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    max-width: min(92vw, 420px);
+  }
+  .rt-toolbar button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    color: var(--text-soft);
+    transition: background-color 0.12s ease, color 0.12s ease;
+  }
+}

@@ -1,0 +1,119 @@
+.chat-rail-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1px;
+  padding: 5px 2px 5px 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.chat-rail-head-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.chat-rail-dot {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 0;
+  background: var(--ink-300);
+  transition: background .15s ease;
+}
+.chat-rail-item.is-active .chat-rail-dot { background: var(--ink-500); }
+.chat-rail-item.is-running .chat-rail-dot {
+  background: var(--ink-950);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .07);
+  animation: chat-rail-pulse 1.4s ease-in-out infinite;
+}
+@keyframes chat-rail-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .25; }
+}
+.chat-rail-index {
+  flex: none;
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  letter-spacing: .04em;
+  color: var(--ink-500);
+}
+.chat-rail-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chat-rail-item.is-active .chat-rail-name { font-weight: 650; }
+/* How many saved chats this panel holds. */
+.chat-rail-count {
+  flex: none;
+  min-width: 18px;
+  height: 16px;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--ink-600);
+}
+.chat-rail-item.is-active .chat-rail-count {
+  border-color: var(--border-strong);
+  color: var(--ink-800);
+}
+/* Full working directory, one dimmed line under the name. */
+.chat-rail-path {
+  display: block;
+  min-width: 0;
+  padding-left: 14px;
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  line-height: 1.35;
+  color: var(--ink-500);
+  opacity: .62;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chat-rail-item.is-active .chat-rail-path { opacity: .8; }
+/* Hand-written note from the chat's own header, one line under the panel name:
+   the rail answers "what is this chat about" without opening it. The hue comes
+   inline from the note, so the row and the line under the transcript match;
+   everything else stays rail-quiet — mono, 10px, faint until hovered. */
+.chat-rail-note {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding-left: 14px;
+  margin-top: 1px;
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  line-height: 1.35;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  opacity: .82;
+  transition: opacity .12s ease;
+}
+.chat-rail-note-dot {
+  flex: none;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .9;
+}

@@ -1,0 +1,46 @@
+/* ── адаптив ────────────────────────────────────────────────────────────── */
+
+@media (max-width: 980px) {
+  .kw-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 42%) minmax(0, 1fr);
+  }
+
+  .kw-list {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .kw-stats,
+  .kw-iso-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kw-log li {
+    grid-template-columns: 54px 72px minmax(0, 1fr);
+  }
+
+  .kw-log-detail {
+    display: none;
+  }
+}
+
+/* Узкая панель: подписи topbar уступают место данным. */
+@media (max-width: 860px) {
+  .kw-toggle-label,
+  .kw-live {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kw-spin,
+  .kw-hist-fill,
+  .kw-row,
+  .kw-btn,
+  .kw-switch,
+  .kw-switch-dot {
+    animation: none;
+    transition: none;
+  }
+}

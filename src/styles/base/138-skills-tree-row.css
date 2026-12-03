@@ -1,0 +1,113 @@
+.skills-tree-row:hover {
+  background: var(--hover-bg);
+  border-color: var(--border);
+  color: var(--ink-950);
+}
+.skills-tree-row:focus-visible {
+  outline: 1px solid var(--focus-ring);
+  outline-offset: -1px;
+}
+.skills-tree-row.is-active {
+  background: var(--active-bg);
+  border-color: var(--active-border);
+  color: var(--ink-950);
+}
+.skills-tree-row.is-active .skills-tree-icon { color: var(--accent); }
+.skills-tree-row.is-active .skills-tree-name { font-weight: 500; }
+.skills-tree-caret {
+  flex: 0 0 12px;
+  width: 12px;
+  height: 12px;
+  color: var(--ink-500);
+}
+.skills-tree-icon {
+  flex: 0 0 12px;
+  width: 12px;
+  height: 12px;
+  color: var(--ink-500);
+}
+.skills-tree-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.skills-tree-empty {
+  padding-top: 3px;
+  padding-bottom: 3px;
+  color: var(--ink-500);
+  font: italic 400 10px/1.4 var(--terminal-font);
+}
+
+/* Square 22px icon control of the preview header: same anatomy as the other
+   quiet icon buttons (1px transparent border, 2px radius, hover tint only). */
+.skills-icon-btn {
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink-500);
+  cursor: pointer;
+  transition: background 0.12s linear, border-color 0.12s linear, color 0.12s linear;
+}
+.skills-icon-btn:hover {
+  background: var(--hover-bg);
+  border-color: var(--border);
+  color: var(--ink-950);
+}
+.skills-icon-btn:disabled {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink-400);
+  cursor: not-allowed;
+}
+
+/* Source switch of the install dialog — the same 24px mono segment as the
+   preview header, so «Git / Folder» reads as a mode, not as two buttons. One
+   action per mode follows from it: no second button next to the primary. */
+.skills-seg {
+  display: inline-flex;
+  align-items: stretch;
+  overflow: hidden;
+  justify-self: start;
+  height: 24px;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--bg);
+}
+.skills-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-600);
+  font: 600 10px/1 var(--terminal-font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.12s linear, color 0.12s linear;
+}
+.skills-seg-btn:last-child {
+  border-right: 0;
+}
+.skills-seg-btn:hover:not(:disabled) {
+  background: var(--hover-bg);
+  color: var(--ink-950);
+}
+.skills-seg-btn[aria-pressed="true"] {
+  background: var(--active-bg);
+  color: var(--ink-950);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.skills-seg-btn:disabled {
+  color: var(--ink-400);
+  cursor: not-allowed;
+}
+.skills-seg-btn:focus-visible {
+  outline: 1px solid var(--focus-border);
+  outline-offset: -1px;
+}

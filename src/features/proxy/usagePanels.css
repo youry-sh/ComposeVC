@@ -1,0 +1,254 @@
+/* ── Proxy · 02 Usage (vibe workbench + two centerpiece data-art visualizations) ── */
+
+.pxu-charts-grid {
+  flex: 0 0 auto;
+  align-items: stretch;
+}
+
+.pxu-chart-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pxu-stage {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background: radial-gradient(120% 90% at 50% 0%, #151514 0%, #141413 70%);
+  padding: 10px 12px 12px;
+  overflow: hidden;
+}
+
+.pxu-spline-stage {
+  padding: 12px 14px 8px;
+}
+
+.pxu-iso-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+  user-select: none;
+}
+
+.pxu-iso-col {
+  cursor: pointer;
+  transition: opacity 140ms ease;
+}
+
+.pxu-spline-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 268px;
+  user-select: none;
+  cursor: crosshair;
+}
+
+.pxu-svg-axis {
+  fill: #666665;
+  font: 9px var(--vb-mono);
+  letter-spacing: 0.08em;
+}
+
+.pxu-svg-axis-dim {
+  fill: #575756;
+  font: 9px var(--vb-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Floating obsidian-glass HUD readout */
+.pxu-hud {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  pointer-events: none;
+  min-width: 168px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(20, 20, 19, 0.86);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  z-index: 4;
+}
+
+.pxu-hud-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.pxu-hud-head b {
+  font: 600 11.5px var(--vb-mono);
+  color: var(--ink-950);
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pxu-hud-head span {
+  font: 10px var(--vb-mono);
+  color: var(--ink-500);
+}
+
+.pxu-hud-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px 14px;
+  font: 10.5px var(--vb-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pxu-hud-grid span {
+  color: var(--ink-500);
+}
+
+.pxu-hud-grid b {
+  text-align: right;
+  font-weight: 500;
+  color: var(--ink-950);
+}
+
+.pxu-hud-grid b.is-err {
+  color: var(--danger);
+}
+
+/* Integrated Token Split footer inside TelemetrySplineChart */
+.pxu-split-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface-2);
+}
+
+.pxu-split-bar {
+  display: flex;
+  height: 4px;
+  width: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--border);
+  gap: 2px;
+}
+
+.pxu-split-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 240ms ease;
+}
+
+.pxu-split-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  font: 10.5px var(--vb-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-600);
+}
+
+.pxu-split-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pxu-split-legend b {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.pxu-split-legend em {
+  font-style: normal;
+  color: var(--ink-950);
+  font-weight: 500;
+}
+
+/* Providers breakdown rows */
+.pxu-plist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pxu-prow {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 76px 72px;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--vb-line-soft);
+  transition: background 0.1s ease;
+}
+
+.pxu-prow:last-child {
+  border-bottom: 0;
+}
+
+.pxu-prow:hover {
+  background: var(--hover-bg);
+}
+
+.pxu-picon {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.pxu-pname {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pxu-badge {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pxu-badge b {
+  font: 500 12px var(--vb-sans);
+  color: var(--ink-950);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pxu-badge small {
+  font: 9.5px var(--vb-mono);
+  color: var(--ink-500);
+}
+
+.pxu-preq {
+  text-align: right;
+  font: 10.5px var(--vb-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-500);
+  white-space: nowrap;
+}
+
+.pxu-ptok {
+  text-align: right;
+  font: 500 11.5px var(--vb-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-950);
+  white-space: nowrap;
+}

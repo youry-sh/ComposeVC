@@ -1,0 +1,120 @@
+.md-ai .md-code-copy {
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 0;
+  font-family: var(--terminal-font);
+  color: var(--ink-500);
+}
+.md-ai .md-pre {
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  font-size: 11.5px;
+  line-height: 1.62;
+  color: var(--ink-700);
+}
+.md-ai .md-table-wrap { border: 0; border-radius: 0; background: transparent; }
+.md-ai .md-table { font-family: var(--terminal-font); font-size: 11.5px; line-height: 1.55; }
+.md-ai .md-table th,
+.md-ai .md-table td {
+  padding: 2px 14px 2px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+}
+.md-ai .md-table th {
+  padding-top: 1px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--border-strong);
+  background: transparent;
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+.md-ai .md-table tr:last-child td { border-bottom: 0; }
+.md-ai .md-table tbody tr:hover td { background: transparent; }
+/* Prompts read as a typed command line: mono at full brightness, with a
+   `you ❯` sign hung in the gutter of the first paragraph, so wrapped lines
+   align under the text and not under the sign. */
+.chat-tl .tl-ev.is-user .md-ai {
+  gap: .5rem;
+  max-width: none;
+  font-family: var(--terminal-font);
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+.chat-tl .tl-ev.is-user .md-ai .md-p { color: var(--ink-950); }
+.chat-tl .tl-ev.is-user .md-ai > .md-p:first-child {
+  padding-left: 44px;
+  text-indent: -44px;
+}
+.chat-tl .tl-ev.is-user .md-ai > .md-p:first-child::before {
+  content: "you ❯";
+  display: inline-block;
+  width: 44px;
+  text-indent: 0;
+  color: var(--ink-500);
+}
+/* The prompt already carries its own `you ❯` sign — the rail label keeps
+   only the time, so the name is not printed twice on one turn. A prompt that
+   starts with a list or code has no sign, so it keeps the "You" label. */
+.chat-tl .tl-ev.is-user .tl-body:has(.md-ai > .md-p:first-child) .tl-lab { font-size: 0; letter-spacing: 0; }
+.chat-tl .tl-ev.is-user .tl-body:has(.md-ai > .md-p:first-child) .tl-lab .tl-time { margin-left: 0; font-size: 10px; letter-spacing: .04em; }
+
+/* Tool calls stay collapsed exactly as they are: compact transcript rows, no progress ornaments. */
+.tool-stack { gap: 5px; margin: 8px 0; }
+.tool-row {
+  position: relative;
+  padding: 6px 11px 6px 14px;
+  border: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--surface) 64%, transparent);
+  transition: background .12s ease, border-color .12s ease;
+}
+.tool-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 38%, transparent);
+}
+.tool-row:hover {
+  background: color-mix(in srgb, var(--hover-bg) 82%, transparent);
+  border-color: color-mix(in srgb, var(--border-strong) 80%, transparent);
+}
+.tool-row.is-done::before { background: color-mix(in srgb, var(--ok, #a7a7a6) 46%, transparent); }
+.tool-row.is-fail::before { background: var(--danger, #ef4444); }
+.tool-row.is-running::before { background: var(--accent); }
+.tool-row.is-fail {
+  border-color: color-mix(in srgb, var(--danger, #ef4444) 30%, var(--border));
+  background: color-mix(in srgb, var(--danger-bg) 40%, transparent);
+}
+.tool-line { gap: 8px; min-height: 20px; }
+.tool-prompt { width: auto; color: var(--accent-soft); font-size: 10px; font-weight: 600; }
+.tool-prompt::after { content: ">"; }
+.tool-name { max-width: 46%; font-family: var(--terminal-font); font-size: 10.5px; font-weight: 500; letter-spacing: .02em; color: var(--ink-900); }
+.tool-sub { font-size: 10px; color: var(--ink-500); }
+.tool-body, .tool-row .tool-detail { padding-left: 1.4em; margin-top: 3px; }
+.tool-body-line, .tool-row .tool-detail-line { font-family: var(--terminal-font); font-size: 9.5px; color: var(--ink-500); }
+
+/* Status mark as a small rounded badge (✓ / ✕ / …). */
+.tool-status-mark {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  font-size: 8.5px;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--ink-500);
+  background: color-mix(in srgb, var(--ink-500) 14%, transparent);
+}
+.tool-row.is-done .tool-status-mark { color: var(--ok, #a7a7a6); background: color-mix(in srgb, var(--ok, #a7a7a6) 15%, transparent); }

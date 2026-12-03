@@ -1,0 +1,119 @@
+.chat-send-confirm-text {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font: 11px var(--terminal-font, monospace);
+  color: var(--ink-600);
+  text-overflow: ellipsis;
+}
+.chat-send-confirm-text b {
+  flex: none;
+  font-weight: 500;
+  color: var(--ink-950);
+}
+.chat-send-confirm-text span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chat-send-confirm-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink-700);
+  font: 500 10.5px var(--terminal-font, monospace);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.12s ease, color 0.12s ease, background 0.12s ease;
+}
+.chat-send-confirm-btn:hover { border-color: var(--border-strong); color: var(--ink-950); }
+.chat-send-confirm-btn:focus-visible { outline: none; border-color: var(--focus-border); }
+.chat-send-confirm-btn.is-send {
+  border-color: var(--border-strong);
+  color: var(--ink-950);
+}
+.chat-send-confirm-btn.is-send:hover { background: var(--panel-header-bg, var(--surface)); }
+.chat-send-confirm-btn.is-reject:hover {
+  border-color: var(--danger, #f85149);
+  color: var(--danger, #f85149);
+}
+
+/* The dock is the panel's bottom edge: it keeps its own height (the transcript
+   above is the part that yields), so a short window can never squeeze the
+   textarea row out of the frame. */
+.chat-input-dock {
+  flex: 0 0 auto;
+  min-width: 0;
+  min-height: 0;
+}
+.chat-composer-shell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface) 30%, transparent) 0%,
+    color-mix(in srgb, var(--surface) 62%, transparent) 100%
+  );
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: border-color .15s ease;
+}
+.chat-composer-shell:focus-within {
+  border-top-color: color-mix(in srgb, var(--accent) 38%, var(--border));
+  box-shadow: none;
+}
+.chat-composer-shell > textarea,
+.chat-composer-shell > .chat-composer-field,
+.chat-composer-images,
+.chat-attach-tray {
+  flex: 1 0 100%;
+  min-width: 0;
+}
+/* ── Attachments above the composer ──────────────────────────────────────
+   Dragged / picked files land here as flat 1px chips (images keep their
+   thumbs). Same tokens and terminal font as the rest of the composer. */
+.chat-attach-tray {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 16px 0;
+}
+.chat-attach-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.chat-attach-files.is-message {
+  max-width: 100%;
+}
+.chat-attach-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  height: 24px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel-header-bg);
+  color: var(--ink-700);
+  font-family: var(--terminal-font);
+  font-size: 10.5px;
+  line-height: 1;
+  min-width: 0;
+}

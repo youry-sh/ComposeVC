@@ -1,0 +1,61 @@
+.memory-dig-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--terminal-font);
+  font-size: 11px;
+  letter-spacing: .02em;
+  color: var(--ink-500);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.memory-dig-bar.is-error .memory-dig-meta { color: var(--status-err, #f87171); }
+.memory-dig-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink-700);
+  font-family: var(--terminal-font);
+  font-size: 11px;
+  cursor: pointer;
+  transition: border-color .12s ease, color .12s ease, background .12s ease;
+}
+.memory-dig-btn.is-icon { width: 20px; padding: 0; justify-content: center; }
+.memory-dig-btn:hover { border-color: var(--border-strong); color: var(--ink-950); background: var(--hover-bg); }
+.memory-dig-btn:focus-visible { outline: 1px solid var(--focus-ring); outline-offset: 1px; }
+.memory-dig-rail {
+  height: 2px;
+  background: color-mix(in srgb, var(--border) 70%, transparent);
+}
+.memory-dig-rail > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transition: transform 1s linear;
+  will-change: transform;
+}
+.memory-dig-brief {
+  max-height: 240px;
+  min-height: 0;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.memory-dig-brief-body { padding: 8px 12px 10px; font-size: 12px; }
+.memory-dig-file {
+  margin-top: 6px;
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  color: var(--ink-500);
+  overflow-wrap: anywhere;
+}
+@keyframes memory-dig-pulse {
+  0%, 100% { opacity: .45; }
+  50% { opacity: 1; }
+}

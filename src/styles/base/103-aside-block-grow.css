@@ -1,0 +1,114 @@
+.aside-block-grow {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 0;
+  overflow: hidden;
+}
+.aside-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 20px;
+  margin-bottom: 9px;
+}
+.aside-title {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.aside-head-note {
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-500);
+}
+/* Active count + fold trigger share the right edge of a block header. */
+.aside-head-right {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.aside-collapse {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink-500);
+  cursor: pointer;
+  transition: background .12s ease, color .12s ease, border-color .12s ease;
+}
+.aside-collapse svg { width: 13px; height: 13px; display: block; }
+.aside-collapse:hover {
+  background: var(--hover-bg);
+  border-color: var(--border);
+  color: var(--ink-950);
+}
+.aside-collapse:focus-visible { outline: 1px solid var(--focus-ring); outline-offset: 1px; }
+
+/* Stat tiles — one 2×2 square, cells split by hairlines, no colour. */
+.aside-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.aside-stat {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 10px;
+  border: 0;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+.aside-stat:nth-child(2n) { border-right: 0; }
+.aside-stat:nth-last-child(-n + 2) { border-bottom: 0; }
+.aside-stat-label {
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+.aside-stat-value {
+  font-family: var(--terminal-font);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: .01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-950);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* All-time counters take a whole row so billions fit on one line. */
+.aside-stat.is-wide {
+  grid-column: 1 / -1;
+  border-right: 0;
+}
+
+/* Runner table */
+.aside-empty {
+  padding: 10px 0 2px;
+  font-size: 11px;
+  color: var(--ink-500);
+  opacity: .7;
+}

@@ -1,0 +1,664 @@
+/* Chat panel — "Timeline" skin.
+   The conversation reads as an event log: time · dot on a rail · labelled body.
+   Everything is scoped under .chat-tl (the ChatPanel root) and unlayered, so it
+   wins over the base chat rules in index.css without touching their logic.
+   Colours come from the theme tokens; ok/run accents reuse the graph palette. */
+
+.chat-tl {
+  --tl-mono: var(--terminal-font, "JetBrains Mono", ui-monospace, monospace);
+  --tl-rail: var(--border-strong, #272726);
+  --tl-ok: var(--graph-green, #898988);
+  --tl-run: var(--graph-orange, #f0883e);
+}
+
+/* ── slot header (T01 · project) ── */
+.multi-slot-header {
+  height: 32px;
+  font-family: var(--terminal-font, ui-monospace, monospace);
+}
+.multi-slot-index {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.multi-slot-folder {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  overflow: hidden;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-900);
+  border-radius: 2px;
+  padding: 0 6px;
+}
+.multi-slot-folder::before {
+  content: "/";
+  flex: none;
+  margin-right: 6px;
+  color: var(--ink-500);
+  font-weight: 400;
+}
+.multi-slot-folder > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── toolbar ── */
+.chat-tl .chat-header-bar {
+  height: 34px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--border);
+}
+.chat-tl .chat-header-icon {
+  width: 26px;
+  height: 24px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  color: var(--ink-500);
+}
+.chat-tl .chat-header-icon:hover {
+  color: var(--ink-950);
+  background: var(--hover-bg, rgba(255, 255, 255, 0.04));
+  border-color: var(--border);
+}
+.chat-tl .chat-header-icon.is-active {
+  color: var(--ink-950);
+  background: var(--surface-3, #161615);
+  border-color: var(--border-strong);
+}
+/* Status rings become small timeline dots: same colours as the event dots. */
+.chat-tl .chat-status-rings {
+  gap: 6px;
+}
+.chat-tl .chat-status-ring {
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--ink-500);
+  box-shadow: none;
+  opacity: 0.55;
+}
+.chat-tl .chat-status-ring.is-on {
+  opacity: 1;
+  border-color: var(--ink-950);
+  background: var(--ink-950);
+  box-shadow: none;
+}
+.chat-tl .chat-status-ring.is-live {
+  border-color: var(--tl-run);
+  background: transparent;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tl-run) 18%, transparent);
+}
+
+/* Progress hairline under the toolbar: flat when idle, sweeping while the agent works. */
+.chat-tl-progress {
+  height: 2px;
+  flex-shrink: 0;
+  background: var(--border);
+  overflow: hidden;
+  position: relative;
+}
+.chat-tl.is-thinking .chat-tl-progress::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, var(--ink-950));
+  animation: chat-tl-sweep 1.6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+@keyframes chat-tl-sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(230%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-tl.is-thinking .chat-tl-progress::after { animation: none; width: 100%; opacity: 0.5; }
+}
+
+/* Chat note: a mono caption line. */
+.chat-tl .chat-note,
+.chat-tl .chat-note-input {
+  font-family: var(--tl-mono);
+  font-size: 11px;
+}
+
+/* ── feed / events ── */
+.chat-tl .chat-tl-feed {
+  padding: 14px 14px 12px 10px;
+}
+/* Thin rail on the left; the time rides on the label line so the text keeps the width. */
+.chat-tl .tl-ev {
+  display: grid;
+  grid-template-columns: 13px minmax(0, 1fr);
+  column-gap: 8px;
+}
+.chat-tl .tl-time {
+  margin-left: 8px;
+  letter-spacing: 0.04em;
+  color: var(--ink-400);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.chat-tl .tl-time:empty { display: none; }
+.chat-tl .tl-dot {
+  position: relative;
+}
+.chat-tl .tl-dot::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--tl-rail);
+}
+.chat-tl .tl-ev:first-child .tl-dot::before { top: 8px; }
+.chat-tl .tl-ev:nth-last-child(2) .tl-dot::before { bottom: auto; height: 14px; }
+.chat-tl .tl-dot::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--ink-600);
+}
+.chat-tl .tl-ev.is-user .tl-dot::after {
+  background: var(--ink-950);
+  border-color: var(--ink-950);
+}
+.chat-tl .tl-ev.is-done .tl-dot::after {
+  background: var(--tl-ok);
+  border-color: var(--tl-ok);
+}
+.chat-tl .tl-ev.is-run .tl-dot::after {
+  border-color: var(--tl-run);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tl-run) 18%, transparent);
+  animation: chat-tl-pulse 1.4s ease-in-out infinite;
+}
+@keyframes chat-tl-pulse {
+  50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--tl-run) 6%, transparent); }
+}
+.chat-tl .tl-body {
+  min-width: 0;
+  padding-bottom: 20px;
+}
+.chat-tl .tl-lab {
+  font: 10px/18px var(--tl-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+  margin-bottom: 2px;
+}
+.chat-tl .tl-ev.is-run .tl-lab { color: var(--tl-run); }
+.chat-tl .tl-ev.is-tools .tl-lab { display: none; }
+/* Markdown lists already indent; inside the rail that doubled the offset. */
+.chat-tl .tl-body ul,
+.chat-tl .tl-body ol {
+  padding-left: 1.1em;
+}
+
+/* User turn: plain bright text on the rail instead of a framed bubble. */
+.chat-tl .chat-msg-user {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink-950);
+  font-weight: 500;
+}
+.chat-tl .chat-msg-user::before { display: none; }
+
+/* ── tool cards ── */
+.chat-tl .tool-history {
+  margin: 2px 0 8px;
+}
+/* The group header is a plain caption line — no box, in every state. */
+.chat-tl .tool-history .tool-history-btn,
+.chat-tl .tool-history .tool-history-btn:hover,
+.chat-tl .tool-history .tool-history-btn.is-open {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  width: 100%;
+  padding: 2px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+  font: 10.5px/18px var(--tl-mono);
+  color: var(--ink-600);
+  text-align: left;
+}
+.chat-tl .tool-history .tool-history-btn:hover { color: var(--ink-900); }
+.chat-tl .tool-history-btn .tool-prompt { display: none; }
+.chat-tl .tool-history-label {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.chat-tl .tool-history-chevron {
+  order: -1;
+  width: 10px;
+}
+.chat-tl .tool-history-kinds {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.chat-tl .tool-history-kinds > span {
+  padding: 0 6px;
+  border-radius: 3px;
+  background: var(--surface-3, #161615);
+  color: var(--ink-600);
+  font-size: 10px;
+  line-height: 17px;
+}
+.chat-tl .tool-history-kinds b {
+  font-weight: 500;
+  color: var(--ink-900);
+}
+.chat-tl .tool-history-panel {
+  margin-top: 4px;
+}
+
+/* Rows: one aligned column per field — name · target · status · chevron — on a
+   single hairline rail. State shows as the rail tick and the status mark. */
+.chat-tl .tool-stack {
+  border: 0;
+  border-left: 1px solid var(--tl-rail);
+  border-radius: 0;
+  background: transparent;
+  margin-left: 4px;
+  padding: 0;
+}
+.chat-tl .tool-row,
+.chat-tl .tool-row.is-running,
+.chat-tl .tool-row.is-done,
+.chat-tl .tool-row.is-fail {
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+}
+.chat-tl .tool-row + .tool-row { border-top: 0; }
+.chat-tl .tool-stack .tool-row::before { display: none; }
+.chat-tl .tool-stack .tool-row.is-running::before,
+.chat-tl .tool-stack .tool-row.is-fail::before {
+  display: block;
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 4px;
+  height: 14px;
+  width: 1px;
+  background: var(--tl-run);
+}
+.chat-tl .tool-stack .tool-row.is-fail::before { background: var(--danger, #f85149); }
+.chat-tl .tool-row.is-open { background: var(--surface-2, #151514); }
+.chat-tl .tool-row .tool-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 22px;
+  padding: 0 6px 0 10px;
+  border-radius: 0;
+}
+.chat-tl .tool-stack .tool-row .tool-line > .tool-prompt { display: none; }
+.chat-tl .tool-stack .tool-row .tool-line > .tool-name {
+  flex: none;
+  font: 500 10.5px var(--tl-mono);
+  letter-spacing: 0.04em;
+  color: var(--ink-800);
+}
+.chat-tl .tool-stack .tool-row .tool-line > .tool-sub {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 11px var(--tl-mono);
+  color: var(--ink-600);
+}
+.chat-tl .tool-stack .tool-row .tool-line > .tool-status-mark {
+  flex: none;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  background: none;
+  animation: none;
+  font-size: 11px;
+  width: 12px;
+  margin-left: auto;
+  text-align: center;
+  color: var(--ink-500);
+}
+.chat-tl .tool-stack .tool-row.is-done .tool-line > .tool-status-mark { color: var(--tl-ok); }
+.chat-tl .tool-stack .tool-row.is-running .tool-line > .tool-status-mark { color: var(--tl-run); }
+.chat-tl .tool-row .tool-chev {
+  flex: none;
+  width: 10px;
+  text-align: center;
+}
+/* Rows without details have no chevron: keep the status column aligned. */
+.chat-tl .tool-row .tool-line:not(.is-toggle)::after {
+  content: "";
+  flex: none;
+  width: 10px;
+}
+
+/* ── turn summary ── */
+.chat-tl .turn-stats,
+.chat-tl .turn-footer {
+  font-family: var(--tl-mono);
+}
+
+/* ── composer ──
+   Monolithic rounded card: textarea on top, ONE unified 28px baseline toolbar
+   below (model + effort on the left; icon actions, hairline divider, context
+   ring and primary send/stop on the right). Zero staircase wrapping. */
+.chat-tl .chat-composer-shell {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  margin: 6px 12px 10px;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 78%, var(--border));
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface) 88%, var(--bg)) 0%,
+    color-mix(in srgb, var(--surface) 96%, var(--bg)) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--ink-950) 4%, transparent),
+    0 2px 10px -6px rgba(0, 0, 0, 0.35);
+  transition:
+    border-color 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 160ms ease;
+}
+.chat-tl .chat-composer-shell:hover {
+  border-color: color-mix(in srgb, var(--ink-500) 45%, var(--border-strong));
+}
+.chat-tl .chat-composer-shell:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border-strong));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--ink-950) 6%, transparent),
+    0 0 0 2px color-mix(in srgb, var(--accent) 15%, transparent),
+    0 8px 24px -12px rgba(0, 0, 0, 0.5);
+}
+.chat-tl .chat-composer-field {
+  width: 100%;
+  flex: 0 0 auto;
+}
+.chat-tl .chat-composer-field textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  transition: height 110ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.chat-tl .chat-composer-field textarea::placeholder {
+  font-family: var(--tl-mono);
+  font-size: 12.5px;
+  color: var(--ink-500);
+  opacity: 0.78;
+}
+.chat-tl .chat-attach-tray {
+  padding: 10px 14px 2px;
+}
+
+/* Single unified bottom toolbar — one baseline, 28px controls, balanced inset */
+.chat-tl .chat-composer-toolbar {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 8px 8px 10px;
+  border-top: 1px solid color-mix(in srgb, var(--border) 52%, transparent);
+}
+.chat-tl .chat-composer-shell .chat-chip-row,
+.chat-stage.is-split .chat-tl .chat-chip-row {
+  order: 0;
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  gap: 6px;
+  border: 0;
+}
+.chat-tl .chat-composer-shell .chat-composer-actions,
+.chat-stage.is-split .chat-tl .chat-composer-actions {
+  order: 0;
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  gap: 3px;
+}
+
+/* Hairline vertical divider between utility icons and ContextRing + Send */
+.chat-tl .chat-composer-sep {
+  display: inline-block;
+  width: 1px;
+  height: 16px;
+  margin: 0 4px;
+  flex: 0 0 auto;
+  background: color-mix(in srgb, var(--border-strong) 80%, transparent);
+}
+
+/* Uniform 28x28 square icon buttons */
+.chat-tl .chat-composer-icon-btn,
+.chat-tl .chat-composer-actions > button:not(.chat-send-fab):not(.chat-composer-text-btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  flex: 0 0 auto;
+  border: 1px solid transparent;
+  border-radius: 7px !important;
+  background: transparent;
+  color: var(--ink-500);
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    transform 90ms ease;
+}
+.chat-tl .chat-composer-icon-btn:hover,
+.chat-tl .chat-composer-actions > button:not(.chat-send-fab):not(.chat-composer-text-btn):hover {
+  background: color-mix(in srgb, var(--hover-bg) 85%, transparent);
+  border-color: color-mix(in srgb, var(--border) 90%, transparent);
+  color: var(--ink-950);
+}
+.chat-tl .chat-composer-icon-btn:active,
+.chat-tl .chat-composer-actions > button:not(.chat-send-fab):not(.chat-composer-text-btn):active {
+  transform: scale(0.95);
+}
+.chat-tl .chat-composer-icon-btn.is-active {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  color: var(--ink-950);
+}
+.chat-tl .chat-composer-icon-btn:focus-visible {
+  outline: 1.5px solid color-mix(in srgb, var(--accent) 70%, var(--ink-900));
+  outline-offset: 1px;
+}
+
+/* Primary Send / Queue / Stop controls — exact same 28px height & 7px radius */
+.chat-tl .chat-composer-text-btn,
+.chat-tl .chat-send-fab,
+.chat-stage.is-split .chat-tl .chat-send-fab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 11px;
+  gap: 5px;
+  margin-left: 3px;
+  flex: 0 0 auto;
+  border-radius: 7px !important;
+  font-family: var(--tl-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 100ms ease,
+    box-shadow 150ms ease,
+    opacity 140ms ease;
+}
+.chat-tl .chat-send-fab:hover:not(:disabled),
+.chat-tl .chat-composer-text-btn:hover:not(:disabled) {
+  transform: translateY(-0.5px);
+  box-shadow: 0 3px 10px -4px rgba(0, 0, 0, 0.45);
+}
+.chat-tl .chat-send-fab:active:not(:disabled),
+.chat-tl .chat-composer-text-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.chat-tl .chat-send-fab:disabled,
+.chat-tl .chat-composer-text-btn:disabled {
+  opacity: 0.38;
+  cursor: default;
+  box-shadow: none;
+}
+.chat-tl .chat-send-fab svg,
+.chat-tl .chat-composer-text-btn svg {
+  width: 12.5px;
+  height: 12.5px;
+  flex: 0 0 auto;
+}
+
+/* Model picker & Effort chip — exact same 28px height & 7px radius */
+.chat-stage.is-split .chat-tl .model-picker,
+.chat-tl .model-picker {
+  flex: 0 1 210px;
+  width: auto;
+  max-width: 210px;
+  min-width: 0;
+}
+.chat-tl .chat-chip-model,
+.chat-stage.is-split .chat-tl .chat-chip-model {
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 28px;
+  justify-content: flex-start;
+  padding: 0 9px;
+  gap: 6px;
+  overflow: hidden;
+  border-radius: 7px;
+  border: 1px solid color-mix(in srgb, var(--border) 90%, transparent);
+  background: color-mix(in srgb, var(--panel-header-bg) 72%, transparent);
+  font: 11px/1 var(--tl-mono);
+  color: var(--ink-800);
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+.chat-tl .chat-chip-model:hover:not(:disabled),
+.chat-tl .chat-chip-model.is-open {
+  background: var(--hover-bg);
+  border-color: var(--border-strong);
+  color: var(--ink-950);
+}
+.chat-tl .model-picker-trigger-text {
+  display: inline-flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-tl .model-picker-trigger-provider,
+.chat-tl .model-picker-trigger-model {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-tl .model-picker-trigger-provider { flex: 0 1 auto; }
+.chat-tl .model-picker-trigger-sep { flex: 0 0 auto; }
+.chat-tl .model-picker-trigger-model { flex: 1 1 auto; }
+
+.chat-tl .chat-chip-row .effort-chip {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  gap: 6px;
+  padding: 0 9px;
+  flex: 0 0 auto;
+  border-radius: 7px;
+  border: 1px solid color-mix(in srgb, var(--border) 90%, transparent);
+  background: color-mix(in srgb, var(--panel-header-bg) 72%, transparent);
+  font: 10.5px/1 var(--tl-mono);
+  color: var(--ink-800);
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+.chat-tl .chat-chip-row .effort-chip:hover:not(.is-disabled),
+.chat-tl .chat-chip-row .effort-chip:focus-within {
+  border-color: var(--border-strong);
+  background: var(--hover-bg);
+  color: var(--ink-950);
+}
+.chat-tl .chat-chip-row .effort-chip-scale { width: 42px; }
+
+/* Compact split-view adaptation: stays on ONE baseline without wrapping */
+.chat-stage.is-split .chat-tl .chat-composer-shell {
+  margin: 5px 8px 8px;
+  border-radius: 10px;
+}
+.chat-stage.is-split .chat-tl .chat-composer-toolbar {
+  padding: 5px 7px 7px 8px;
+  gap: 5px;
+}
+.chat-stage.is-split .chat-tl .model-picker {
+  flex: 0 1 136px;
+  max-width: 136px;
+}
+.chat-stage.is-split .chat-tl .chat-send-label {
+  display: none;
+}
+.chat-stage.is-split .chat-tl .chat-send-fab {
+  width: 28px;
+  padding: 0;
+}

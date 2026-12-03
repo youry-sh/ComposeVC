@@ -1,0 +1,118 @@
+.webengine-empty {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  background: var(--surface);
+  color: var(--ink-500);
+  font-size: 12px;
+  text-align: center;
+}
+.webengine-empty-title {
+  margin: 0;
+  font-family: var(--terminal-font);
+  font-size: 13px;
+  color: var(--ink-900);
+}
+.webengine-empty p { margin: 0; }
+.webengine-note { font-size: 11px; opacity: .7; }
+.webengine-probe-btn {
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--ink-900);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background .12s ease, border-color .12s ease;
+}
+.webengine-probe-btn:hover:not(:disabled) {
+  background: var(--hover-bg);
+  border-color: var(--border-strong);
+}
+.webengine-probe-btn:disabled { opacity: .6; cursor: default; }
+
+.webengine-error {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+  border-top: 1px solid var(--danger);
+  font-family: var(--terminal-font);
+  font-size: 11px;
+  color: var(--danger);
+}
+.webengine-error-hint { opacity: .75; white-space: nowrap; }
+
+.webengine-side {
+  flex: 0 0 300px;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.webengine-inspector {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--border);
+  max-height: 45%;
+}
+.webengine-side-head {
+  flex: 0 0 auto;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-header-bg);
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+.webengine-side-acts { display: flex; align-items: center; gap: 2px; }
+.webengine-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.webengine-inspector-body {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+/* ChatMonoScroll owns the inspector scroll; padding/gap live on its viewport. */
+.webengine-inspector-body .chat-mono-scroll-viewport {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.webengine-inspector-empty {
+  padding: 10px 8px;
+  font-size: 11px;
+  color: var(--ink-500);
+  line-height: 1.5;
+}

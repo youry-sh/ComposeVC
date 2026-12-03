@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "entries": {
+    "unslop": {
+      "enabled": true,
+      "sourceUrl": "https://github.com/heydamir/unslop",
+      "subpath": "skills/unslop",
+      "installedAt": "2026-11-05T01:47:27.231Z"
+    }
+  }
+}

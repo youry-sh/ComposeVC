@@ -1,0 +1,115 @@
+.devins-step-name {
+  color: var(--ink-500);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.devins-step-path {
+  color: var(--ink-700);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.devins-step-state {
+  color: var(--ink-500);
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.devins-step.is-error .devins-step-state {
+  color: var(--danger);
+}
+
+/* working animation */
+.devins-bubble.is-working {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 260px;
+  max-width: 100%;
+  padding: 8px 9px 6px;
+  color: var(--ink-700);
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+
+.devins-work-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.devins-work-title {
+  color: var(--ink-800);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.devins-work-now {
+  min-width: 0;
+  padding-left: 7px;
+  border-left: 1px solid var(--border);
+  color: var(--ink-500);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.devins-work-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-height: 116px;
+  overflow: hidden;
+  padding-top: 2px;
+  mask-image: linear-gradient(to bottom, transparent 0, #131312 10px, #131312 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #131312 10px, #131312 100%);
+}
+
+.devins-work-step {
+  display: grid;
+  grid-template-columns: 12px 40px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 6px;
+  line-height: 1.5;
+}
+
+.devins-work-step-ico {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink-500);
+}
+
+.devins-work-step-ico svg {
+  width: 10px;
+  height: 10px;
+}
+
+.devins-work-step-name {
+  color: var(--ink-600);
+  text-transform: uppercase;
+  font-size: 9px;
+  letter-spacing: 0.05em;
+}
+
+.devins-work-step-path {
+  color: var(--ink-700);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.devins-work-step-state {
+  color: var(--ink-500);
+  font-size: 9px;
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

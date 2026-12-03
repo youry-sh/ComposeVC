@@ -1,0 +1,106 @@
+/* ── Title bar responsive ladder ─────────────────────────────────────────────
+   The top bar is a single non-wrapping row of fixed-size parts, so "responsive"
+   here means dropping a part at the exact width where it stops fitting — never
+   letting a part shrink into its neighbour. The bug this replaces: the nav
+   (`.topbar-tabs`, a shrinkable flex item) kept its natural width, overflowed
+   its own box and painted the workspace tabs underneath the MEM/TOK/CTX
+   equalizer; the old tiers could not stop it because they lived inside
+   `@layer components` and lost to this unlayered re-skin. Every rule below is
+   unlayered and comes last, so it is the single owner of this behaviour, and
+   the guards clip instead of overlap even if future content grows.
+
+   Budget (mono theme, Inter/terminal fallbacks): blinds tab 96 ·
+   window controls 169 · gaps ~40. Captioned tabs need 894, icon tabs 445,
+   the equalizer needs ~340 and the clock 64. */
+.titlebar-blinds-tab { flex: 0 0 auto; }
+.topbar-tabs { flex: 0 1 auto; overflow: hidden; }
+.topbar-tab { flex: 0 0 auto; }
+/* Workspace icon tabs (Prompts · MCP · Profile · Providers ·
+   Settings) stand in the middle of the bar like the Coding/Instrumental/Work
+   menu buttons — one row, one vertical centre, nothing hangs off the bottom. */
+.topbar-tabs { align-items: center; }
+.topbar-tab-icon {
+  height: 28px;
+  margin-bottom: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 7px;
+}
+.topbar-tab-sep {
+  height: 16px;
+  margin: 0 4px;
+}
+.topbar-tab-orange .topbar-tab-ico {
+  color: var(--graph-orange, #f0873c);
+  opacity: 1;
+}
+.topbar-metrics { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+.topbar-wave-group { flex: 0 0 auto; }
+.topbar-wave-bars { flex: 0 0 auto; }
+.titlebar-spacer { flex: 1 1 auto; min-width: 4px; }
+
+/* ── white cross, pinned to the exact centre of the title bar ──
+   An overlay of its own, so it sits in the empty dark middle of the bar
+   instead of inside the tab strip or the metrics cluster. No glow: the shape
+   is flat white, only blood runs in two slow drips from the beam ends, and the
+   whole mark hangs a few px below the optical centre of the bar. Decorative
+   only: pointer-events stay off, so window dragging and every control under it
+   keep working. */
+.titlebar-cross {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, 3px);
+  pointer-events: none;
+  user-select: none;
+  z-index: 3;
+}
+.tbar-cross-svg {
+  display: block;
+  width: 25px;
+  height: 40px;
+  overflow: visible;
+}
+.tbar-blood-drop {
+  opacity: 0;
+  animation: tbar-blood-fall 3.6s cubic-bezier(0.4, 0.05, 0.6, 0.95) infinite;
+}
+.tbar-blood-drop--1 { --tbar-drop: 10px; animation-delay: 0.1s; }
+.tbar-blood-drop--2 { --tbar-drop: 12px; animation-delay: 1.5s; }
+
+@keyframes tbar-blood-fall {
+  0% { transform: translateY(0); opacity: 0; }
+  14% { opacity: 1; }
+  72% { opacity: 0.95; }
+  100% { transform: translateY(var(--tbar-drop, 10px)); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tbar-blood-drop { display: none; }
+}
+
+
+/* < 1800 — while every caption is visible the bar needs ~1720px of text, so
+   the nine tab captions are the first thing to go; icons, hover/active states
+   and tooltips still identify every panel. A 60px cushion absorbs font/DPI
+   differences instead of clipping the last tab. */
+@media (max-width: 1799px) {
+  .topbar-tab-label { display: none; }
+  .topbar-tab { padding: 0 8px; }
+}
+
+/* < 1320 — equalizer bars fold away, value + MEM/TOK/CTX stay: the numbers are
+   the information, the bars are the decoration. */
+@media (max-width: 1319px) {
+  .topbar-wave-bars { display: none; }
+  .topbar-wave-group { gap: 0; padding: 0 7px; }
+  .topbar-metrics { gap: 10px; }
+}
+
+/* < 1080 — the clock leaves before any live metric does. */
+@media (max-width: 1079px) {
+  .topbar-clock { display: none; }
+}

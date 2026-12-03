@@ -1,0 +1,146 @@
+# ComposeVC — Windows NSIS installer + Linux AppImage
+# - App code: plain electron/*.cjs inside app.asar (no obfuscation)
+# - Fuses: afterPack flips RunAsNode/inspect/OnlyLoadAppFromAsar
+
+appId: com.composevc.app
+productName: ComposeVC
+copyright: Copyright © ComposeVC
+
+directories:
+  output: release
+  buildResources: build-assets
+
+# Pack plain Electron main-process sources
+files:
+  - package.json
+  - from: release-assets/electron-hard
+    to: electron
+    filter:
+      - "**/*"
+      - "!.hardened"
+  - dist/**/*
+  - public/**/*
+  - logo/**/*
+  # Hard excludes
+  - "!electron/runtimeApp.cjs"
+  - "!electron/runtimeMain.cjs"
+  - "!**/node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}"
+  - "!**/node_modules/*/{test,tests,__tests__,docs}/**"
+  - "!**/*.{map,ts,tsx,md}"
+  - "!**/.git/**"
+  - "!**/.backup/**"
+  - "!**/.agent-memory/**"
+  - "!src/**"
+  - "!runtime-app/**"
+  - "!web-ide/**"
+  - "!tests/**"
+  - "!docs/**"
+  - "!scripts/**"
+  - "!go-capyoury/**"
+  - "!release/**"
+  - "!release-assets/**"
+  - "!Build.bat"
+  - "!Bulit.bat"
+  - "!start*.bat"
+  - "!*.md"
+  - "!**/*.md"
+  - "!**/*.markdown"
+  - "!**/*.mdx"
+  - "!**/*.{md,markdown,mdx}"
+  - "!build-*.txt"
+  - "!start-*.txt"
+
+asar: true
+asarUnpack:
+  - "**/*.node"
+  - "**/node-pty/**"
+  - "**/@vscode/ripgrep/**"
+  - "**/@ngrok/ngrok/**"
+  - "electron/verify/**"
+  - "**/*.py"
+
+npmRebuild: false
+nodeGypRebuild: false
+buildDependenciesFromSource: false
+
+
+# Flip Electron security fuses after pack
+afterPack: scripts/after-pack.cjs
+
+extraResources:
+  # Local coding agent (Python) — localAgentMcp.cjs looks for resources/mcp-agent.
+  # Runtime state and secrets stay on the developer machine.
+  - from: mcp-agent
+    to: mcp-agent
+    filter:
+      - "**/*"
+      - "!.venv/**"
+      - "!__pycache__/**"
+      - "!.backup/**"
+      - "!bin/**"
+      - "!*.log"
+      - "!.env"
+      - "!approved_zones.json"
+      - "!.server_pid"
+      - "!.cf_pid"
+      - "!.public_url"
+  # Third-party OAuth client ids, staged by package-dist (never in the repo).
+  - from: release-assets/oauth-clients.json
+    to: oauth-clients.json
+  - from: public/logo
+    to: public/logo
+    filter:
+      - "**/*"
+      - "!**/*.{md,markdown,mdx}"
+  - from: resources/studio
+    to: studio
+    filter:
+      - "**/*"
+
+# Auto-update feed: GitHub Releases of the public repo youry-sh/ComposeVC.
+# Releases are built and published by .github/workflows/release.yml; local
+# builds never publish (package-dist passes --publish never). This block only
+# writes resources/app-update.yml so electron-updater knows where to look.
+publish:
+  provider: github
+  owner: youry-sh
+  repo: ComposeVC
+  releaseType: release
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: public/logo/app-icon.ico
+  artifactName: ComposeVC-Setup-${version}-${arch}.${ext}
+  verifyUpdateCodeSignature: false
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: ComposeVC
+  installerIcon: public/logo/app-icon.ico
+  uninstallerIcon: public/logo/app-icon.ico
+  deleteAppDataOnUninstall: false
+  differentialPackage: false
+
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+  icon: public/logo/app-icon-512.png
+  category: Development
+  synopsis: AI IDE
+  description: ComposeVC — AI IDE (Coding, Cli-fast, Studio, Proxy)
+  artifactName: ComposeVC-${version}-${arch}.${ext}
+
+electronLanguages:
+  - en-US
+  - ru
+
+# maximum = slower pack, smaller installer
+compression: maximum

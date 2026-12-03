@@ -1,0 +1,35 @@
+/* ------------------------------------------------- счётчики фоновых запусков */
+
+.devins-count {
+  min-width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.devins-count.is-running {
+  color: var(--graph-orange);
+  background: rgba(240, 136, 62, 0.16);
+  border-color: rgba(240, 136, 62, 0.42);
+}
+
+.devins-count.is-done {
+  color: var(--graph-green);
+  background: rgba(137, 137, 136, 0.14);
+  border-color: rgba(137, 137, 136, 0.4);
+}
+
+.devins-count.is-failed {
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+}

@@ -1,0 +1,116 @@
+.chat-rail-log-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.chat-rail-log-dot {
+  width: 4px;
+  height: 4px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 5px color-mix(in srgb, var(--accent) 55%, transparent);
+  opacity: .6;
+  animation: chat-rail-log-pulse 2.6s ease-in-out infinite;
+}
+.chat-rail-log-count {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .06em;
+}
+/* Fixed-height tail: rows bottom-aligned, the top of the window fades out so a
+   line leaving the block does not look clipped. */
+.chat-rail-log-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: calc(var(--chat-rail-log-row) * 5);
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, .4) 16%, #131312 44%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, .4) 16%, #131312 44%);
+}
+.chat-rail-log-row {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: var(--chat-rail-log-row);
+  min-width: 0;
+  white-space: nowrap;
+  color: var(--ink-500);
+  animation: chat-rail-log-in .2s cubic-bezier(.22, .61, .36, 1) both;
+}
+.chat-rail-log-row:last-child { color: var(--ink-800); }
+.chat-rail-log-glyph {
+  flex: none;
+  width: 7px;
+  text-align: center;
+  font-size: 9px;
+  opacity: .45;
+}
+.chat-rail-log-row:last-child .chat-rail-log-glyph { opacity: .85; }
+.chat-rail-log-row.is-new-file .chat-rail-log-glyph { color: var(--accent); opacity: .95; }
+.chat-rail-log-row.is-rollback .chat-rail-log-glyph { color: var(--danger); opacity: .9; }
+.chat-rail-log-time {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  opacity: .55;
+}
+.chat-rail-log-path {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chat-rail-log-empty {
+  display: flex;
+  align-items: center;
+  height: var(--chat-rail-log-row);
+  color: var(--ink-500);
+  opacity: .5;
+  letter-spacing: .04em;
+}
+@keyframes chat-rail-log-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes chat-rail-log-pulse {
+  0%, 100% { opacity: .28; }
+  50% { opacity: .85; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-rail-log-row { animation: none; }
+  .chat-rail-log-dot { animation: none; }
+}
+/* Rail footer quick buttons — exactly three per row; extra rows wrap downward.
+   Icon sits above the label so long names (Terminal) stay readable in a 196px rail. */
+.chat-rail-quick {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+.chat-rail-quick-btn {
+  min-width: 0;
+  height: 30px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 2px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink-700);
+  font: inherit;
+  letter-spacing: .04em;
+  line-height: 1;
+  cursor: pointer;
+  transition: color .12s ease, background .12s ease, border-color .12s ease;
+}
+.chat-rail-quick-btn svg { width: 12px; height: 12px; flex: none; display: block; }

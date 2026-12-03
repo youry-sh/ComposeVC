@@ -1,0 +1,114 @@
+@layer components  {
+
+
+  .theme-accent-soft {
+    color: var(--accent-soft);
+  }
+
+  .theme-glow {
+    box-shadow: 0 0 24px var(--glow);
+  }
+
+  .theme-sidebar {
+    background: var(--sidebar-tint);
+    border-color: var(--border);
+  }
+
+  /*
+   * Title / section dividers — thin themed lines only.
+   * Never a fat filled bar (that read as white stripes on light themes).
+   */
+  .theme-hairline {
+    background: transparent;
+    border-bottom: 1px solid var(--border) !important;
+    box-shadow: none !important;
+  }
+  .theme-hairline-top {
+    background: transparent;
+    border-top: 1px solid var(--border) !important;
+    box-shadow: none !important;
+  }
+
+  /* Optional subtle header band (still quiet) */
+  .theme-strip {
+    background: color-mix(in srgb, var(--panel-header-bg) 55%, transparent);
+    border-bottom: 1px solid var(--border);
+    box-shadow: none;
+  }
+  .theme-strip-top {
+    background: color-mix(in srgb, var(--panel-header-bg) 55%, transparent);
+    border-top: 1px solid var(--border) !important;
+    box-shadow: none !important;
+  }
+  .theme-workspace {
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  .shell-rail {
+    width: 56px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--sidebar-tint);
+    border-right: 1px solid var(--border);
+    color: var(--text);
+    position: relative;
+  }
+  .shell-rail-brand {
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-bottom: 1px solid var(--border);
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--text-dim);
+    position: relative;
+  }
+  .shell-rail-brand-mark {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--accent-muted) 52%, transparent);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+  }
+  .shell-workspace-card {
+    margin: 12px 10px 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--accent-muted);
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .shell-workspace-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    color: var(--accent-soft);
+    flex-shrink: 0;
+  }
+  .shell-workspace-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-900);
+    line-height: 1.2;
+  }
+}

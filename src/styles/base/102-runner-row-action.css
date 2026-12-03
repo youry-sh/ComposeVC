@@ -1,0 +1,116 @@
+/* Text action — no border, no fill; the row stays a row. */
+.runner-row-action {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font: 500 10px/1 var(--terminal-font);
+  color: var(--ink-600);
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 2px;
+}
+.runner-row-action:hover { color: var(--ink-950); text-decoration-color: currentColor; }
+.runner-row-action:focus-visible { outline: 1px solid var(--accent); outline-offset: 1px; }
+.runner-row-action:disabled {
+  color: var(--ink-500);
+  opacity: .55;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+.runner-row-action.is-danger { color: var(--danger); }
+.runner-row-action.is-danger:hover { color: var(--danger); text-decoration-color: currentColor; }
+.runner-row-action > svg { width: 11px; height: 11px; }
+
+/* «N отчётов без задачи» — one orphan line, same 32px rhythm as trash rows. */
+.runner-orphans { border-top: 1px solid var(--border); background: transparent; }
+.runner-orphans-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  font: 400 10px/1.4 var(--terminal-font);
+  color: var(--ink-600);
+}
+.runner-orphans-row:last-child { border-bottom: 0; }
+.runner-orphans-num {
+  flex: 0 0 auto;
+  font: 600 10px/1 var(--terminal-font);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-800);
+}
+.runner-orphans-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.runner-orphans-row > .runner-row-action { margin-left: auto; }
+
+@media (max-width: 640px) {
+  .runner-verdict { padding: 8px 10px 9px; }
+  .runner-verdict-meta { gap: 0 8px; }
+  .runner-report-toolbar { padding: 0 10px; }
+  .runner-report-steps-head,
+  .runner-report-step {
+    grid-template-columns: 14px minmax(70px, 108px) minmax(0, 1fr);
+    padding: 0 10px;
+  }
+  .runner-report-step-time { display: none; }
+  .runner-trash-row,
+  .runner-trash-head,
+  .runner-orphans-row { padding: 0 10px; }
+  .runner-trash-empty { padding: 2px 10px 4px; }
+  .runner-trash-meta { display: none; }
+  .runner-create-error { justify-content: flex-start; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .runner-seg,
+  .runner-report-text,
+  .runner-trash-head > svg { transition: none; }
+}
+
+/* ── Right column: compact stats on top, runner table underneath ──
+   Square and quiet: no rounded corners, no bold type, one hairline rule
+   between blocks. Everything lines up on the same left edge. */
+.chat-aside {
+  width: 100%;
+  min-width: 0;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  transition: opacity .14s ease, visibility 0s linear 0s;
+}
+.chat-shell.is-aside-collapsed .chat-aside {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  border-left-color: transparent;
+  transition: opacity .14s ease, visibility 0s linear .14s;
+}
+/* Everything above the pinned telemetry scrolls as one column. */
+.chat-aside-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.aside-block {
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 8px 8px 10px;
+  border-bottom: 1px solid var(--border);
+}

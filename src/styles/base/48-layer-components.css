@@ -1,0 +1,118 @@
+/* ─── Flat console tool stream (no cards / indicators) ─── */
+@layer components  {
+
+  .tool-stack { border:1px solid var(--border); border-radius:3px; background:color-mix(in srgb,var(--surface) 82%,transparent); }
+  .tool-row { padding:3px 0; }
+  .tool-row + .tool-row { border-top:1px solid var(--border); }
+  .tool-line { align-items:center; min-height:26px; padding:0 9px; }
+  .tool-line.is-toggle { cursor:pointer; }
+  .tool-line.is-toggle:hover { background:var(--hover-bg, var(--input-bg)); }
+  .tool-line:focus-visible { outline:1px solid var(--accent); outline-offset:-1px; }
+  /* The old 7px signal dot is gone: the prompt is a plain console glyph. */
+  .tool-name { font-size:10.5px; font-weight:600; letter-spacing:.02em; }
+  .tool-sub { font-size:10.5px; color:var(--ink-600); }
+  .tool-status-mark { width:10px; text-align:center; color:var(--ink-500); }
+  .tool-row.is-running .tool-status-mark { color:var(--ink-600); }
+  .tool-row.is-fail .tool-status-mark { color:color-mix(in srgb,var(--danger, #ef4444) 72%,var(--ink-500)); }
+  .tool-chev { color:var(--ink-500); font-size:12px; }
+  .tool-body { margin:1px 8px 2px 24px; padding:7px 9px; border-left:1px solid var(--border-strong, var(--border)); background:color-mix(in srgb,var(--input-bg) 75%,transparent); }
+  .tool-body-line { font-size:10px; line-height:1.55; overflow-wrap:anywhere; }
+  .tool-row.is-open { background:color-mix(in srgb,var(--input-bg) 28%,transparent); }
+
+
+  .tool-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 1px 0 2px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .tool-row.is-running,
+  .tool-row.is-done,
+  .tool-row.is-fail {
+    border: 0;
+    background: transparent;
+  }
+
+  .tool-line {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+    line-height: 1.45;
+  }
+
+  /* Console prompt — a plain mono glyph; nothing painted behind it. */
+  .tool-prompt {
+    flex: 0 0 auto;
+    width: 0.75em;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    font-family: var(--terminal-font, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: inherit;
+    text-align: center;
+    color: var(--ink-600);
+    user-select: none;
+  }
+
+  /* Status never repaints the glyph as a dot — colour only, no shape. */
+  .tool-row.is-running .tool-prompt,
+  .tool-row.is-done .tool-prompt,
+  .tool-row.is-fail .tool-prompt {
+    border-radius: 0;
+    background: none;
+    animation: none;
+  }
+
+  .tool-row.is-running .tool-prompt {
+    color: var(--ink-700);
+  }
+
+  .tool-row.is-fail .tool-prompt {
+    color: var(--danger);
+  }
+
+  /* Legacy signal styles kept inert (no logo in tool rows anymore) */
+  .tool-signal,
+  .tool-signal-logo,
+  .tool-status,
+  .tool-bar,
+  .tool-pct {
+    display: none;
+  }
+
+  .tool-name {
+    flex-shrink: 0;
+    max-width: 42%;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ink-800);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tool-row.is-running .tool-name {
+    color: var(--ink-900);
+  }
+
+  .tool-row.is-done .tool-name {
+    color: var(--ink-700);
+  }
+
+  .tool-row.is-fail .tool-name {
+    color: var(--danger);
+  }
+}

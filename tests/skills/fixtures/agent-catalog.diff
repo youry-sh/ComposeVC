@@ -1,0 +1,43 @@
+# tests/skills/fixtures/agent-catalog.diff
+# P0 baseline (spec §8 P0, M17, A2) for the AGENT prompt skills section (Conflux agent).
+#
+# Profile : /home/yourysh/.config/lopster-ide-copy-lopster1-4-copy/skills/
+# Index   : skills.json  (version 1, entries.unslop)  -> snapshot in skills-json.before.json
+# Skill   : slug=unslop  name=unslop   (name == slug: YES)
+#
+# BUILDER — read from the real code, electron/conflux/index.cjs:146-213 (constants at 40-46):
+#   name        = inlineText(summary.name || slug, MAX_SKILL_NAME_CHARS = 120)          -> "unslop"
+#   description = inlineText(summary.description, MAX_SKILL_DESCRIPTION_CHARS = 160)
+#   line        = `- ${slug} — ${name} — ${description}`                               (index.cjs:173)
+#   block       = header + "\n" + lines; budget MAX_SKILLS_BLOCK_CHARS = 1500 (header counts)
+#   agent.skills is sliced to MAX_AGENT_SKILLS = 8 before the section is built
+#
+# RESULT: the agent section already emits `- <slug> — <name> — <description>` — the FORMAT is
+#         identical before and after the unification, and the description cap is preserved:
+#         the unified builder applies MAX_AGENT_DESCRIPTION_CHARS = 160 for scope='agent'
+#         (electron/skills/catalog.cjs:36) and MAX_DESCRIPTION_CHARS = 200 for scope='system' (:35).
+#         => before == after byte for byte:
+#            agent-catalog.before.txt == agent-catalog.expected.txt
+#            180 chars / 186 bytes each (description = 159 chars + … -> "…icons, c…"),
+#            no trailing newline.
+#         => changed_lines = 0 for skills = 1.
+#
+# SPEC NOTE 1: §7b D1 says "Агентская секция: было `- <name> — <description>` → стало ...".
+# It is STALE: electron/conflux/index.cjs:173 already emits the slug — nothing to add.
+# SPEC NOTE 2: A2 asks for "exactly one diff line per skill". For this real profile the count is
+# 0: the agent line was already in the target format AND the 160-char description cap is kept
+# for scope='agent', so the line does not change at all.
+# HISTORY: at 08:50 catalog.cjs carried one global MAX_DESCRIPTION_CHARS = 200 for both scopes;
+# that version WOULD have changed the tail of this line to "…visuals and…" (219 chars / 225
+# bytes). At 08:52 it was split into 200 (system) / 160 (agent), which keeps the line
+# byte-identical. If the global 200 cap ever returns, agent-catalog.expected.txt must be
+# replaced by the "…visuals and…" line and this diff becomes exactly 1 line. See notes §8 R2.
+#
+# --- changed lines (A2 shape: one diff line per skill that changes; N skills -> N lines) ---
+# (none: changed_lines = 0 for skills = 1 — see RESULT / SPEC NOTE 2 above)
+#
+# Shape when a line does change (future commits only — NOT this baseline):
+#   - <line before>
+#   + <line after>
+# one such -/+ pair per changed skill; unchanged skills get no line.
+# ---------------------------------------------------------------------------

@@ -1,0 +1,4 @@
+/* IDE tooltip — replaces every native `title` hint (see components/IdeTooltip.tsx). */
+.ide-tip { position: fixed; z-index: 9999; max-width: 340px; padding: 4px 7px; border: 1px solid var(--border-strong); border-radius: 2px; background: var(--surface); color: var(--ink-900); font: 10.5px/1.45 var(--terminal-font); white-space: pre-line; overflow-wrap: anywhere; pointer-events: none; box-shadow: 0 6px 18px color-mix(in srgb, #131312 30%, transparent); opacity: 0; transform: translateY(2px); transition: opacity 0.12s ease, transform 0.12s ease; }
+.ide-tip.is-ready { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .ide-tip { transition: none; } }

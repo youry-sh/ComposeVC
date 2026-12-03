@@ -1,0 +1,120 @@
+.terminal-canvas-drag {
+  height: 20px;
+  flex: 0 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7px;
+  border-bottom: 1px solid var(--border);
+  color: var(--accent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent-muted) 55%, var(--panel-header-bg)), var(--panel-header-bg));
+  cursor: grab;
+  font: 9px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: .07em;
+}
+.terminal-canvas-drag:active { cursor: grabbing; }
+.terminal-canvas-drag,
+.terminal-canvas-resize {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.terminal-canvas-content { flex: 1 1 auto; min-width: 0; min-height: 0; overflow: hidden; }
+.terminal-canvas-content .multi-slot { height: 100%; background: transparent !important; }
+.terminal-canvas-content .multi-slot::before { display: none; }
+.terminal-canvas-content .multi-slot-header { height: 25px; }
+.terminal-canvas-resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  z-index: 3;
+  cursor: nwse-resize;
+  background: linear-gradient(135deg, transparent 47%, var(--accent) 48% 54%, transparent 55% 63%, var(--accent) 64% 70%, transparent 71%);
+  opacity: .75;
+}
+.terminal-canvas-content .chat-composer-shell { border-radius: 3px; }
+.terminal-canvas-content .chat-composer-shell textarea { text-align: center; }
+.terminal-canvas-content .chat-composer-shell textarea::placeholder { text-align: center; }
+
+/* ── Terminal re-skin: shared shell, chat wall and every floating surface ── */
+:root {
+  --terminal-font: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+.titlebar-root {
+  height: 46px;
+  gap: 6px;
+  padding-right: 4px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ink-50) 92%, transparent), color-mix(in srgb, var(--ink-0) 90%, transparent));
+  border-bottom-color: color-mix(in srgb, var(--border) 80%, transparent);
+  font-family: "Inter", system-ui, sans-serif;
+}
+/* The brand wordmark is no longer part of the title bar (it now heads the update
+   panel), so the bar gives its ~113px back to the workspace tabs. */
+.topbar-tabs { gap: 2px; padding: 0 4px; }
+.topbar-tab {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .01em;
+  text-transform: none;
+}
+.topbar-tab:hover { background: var(--hover-bg); color: var(--ink-950); }
+.topbar-tab.is-active {
+  border-color: color-mix(in srgb, var(--active-border) 32%, transparent);
+  background: var(--active-bg);
+  color: var(--active-fg);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--active-border) 22%, transparent);
+}
+
+.topbar-tab-icon { padding: 0 8px; }
+.topbar-tab-ico { width: 15px; height: 15px; opacity: .95; }
+.topbar-metrics { gap: 12px; font-family: var(--terminal-font); }
+.topbar-wave-group {
+  position: relative;
+  gap: 7px;
+  padding: 0 7px;
+  border-left: 1px solid color-mix(in srgb, var(--accent) 15%, var(--border));
+}
+.topbar-wave-bars {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 20px;
+  padding: 0 3px;
+  overflow: hidden;
+}
+.topbar-wave-bars::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.topbar-wave-bar {
+  position: relative;
+  z-index: 1;
+  width: 2px;
+  min-height: 2px;
+  border-radius: 1px;
+  transform-origin: center;
+  background: linear-gradient(180deg, var(--accent-soft), var(--accent) 58%, color-mix(in srgb, var(--accent) 28%, transparent));
+  box-shadow: 0 0 7px color-mix(in srgb, var(--accent) 34%, transparent);
+  animation: terminal-wave 1.15s cubic-bezier(.45, 0, .55, 1) infinite alternate;
+}
+.topbar-wave-bar:nth-child(2n) { animation-duration: .82s; }
+.topbar-wave-bar:nth-child(3n) { animation-duration: 1.42s; }
+.topbar-wave-bar:nth-child(5n) { animation-duration: .98s; }
+@keyframes terminal-wave {
+  from { transform: scaleY(.42); opacity: .42; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+.topbar-wave-value, .topbar-clock-time { font-family: var(--terminal-font); font-size: 10px; font-weight: 500; }
+.topbar-wave-label, .topbar-clock-date { font-family: var(--terminal-font); font-size: 8px; }
+.titlebar-btn { border-radius: 1px !important; }

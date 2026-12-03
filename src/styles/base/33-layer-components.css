@@ -1,0 +1,119 @@
+@layer components  {
+
+  .status-strip {
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 12px;
+    background: var(--sidebar-tint);
+    border-top: 1px solid var(--border);
+    color: var(--ink-500);
+    font-size: 11px;
+    user-select: none;
+  }
+  .status-strip-left,
+  .status-strip-right,
+  .status-strip-metrics {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-600);
+    font-size: 11px;
+  }
+  .status-dot-live {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--glow);
+  }
+  .status-metric {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .status-metric svg {
+    width: 12px;
+    height: 12px;
+    opacity: 0.7;
+  }
+  .theme-surface {
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .theme-chat-user {
+    background: var(--chat-user-bg);
+  }
+
+  .theme-info {
+    color: var(--info);
+    background: var(--info-bg);
+    border-color: var(--info-border);
+  }
+
+  .ui-scrim {
+    @apply fixed inset-0 z-50 flex items-start justify-center pt-[10vh];
+    background: var(--scrim);
+  }
+
+  .ui-modal {
+    @apply flex flex-col overflow-hidden rounded-xl shadow-modal;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    box-shadow: var(--shadow-modal), 0 0 40px var(--glow);
+  }
+
+  .ui-modal-header {
+    @apply flex h-12 flex-shrink-0 items-center justify-between gap-3 px-4;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel-header-bg);
+  }
+
+  .ui-btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md text-[12px] font-medium transition-colors outline-none disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .ui-btn-primary {
+    @apply ui-btn h-8 px-3 theme-primary;
+  }
+
+  .ui-btn-secondary {
+    @apply ui-btn h-8 px-3 theme-secondary;
+  }
+
+  .ui-btn-ghost {
+    @apply ui-btn h-8 px-2.5;
+    color: var(--text-dim);
+    border: 1px solid transparent;
+  }
+  .ui-btn-ghost:hover {
+    background: var(--btn-ghost-hover, var(--hover-bg));
+    color: var(--btn-ghost-hover-fg, var(--text));
+    border-color: color-mix(in srgb, var(--btn-soft-border, var(--border)) 55%, transparent);
+  }
+
+  .ui-btn-danger {
+    @apply ui-btn h-8 px-3;
+    border: 1px solid var(--danger-border);
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
+  .ui-btn-danger:hover {
+    background: color-mix(in srgb, var(--danger-bg) 70%, var(--danger) 12%);
+  }
+}

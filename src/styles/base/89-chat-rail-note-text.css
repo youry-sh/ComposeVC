@@ -1,0 +1,112 @@
+.chat-rail-note-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-rail-item:hover .chat-rail-note,
+.chat-rail-item.is-active .chat-rail-note { opacity: 1; }
+/* Live "think" status — same morph glyph + shimmer as the chat itself.
+   Indented to the folder path's left edge (14px inside the rail button), so the
+   running row keeps the same two text columns as the idle one. */
+.chat-rail-think {
+  display: block;
+  min-width: 0;
+  padding-left: 14px;
+  margin-top: 2px;
+}
+.chat-rail-think .thinking-indicator { gap: 6px; min-height: 15px; }
+.chat-rail-think .thinking-glyph-wrap,
+.chat-rail-think .thinking-glyph { width: 12px; height: 12px; font-size: 11px; }
+.chat-rail-think .thinking-status {
+  min-width: 0;
+  font-size: 10px;
+  font-family: var(--terminal-font);
+  letter-spacing: .06em;
+}
+/* Top-right close control. Pinned to the NAME row instead of being centred in
+   the whole row: a running panel grows a third "think" line, and a centred X
+   drifted down to sit between the folder path and the live status — it read as
+   detached from the chat it closes. Top-aligned it stays on the same line as
+   the panel name, with or without the thinking animation. */
+.chat-rail-close {
+  flex: none;
+  align-self: flex-start;
+  width: 24px;
+  height: 24px;
+  margin: 1px 4px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink-500);
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .12s ease, background .14s ease, color .14s ease, border-color .14s ease, box-shadow .14s ease;
+}
+.chat-rail-close svg { width: 13px; height: 13px; display: block; transition: transform .16s ease; }
+.chat-rail-item:hover .chat-rail-close,
+.chat-rail-item.is-active .chat-rail-close { opacity: 1; }
+.chat-rail-close:focus-visible { opacity: 1; outline: 1px solid var(--focus-ring); outline-offset: 1px; }
+.chat-rail-close:hover {
+  background: var(--active-bg);
+  border-color: var(--border-strong);
+  color: var(--ink-950);
+  box-shadow: 0 0 0 1px var(--accent-muted);
+}
+.chat-rail-close:hover svg { transform: scale(1.08); }
+
+.chat-rail-foot {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 8px 7px;
+  border-top: 1px solid var(--border);
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  letter-spacing: .06em;
+  color: var(--ink-500);
+}
+/* Floor wash behind the live tail — the mascot's accent pool, weakened to a
+   vertical grade so the log rows read as sitting ON the rail, not floating. */
+.chat-rail-foot::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 74%;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--accent) 7%, transparent),
+    transparent 72%
+  );
+}
+
+/* ── Live CVC tail ──
+   The rail's bottom is a fixed five-row window on the newest local history
+   revisions of the active panel's project. A fresh line enters at the bottom
+   and the oldest leaves the top: nothing scrolls and the block never grows, so
+   the chat list above keeps its height. Row height lives in one custom property
+   because the body height is derived from it (5 rows = VISIBLE_ROWS). */
+.chat-rail-log {
+  --chat-rail-log-row: 13px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.chat-rail-log-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  height: 13px;
+  color: var(--ink-500);
+}

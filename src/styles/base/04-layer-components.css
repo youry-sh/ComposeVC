@@ -1,0 +1,118 @@
+@layer components  {
+
+  /* ── Theme-driven control paint (buttons / inputs / panels) ── */
+  .theme-scrim {
+    background: var(--scrim);
+  }
+
+  .theme-primary {
+    background: var(--btn-primary-bg) !important;
+    color: var(--btn-primary-fg) !important;
+    border: 1px solid var(--btn-primary-border, transparent);
+    box-shadow: 0 0 0 0 transparent, 0 1px 0 color-mix(in srgb, var(--btn-primary-bg) 35%, transparent);
+    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .theme-primary:hover:not(:disabled) {
+    background: var(--btn-primary-hover) !important;
+    color: var(--btn-primary-fg) !important;
+    box-shadow: 0 0 18px var(--glow);
+  }
+  .theme-primary:disabled {
+    opacity: 0.4;
+  }
+
+  /* Semantic multicolor action buttons (green / orange / red / blue) */
+  .theme-btn-ok {
+    background: var(--btn-ok-bg) !important;
+    color: var(--btn-ok-fg) !important;
+    border: 1px solid var(--btn-ok-border, transparent);
+    transition: background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .theme-btn-ok:hover:not(:disabled) {
+    background: var(--btn-ok-hover) !important;
+    box-shadow: 0 0 14px color-mix(in srgb, var(--btn-ok-bg) 35%, transparent);
+  }
+  .theme-btn-warn {
+    background: var(--btn-warn-bg) !important;
+    color: var(--btn-warn-fg) !important;
+    border: 1px solid var(--btn-warn-border, transparent);
+    transition: background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .theme-btn-warn:hover:not(:disabled) {
+    background: var(--btn-warn-hover) !important;
+    box-shadow: 0 0 14px color-mix(in srgb, var(--btn-warn-bg) 35%, transparent);
+  }
+  .theme-btn-danger {
+    background: var(--btn-danger-bg) !important;
+    color: var(--btn-danger-fg) !important;
+    border: 1px solid var(--btn-danger-border, transparent);
+    transition: background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .theme-btn-danger:hover:not(:disabled) {
+    background: var(--btn-danger-hover) !important;
+    box-shadow: 0 0 14px color-mix(in srgb, var(--btn-danger-bg) 35%, transparent);
+  }
+  .theme-btn-info {
+    background: var(--btn-info-bg) !important;
+    color: var(--btn-info-fg) !important;
+    border: 1px solid var(--btn-info-border, transparent);
+    transition: background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .theme-btn-info:hover:not(:disabled) {
+    background: var(--btn-info-hover) !important;
+    box-shadow: 0 0 14px color-mix(in srgb, var(--btn-info-bg) 35%, transparent);
+  }
+
+  .theme-secondary {
+    background: var(--btn-secondary-bg) !important;
+    color: var(--btn-secondary-fg) !important;
+    border: 1px solid var(--btn-secondary-border) !important;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .theme-secondary:hover:not(:disabled) {
+    background: var(--btn-secondary-hover) !important;
+    color: var(--btn-secondary-fg-hover) !important;
+    border-color: var(--btn-secondary-border-hover) !important;
+    box-shadow: 0 0 12px color-mix(in srgb, var(--btn-secondary-border-hover) 22%, transparent);
+  }
+
+  /* Soft tinted chip (light themes); falls back to secondary tokens */
+  .theme-soft {
+    background: var(--btn-soft-bg, var(--btn-secondary-bg)) !important;
+    color: var(--btn-soft-fg, var(--btn-secondary-fg)) !important;
+    border: 1px solid var(--btn-soft-border, var(--btn-secondary-border)) !important;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .theme-soft:hover:not(:disabled) {
+    background: var(--btn-soft-hover, var(--btn-secondary-hover)) !important;
+    color: var(--btn-ghost-hover-fg, var(--btn-secondary-fg-hover)) !important;
+    border-color: var(--btn-secondary-border-hover, var(--btn-soft-border)) !important;
+  }
+
+  .theme-input {
+    background: var(--input-bg) !important;
+    color: var(--input-fg) !important;
+    border: 1px solid var(--input-border) !important;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .theme-input:hover {
+    border-color: var(--input-border-hover) !important;
+  }
+  .theme-input:focus,
+  .theme-input:focus-within {
+    border-color: var(--focus-border) !important;
+    box-shadow: 0 0 0 2px var(--focus-ring);
+    outline: none;
+  }
+
+  .theme-panel {
+    background: var(--panel-bg) !important;
+    border: 1px solid var(--panel-border) !important;
+    color: var(--text);
+  }
+
+  .theme-live-dot {
+    background: var(--accent) !important;
+    box-shadow: 0 0 8px var(--glow);
+  }
+}

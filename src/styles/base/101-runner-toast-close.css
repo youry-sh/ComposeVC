@@ -1,0 +1,102 @@
+.runner-toast-close {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 1px;
+  background: transparent;
+  color: var(--ink-500);
+  cursor: pointer;
+}
+.runner-toast-close:hover { border-color: var(--border); color: var(--ink-950); }
+.runner-toast-close:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+.runner-toast-close > svg { width: 11px; height: 11px; }
+
+/* ── M7/M8 · trash + «N отчётов без задачи»: collapsed head, 32px rows,
+   text actions, no card, no filled row background. ── */
+.runner-trash { border-top: 1px solid var(--border); background: transparent; }
+/* Toggle text, not a full-width band: the head shrinks to its label, so on a
+   wide workspace it no longer reads as an empty 1800px row with a count
+   stranded on the far right. Rows below stay full-width. */
+.runner-trash-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  height: 26px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 1px;
+  background: transparent;
+  /* Quiet list header: the 600-weight uppercase label read as a shouting title
+     over an empty list, so it is sentence case at the tab's normal 10px mono
+     rhythm — the chevron and the count already say what the row is. */
+  font: 400 10px/1 var(--terminal-font);
+  letter-spacing: 0.02em;
+  text-transform: none;
+  text-align: left;
+  color: var(--ink-600);
+  cursor: pointer;
+}
+.runner-trash-head:hover { color: var(--ink-950); background: var(--hover-bg); }
+.runner-trash-head:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+.runner-trash-head > svg {
+  flex: 0 0 auto;
+  width: 11px;
+  height: 11px;
+  transition: transform .12s ease;
+}
+.runner-trash-head[aria-expanded="true"] > svg { transform: rotate(90deg); }
+.runner-trash-head-count {
+  flex: 0 0 auto;
+  margin-left: 0;
+  font: 400 10px/1 var(--terminal-font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+  color: var(--ink-500);
+}
+.runner-trash-list { margin: 0; padding: 0; list-style: none; }
+.runner-trash-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  font: 400 10px/1.4 var(--terminal-font);
+  color: var(--ink-800);
+}
+.runner-trash-row:last-child { border-bottom: 0; }
+.runner-trash-row:hover { background: var(--hover-bg); }
+.runner-trash-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-800);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.runner-trash-meta {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink-500);
+}
+.runner-trash-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 2px; }
+.runner-trash-empty {
+  padding: 2px 12px 4px;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  font: 400 10px/1.45 var(--terminal-font);
+  color: var(--ink-500);
+}

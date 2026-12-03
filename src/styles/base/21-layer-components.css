@@ -1,0 +1,126 @@
+@layer components  {
+
+  /* Provider panes are separated by spacing and surface tone, not a grid of rules. */
+  .proxy-provider-matrix {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    min-height: 0;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .proxy-provider-matrix .proxy-panel {
+    min-width: 0;
+    border: 0;
+    background: var(--surface);
+  }
+  .proxy-provider-matrix .proxy-panel::after {
+    display: none;
+  }
+  .proxy-provider-matrix .proxy-table-header {
+    min-height: 36px;
+    border-bottom: 0;
+    box-shadow: none;
+  }
+  .proxy-panel {
+    border-radius: 8px;
+    border: 0;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .proxy-table {
+    width: 100%;
+    text-align: left;
+    border-collapse: collapse;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .proxy-table thead {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--panel-header-bg);
+  }
+  .proxy-table th {
+    padding: 9px 12px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border: 0;
+    background: color-mix(in srgb, var(--panel-header-bg) 88%, var(--bg));
+  }
+  .proxy-table td {
+    padding: 10px 12px;
+    border: 0;
+    vertical-align: middle;
+  }
+  /* Pin column: one fixed narrow slot, so the star sits centred on every row
+     instead of drifting with the baseline of the cell next to it. */
+  .proxy-table .proxy-table-pin {
+    width: 32px;
+    padding: 0;
+    text-align: center;
+  }
+  .proxy-table-pin-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    vertical-align: middle;
+    border: 0;
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink-500);
+    cursor: pointer;
+    transition: color 0.12s ease, background 0.12s ease;
+  }
+  .proxy-table-pin-btn:hover {
+    color: var(--ink-900);
+    background: var(--hover-bg);
+  }
+  .proxy-table-pin-btn.is-fav {
+    color: var(--ink-800);
+  }
+  .proxy-table-pin-btn svg {
+    display: block;
+    pointer-events: none;
+    transition: color 0.12s ease;
+  }
+  .proxy-table-pin-btn:hover svg {
+    color: var(--ink-900);
+  }
+  .proxy-table tbody tr {
+    transition: background 0.12s ease, box-shadow 0.12s ease;
+  }
+  .proxy-table tbody tr:hover {
+    background: color-mix(in srgb, var(--active-bg) 48%, var(--surface));
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+  .proxy-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  /* Provider panes: one scroll owner (ChatMonoScroll), never a horizontal rail.
+     Fixed layout keeps Provider/Endpoint flexible and clips long hostnames. */
+  .proxy-provider-table { overflow: hidden; }
+  .proxy-provider-table .chat-mono-scroll-viewport { padding: 0; }
+  .proxy-table-fixed { table-layout: fixed; }
+  .proxy-table-fixed th,
+  .proxy-table-fixed td {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .proxy-table-fixed td > code { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 1279px) {
+    .proxy-provider-matrix {
+      grid-template-columns: 1fr;
+      grid-template-rows: repeat(3, minmax(12rem, 1fr));
+      overflow-y: auto;
+    }
+  }
+}

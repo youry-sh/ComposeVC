@@ -1,0 +1,120 @@
+@layer utilities  {
+
+  .prose-editor .md-code {
+    background: var(--ink-50);
+    border: 1px solid var(--ink-200);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin: 12px 0;
+    overflow-x: auto;
+    font-family: "JetBrains Mono", "Fira Code", monospace;
+    font-size: 13px;
+    color: var(--ink-700);
+    line-height: 1.5;
+  }
+  .prose-editor .md-code code {
+    background: none;
+    padding: 0;
+    font-size: inherit;
+  }
+  .prose-editor .md-inline {
+    background: var(--ink-100);
+    border: 1px solid var(--ink-200);
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-family: "JetBrains Mono", "Fira Code", monospace;
+    font-size: 12.5px;
+    color: var(--ink-800);
+  }
+  .prose-editor .md-link {
+    color: var(--ink-600);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .prose-editor .md-link:hover {
+    color: var(--ink-800);
+  }
+  .prose-editor .md-quote {
+    border-left: 2px solid var(--ink-300);
+    padding-left: 14px;
+    margin: 12px 0;
+    color: var(--ink-600);
+    font-style: italic;
+  }
+  .prose-editor .md-ul {
+    margin: 8px 0;
+    padding-left: 20px;
+    list-style: none;
+  }
+  .prose-editor .md-li {
+    margin: 4px 0;
+    position: relative;
+  }
+  .prose-editor .md-li::before {
+    content: "·";
+    position: absolute;
+    left: -12px;
+    color: var(--ink-500);
+    font-size: 18px;
+    line-height: 1;
+  }
+  .prose-editor .md-hr {
+    border: none;
+    border-top: 1px solid var(--ink-200);
+    margin: 20px 0;
+  }
+  .prose-editor strong {
+    color: var(--ink-950);
+    font-weight: 600;
+  }
+  .prose-editor em {
+    color: var(--ink-900);
+  }
+
+  /* Rich text AST editor — calm continuous reading layout */
+  .rt-editor {
+    font-family: "Inter", system-ui, sans-serif;
+    color: #e0e0df;
+    font-size: 15px;
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+    outline: none;
+    min-height: 100%;
+    width: 100%;
+    max-width: 100%;
+    text-align: left;
+    overflow-x: hidden;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+  .rt-editor .rt-p {
+    min-height: 0;
+    margin: 0 0 0.85em 0;
+    padding: 0;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    max-width: 100%;
+  }
+  .rt-editor .rt-p:last-child {
+    margin-bottom: 0;
+  }
+  .rt-editor .rt-run {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    max-width: 100%;
+  }
+  .rt-editor .rt-link {
+    overflow-wrap: break-word;
+    word-break: break-word;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+    color: var(--ink-700);
+    transition: opacity 0.12s ease;
+  }
+  .rt-editor .rt-link:hover {
+    opacity: 0.85;
+    color: var(--ink-950);
+  }
+}

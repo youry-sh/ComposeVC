@@ -1,0 +1,116 @@
+@layer components  {
+
+
+  .ui-btn-icon {
+    @apply ui-btn h-7 w-7 p-0;
+    color: var(--text-dim);
+    border: 1px solid transparent;
+  }
+  .ui-btn-icon:hover {
+    background: var(--btn-ghost-hover, var(--hover-bg));
+    color: var(--btn-ghost-hover-fg, var(--text));
+    border-color: color-mix(in srgb, var(--btn-soft-border, var(--border)) 55%, transparent);
+  }
+
+  .ui-btn-soft {
+    @apply ui-btn h-8 px-3 theme-soft;
+  }
+
+  .ui-input {
+    @apply h-8 w-full rounded-md px-2.5 text-[12px] outline-none theme-input;
+  }
+
+  .ui-toggle-track {
+    @apply relative inline-flex h-5 w-9 flex-shrink-0 cursor-pointer items-center rounded-full transition-colors;
+    border: 1px solid var(--toggle-off-border);
+    background: var(--toggle-off-bg);
+  }
+
+  .ui-toggle-track.is-on {
+    border-color: var(--toggle-on-border);
+    background: var(--toggle-on);
+    box-shadow: 0 0 12px var(--glow);
+  }
+
+  .ui-toggle-thumb {
+    @apply inline-block h-3.5 w-3.5 transform rounded-full shadow-sm transition-transform translate-x-0.5;
+    background: var(--toggle-thumb);
+  }
+
+  .ui-toggle-track.is-on .ui-toggle-thumb {
+    @apply translate-x-4;
+  }
+
+  .ui-notice {
+    @apply rounded-lg px-3 py-2 text-[11px] leading-4;
+    border: 1px solid var(--panel-border);
+    background: var(--panel-bg);
+    color: var(--text-dim);
+  }
+
+  .ui-notice-ok {
+    @apply ui-notice;
+    border-color: var(--ok-border);
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+
+  .ui-notice-warn {
+    @apply ui-notice;
+    border-color: var(--warn-border);
+    background: var(--warn-bg);
+    color: var(--warn);
+  }
+
+  .ui-notice-err {
+    @apply ui-notice;
+    border-color: var(--danger-border);
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
+
+  .ui-menu {
+    @apply overflow-hidden rounded-lg shadow-menu;
+    border: 1px solid var(--panel-border);
+    background: var(--panel-bg);
+  }
+
+  .ui-status-dot {
+    @apply h-1.5 w-1.5 flex-shrink-0 rounded-full;
+    background: var(--text-muted);
+  }
+
+  .ui-status-dot.is-live {
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--glow);
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  .ui-status-dot.is-err {
+    background: var(--danger);
+  }
+
+  .ui-status-dot.is-warn {
+    background: var(--warn);
+  }
+
+  /* Active activity / tab pills */
+  .theme-active-pill {
+    background: var(--active-bg) !important;
+    color: var(--active-fg) !important;
+    border: 1px solid var(--active-border) !important;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--active-border) 25%, transparent);
+  }
+
+  .activity-btn {
+    color: var(--text-muted);
+  }
+  .activity-btn:hover {
+    color: var(--btn-ghost-hover-fg, var(--text));
+    background: var(--btn-ghost-hover, var(--hover-bg));
+  }
+  .activity-btn.is-active {
+    color: var(--active-fg);
+    background: var(--active-bg);
+  }
+}

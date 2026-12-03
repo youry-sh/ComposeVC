@@ -1,0 +1,385 @@
+/* Isolated monochrome theme for ComposeVC Studio */
+
+.studio-root,
+.studio-root * {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.studio-root::-webkit-scrollbar,
+.studio-root *::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
+
+.studio-chat-theme {
+  background: #141413;
+}
+
+/* Minimal clean Studio chat header (only New + History) */
+.studio-chat-theme .chat-header-bar {
+  height: 38px;
+  min-height: 38px;
+  padding: 0 12px;
+  background: #141413;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.studio-chat-theme .studio-chat-hdr-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 25px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  color: #d1d1d0;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.studio-chat-theme .studio-chat-hdr-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #f1f1f0;
+}
+
+.studio-chat-theme .studio-chat-hdr-btn.is-active {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #f1f1f0;
+}
+
+/* Centered clean ASCII art */
+.studio-ascii-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 24px 12px;
+  user-select: none;
+}
+
+.studio-ascii-art {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: clamp(7.5px, 1.1vw, 10px);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.36);
+  text-align: center;
+  white-space: pre;
+}
+
+/* Unified monolithic composer card */
+.studio-chat-theme .chat-input-dock {
+  background: #141413;
+  padding: 4px 12px 12px;
+}
+
+.studio-chat-theme .chat-composer-shell {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: #151514;
+  box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.85);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.studio-chat-theme .chat-composer-shell:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.studio-chat-theme .chat-composer-shell:focus-within {
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 12px 32px -12px rgba(0, 0, 0, 0.92);
+}
+
+/* Top video bar integrated seamlessly inside the composer shell */
+.studio-composer-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 7px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.015);
+  border-radius: 12px 12px 0 0;
+}
+
+.studio-chat-theme .chat-composer-field textarea {
+  transition: none !important;
+  overflow-anchor: none !important;
+}
+
+.studio-chat-theme .chat-composer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px 8px 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  min-width: 0;
+}
+
+.studio-chat-theme .chat-chip-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Compact, crisp ModelPicker trigger (fits content, never stretches) */
+.studio-chat-theme .model-picker {
+  position: relative;
+  display: inline-flex;
+  min-width: 84px;
+  max-width: 195px;
+  flex: 0 1 auto;
+}
+
+.studio-chat-theme .model-picker > button,
+.studio-chat-theme .model-picker-trigger {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 5px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  height: 26px !important;
+  padding: 0 8px !important;
+  margin: 0 !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: #dddddc !important;
+  font-size: 11px !important;
+  line-height: 1 !important;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.studio-chat-theme .model-picker > button:hover,
+.studio-chat-theme .model-picker-trigger:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+.studio-chat-theme .effort-chip {
+  height: 26px !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  padding: 0 7px !important;
+  flex: 0 0 auto !important;
+}
+
+.studio-chat-theme .effort-chip:hover:not(.is-disabled) {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+.studio-chat-theme .model-picker-trigger-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.studio-chat-theme .model-picker-trigger-provider,
+.studio-chat-theme .model-picker-trigger-sep {
+  display: none;
+}
+
+.studio-chat-theme .model-picker-trigger-model {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.studio-chat-theme .reasoning-effort-slider,
+.studio-chat-theme .chat-chip-row > *:not(.model-picker) {
+  flex-shrink: 0;
+}
+
+.studio-chat-theme .chat-composer-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+}
+
+/* Calm, refined Studio thinking indicator */
+.studio-thinking-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 2px;
+  margin: 2px 0;
+  animation: studioThinkIn 180ms ease-out;
+}
+
+@keyframes studioThinkIn {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.studio-thinking-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #dddddc;
+  flex-shrink: 0;
+  animation: studioDotBreath 1.5s ease-in-out infinite;
+}
+
+@keyframes studioDotBreath {
+  0%, 100% {
+    opacity: 0.28;
+    transform: scale(0.82);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.studio-thinking-text {
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  color: rgba(233, 233, 232, 0.7);
+}
+
+.studio-thinking-count {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  padding: 0 5px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(233, 233, 232, 0.55);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Studio composer fix (2026-12-02)
+   A global .chat-composer-shell rule (index-css-parts/117) sets
+   flex-wrap: wrap + align-items: center. Studio isn't under .chat-tl,
+   so its column shell shrank every row to content and centered it:
+   narrow wrapped placeholder, boxed top bar, model/effort stacked.
+   ═══════════════════════════════════════════════════════════════════ */
+.studio-chat-theme .chat-composer-shell {
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 8px !important;
+  background: #1c1c1b !important;
+  box-shadow: 0 10px 26px -16px rgba(0, 0, 0, 0.9) !important;
+}
+.studio-chat-theme .chat-composer-shell:hover {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+.studio-chat-theme .chat-composer-shell:focus-within {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 10px 26px -16px rgba(0, 0, 0, 0.9) !important;
+}
+.studio-chat-theme .chat-composer-shell > * {
+  width: 100%;
+  min-width: 0;
+  flex: 0 0 auto;
+}
+/* Top video bar: one flat row along the top edge, no inset box */
+.studio-chat-theme .studio-composer-bar {
+  width: 100%;
+  align-items: stretch;
+  padding: 6px 10px;
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px 8px 0 0;
+}
+.studio-chat-theme .studio-composer-bar > * {
+  width: 100%;
+  justify-content: flex-start;
+}
+/* Text field: full width, left aligned */
+.studio-chat-theme .chat-composer-field {
+  width: 100%;
+}
+.studio-chat-theme .chat-composer-field textarea {
+  display: block;
+  width: 100% !important;
+  box-sizing: border-box;
+  text-align: left;
+}
+/* Bottom toolbar: model + effort in one row on the left, actions on the right */
+.studio-chat-theme .chat-composer-toolbar {
+  width: 100%;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  border-top-color: rgba(255, 255, 255, 0.06);
+}
+.studio-chat-theme .chat-chip-row {
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+}
+.studio-chat-theme .chat-input-dock {
+  background: transparent;
+}
+
+/* ═══ Studio unified UI (2026-12-02): controls, tool output, thinking ═══ */
+.studio-root .bg-black { background-color: #161615 !important; }
+.studio-root [class*="backdrop-blur"] { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.studio-root [class*="rounded-xl"], .studio-root [class*="rounded-2xl"] { border-radius: 8px !important; }
+.studio-root input[type="range"] { -webkit-appearance: none; appearance: none; height: 16px; background: transparent; cursor: pointer; }
+.studio-root input[type="range"]::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.14); }
+.studio-root input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 11px; height: 11px; margin-top: -4px; border: 0; border-radius: 50%; background: #e8e7e2; box-shadow: 0 0 0 3px rgba(22, 22, 21, 0.9); }
+.studio-root input[type="range"]:hover::-webkit-slider-thumb { background: #ffffff; }
+.studio-root input[type="checkbox"] { accent-color: #d8d7d2; }
+
+/* tool calls in the Studio chat — same look as coding */
+.studio-chat-theme .tool-row .tool-line { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; min-height: 26px; padding: 3px 8px 3px 6px; border-radius: 4px; }
+.studio-chat-theme .tool-row .tool-line.is-toggle { cursor: pointer; }
+.studio-chat-theme .tool-row .tool-line.is-toggle:hover { background: rgba(255, 255, 255, 0.045); }
+.studio-chat-theme .tool-wrench-ico { flex: none; color: #80807f; }
+.studio-chat-theme .tool-row.is-fail .tool-wrench-ico, .studio-chat-theme .tool-fail-badge { color: #d98b8b; }
+.studio-chat-theme .tool-human-title { font: 400 12.5px/1.45 Inter, system-ui, sans-serif; color: #999998; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.studio-chat-theme .tool-row.is-running .tool-human-title, .studio-chat-theme .tool-row .tool-line:hover .tool-human-title { color: #dfdfde; }
+.studio-chat-theme .tool-live-pulse { flex: none; width: 5px; height: 5px; border-radius: 50%; background: #d6d5d0; }
+.studio-chat-theme .tool-chev-ico { flex: none; color: #70706f; transition: transform 180ms ease; }
+.studio-chat-theme .tool-chev-ico.is-open { transform: rotate(180deg); color: #cececd; }
+.studio-chat-theme .tool-drawer { margin: 2px 0 10px; padding: 10px 12px; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 6px; background: #1a1a19; }
+.studio-chat-theme .tool-drawer-meta { display: flex; gap: 8px; margin-bottom: 8px; font: 10.5px/1.4 ui-monospace, monospace; color: #70706f; }
+.studio-chat-theme .tool-drawer-fn { padding: 1px 7px; border-radius: 3px; background: rgba(255, 255, 255, 0.06); color: #babab9; }
+.studio-chat-theme .tool-drawer .tool-body { margin-top: 6px; padding: 8px 10px; border: 0; border-radius: 4px; background: #141413; }
+.studio-chat-theme .tool-drawer .tool-body-line, .studio-chat-theme .tool-drawer .tool-detail-pre { font: 11.5px/1.6 ui-monospace, "JetBrains Mono", monospace; color: #a2a19c; white-space: pre-wrap; word-break: break-word; }
+.studio-chat-theme .tool-drawer .tool-detail-pre { max-height: 320px; overflow: auto; margin: 6px 0 0; }
+.studio-tg { margin: 6px 0 4px; }
+.studio-tg .thinking-indicator { gap: 9px; }
+
+/* ── Studio turn log (2026-12-02): interim answers + tool rows ── */
+.studio-turn { display: flex; flex-direction: column; gap: 4px; }
+.studio-turn-toggle { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px 0 6px; border: 0; border-radius: 4px; background: transparent; color: #8a8984; font: 500 11.5px/1 Inter, system-ui, sans-serif; cursor: pointer; }
+.studio-turn-toggle:hover { background: rgba(255, 255, 255, 0.05); color: #d8d7d2; }
+.studio-turn-count { color: #5b5a56; font-family: ui-monospace, monospace; font-size: 10.5px; }
+.studio-turn-log { display: flex; flex-direction: column; gap: 1px; padding-left: 2px; border-left: 1px solid rgba(255, 255, 255, 0.06); margin-left: 8px; }
+.studio-turn-text { padding: 4px 8px 6px 10px; font-size: 12.5px; line-height: 1.6; color: #c9c8c2; }
+.studio-turn-text.is-interim { color: #8a8984; }
+.studio-tool-row .tool-line { width: 100%; box-sizing: border-box; }
+.studio-tool-sub { min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 11px/1.4 ui-monospace, "JetBrains Mono", monospace; color: #5b5a56; }
+.studio-tool-ms { flex: none; margin-left: auto; font: 400 10.5px/1 ui-monospace, monospace; color: #5b5a56; }
+.studio-chat-theme .studio-tool-row.is-running .tool-human-title { color: #ecebe6; }

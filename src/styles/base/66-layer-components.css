@@ -1,0 +1,118 @@
+/* --- Thinking indicator (Claude-style morph glyph + Coding / Work / Jump) --- */
+@layer components  {
+
+
+  .thinking-label-shine {
+    position: absolute;
+    left: 0;
+    top: 0;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 35%,
+      var(--ink-950) 50%,
+      transparent 65%,
+      transparent 100%
+    );
+    background-size: 220% 100%;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: loading-shimmer 2.4s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .thinking-ellipsis {
+    letter-spacing: 0.04em;
+  }
+
+  @keyframes thinking-glyph-morph {
+    0% {
+      opacity: 0.35;
+      transform: scale(0.55) rotate(-28deg);
+    }
+    55% {
+      opacity: 1;
+      transform: scale(1.12) rotate(8deg);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+  }
+
+  @keyframes loading-shimmer {
+    0% {
+      background-position: 120% 0;
+    }
+    100% {
+      background-position: -120% 0;
+    }
+  }
+
+  .titlebar-root {
+    position: relative;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 4px 0 0;
+    user-select: none;
+    -webkit-app-region: drag;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--sidebar-tint) 88%, #141413),
+      var(--sidebar-tint)
+    );
+    border-bottom: 1px solid var(--border);
+    overflow: visible;
+    z-index: 50;
+  }
+
+  /* The COMPOSE//VC wordmark lives in the update panel masthead now — the title
+     bar starts with the blinds tab. */
+
+/* ── top bar nav tabs ── */
+  .topbar-tabs {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 100%;
+    padding: 0 4px;
+    min-width: 0;
+    -webkit-app-region: no-drag;
+  }
+
+  .topbar-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-500);
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .topbar-tab:hover {
+    background: color-mix(in srgb, var(--surface) 72%, transparent);
+    color: var(--ink-900);
+  }
+  .topbar-tab.is-active {
+    background: color-mix(in srgb, var(--ink-300) 30%, transparent);
+    border-color: color-mix(in srgb, var(--ink-400) 40%, transparent);
+    color: var(--ink-800);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink-400) 12%, transparent);
+  }
+  .topbar-tab-icon {
+    padding: 0 8px;
+  }
+}

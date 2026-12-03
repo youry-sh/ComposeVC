@@ -1,0 +1,115 @@
+.mini-agent-modal {
+  width: min(880px, 96vw);
+  height: min(840px, 92vh);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+  border-radius: 2px;
+  background: var(--bg);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .72), inset 0 1px 0 color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.mini-agent-modal.is-reports {
+  width: min(1020px, 96vw);
+}
+
+.mini-agent-modal-head {
+  flex: 0 0 auto;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent-muted) 32%, var(--panel-header-bg)), var(--panel-header-bg));
+}
+
+.mini-agent-modal-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.mini-agent-modal-glyph {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border));
+  border-radius: 2px;
+  background: var(--surface-2);
+  color: var(--accent-soft);
+}
+
+.mini-agent-modal-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.mini-agent-modal-title {
+  font-family: var(--terminal-font);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.mini-agent-modal-sub {
+  font-size: 10px;
+  color: var(--text-dim);
+}
+
+.mini-agent-modal-close {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.mini-agent-modal-close:hover {
+  color: var(--text);
+  background: var(--hover-bg);
+  border-color: var(--border);
+}
+
+.mini-agent-editor-top {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface-2) 55%, transparent);
+}
+
+.mini-agent-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.mini-agent-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--terminal-font);
+  font-size: 9.5px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}

@@ -1,0 +1,110 @@
+@layer components  {
+
+  .bg-task-close {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-500);
+    cursor: pointer;
+  }
+  .bg-task-close:hover {
+    background: var(--hover-bg);
+    color: var(--ink-950);
+  }
+
+  .proxy-workspace {
+    /* Keep proxy chrome neutral in every theme: dividers must not inherit the accent hue. */
+    --proxy-divider: color-mix(in srgb, #a3a3a2 26%, transparent);
+    --proxy-divider-strong: color-mix(in srgb, #a3a3a2 38%, transparent);
+    --border: var(--proxy-divider);
+    --border-strong: var(--proxy-divider-strong);
+    background: var(--bg);
+    color: var(--text);
+  }
+  .proxy-header-bar {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 14px;
+    border-bottom: 0;
+    background: color-mix(in srgb, var(--panel-header-bg) 84%, var(--bg));
+    min-width: 0;
+    flex-shrink: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .proxy-status-mark {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--text-muted);
+  }
+  .proxy-status-mark.is-live {
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 72%, var(--border));
+    background: color-mix(in srgb, var(--accent-muted) 58%, var(--bg));
+  }
+  .proxy-header-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-950);
+    line-height: 1.15;
+  }
+  .proxy-header-sub {
+    font-size: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--ink-500);
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .proxy-header-sub.is-live {
+    color: var(--ink-700);
+  }
+  .proxy-header-icon {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-muted);
+    cursor: pointer;
+    outline: none;
+    transition: color 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+    flex-shrink: 0;
+  }
+  .proxy-header-icon:hover:not(:disabled) {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--active-bg);
+  }
+  .proxy-header-icon:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .proxy-seg-group {
+    display: inline-flex;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    border-radius: 0;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    flex-shrink: 0;
+  }
+}

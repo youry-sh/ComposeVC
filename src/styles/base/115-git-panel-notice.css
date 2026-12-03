@@ -1,0 +1,106 @@
+.git-panel-notice.is-error { border-color: var(--danger-border); color: var(--danger); }
+
+.git-panel-branches { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.git-panel-branch-item {
+  max-width: 100%;
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink-600);
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.git-panel-branch-item:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--hover-bg);
+  color: var(--ink-950);
+}
+.git-panel-branch-item.is-current {
+  border-color: var(--active-border);
+  background: var(--active-bg);
+  color: var(--ink-950);
+  cursor: default;
+}
+
+/* Both scroll areas use the chat's own scroller (ChatMonoScroll): the native
+   bar is hidden and the thin gradient rail is drawn instead, so git matches
+   the conversation. Height is capped here; the component scrolls inside it. */
+.git-panel-files {
+  margin-top: 8px;
+  max-height: 92px;
+}
+.git-panel-files .chat-mono-scroll-viewport {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.git-panel-file {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  color: var(--ink-600);
+}
+.git-panel-code { flex: none; width: 2ch; color: var(--ink-500); }
+.git-panel-code.is-staged { color: var(--ok); }
+.git-panel-path { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.git-panel-more { font-family: var(--terminal-font); font-size: 9px; color: var(--ink-500); opacity: .6; }
+
+.git-panel-graph-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 11px 0 5px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.git-panel-graph-count {
+  font-family: var(--terminal-font);
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+  color: var(--ink-500);
+}
+/* git already drew the DAG in ASCII — the rails column is rendered verbatim. */
+.git-panel-graph {
+  flex: 1 1 auto;
+  min-height: 90px;
+  max-height: 260px;
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  line-height: 1.5;
+}
+/* The rail sits inside the panel padding rather than over the commit text. */
+.git-panel-graph .chat-mono-scroll-rail,
+.git-panel-files .chat-mono-scroll-rail { right: 0; }
+.git-graph-row {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+  padding: 0 2px;
+  border-radius: 3px;
+  white-space: pre;
+}
+.git-graph-row:hover { background: var(--hover-bg); }
+.git-graph-rails { flex: none; color: var(--ink-500); white-space: pre; }
+.git-graph-hash { flex: none; color: var(--ink-800); }
+.git-graph-subject {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-600);
+}
+.git-graph-date { flex: none; color: var(--ink-500); opacity: .6; }

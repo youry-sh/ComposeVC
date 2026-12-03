@@ -1,0 +1,111 @@
+@layer components  {
+
+  .multi-slot-header {
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    background: transparent;
+    border-bottom: 0;
+  }
+  .multi-slot-index {
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    color: var(--ink-900);
+    flex-shrink: 0;
+  }
+  .multi-slot-folder {
+    min-width: 0;
+    flex: 1;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-600);
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  }
+  .multi-slot-folder:hover {
+    background: var(--hover-bg);
+    border-color: var(--border);
+    color: var(--ink-900);
+  }
+
+  .chat-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .chat-empty-stars {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    overflow: hidden;
+  }
+  .chat-empty-stars-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .chat-empty > .chat-center-logo-btn,
+  .chat-empty > .chat-empty-title,
+  .chat-empty > .chat-empty-sub {
+    position: relative;
+    z-index: 2;
+  }
+  .chat-empty-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-600);
+  }
+  .chat-empty-sub {
+    font-size: 12px;
+    color: var(--ink-400);
+    margin-top: -6px;
+  }
+
+  /* User prompt — a quiet tinted block instead of a bright accent frame.
+     The outline is a solid hairline barely one step above --border, so it
+     separates the turn from the assistant stream without drawing the eye;
+     ownership is carried by the soft inner rail on the left plus the tinted
+     fill. Every value is theme-driven; no fixed colours. */
+  .chat-msg-user {
+    position: relative;
+    min-width: 0;
+    padding: 9px 13px 9px 16px;
+    border: 1px solid color-mix(in srgb, var(--accent) 9%, var(--border));
+    border-radius: var(--radius-card);
+    background: color-mix(in srgb, var(--accent) 2.5%, var(--chat-user-bg));
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink-950) 4%, transparent);
+  }
+  .chat-msg-user::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    border-radius: 1px;
+    background: color-mix(in srgb, var(--accent) 20%, var(--border));
+    pointer-events: none;
+  }
+  .chat-msg-user-label {
+    color: color-mix(in srgb, var(--accent) 42%, var(--ink-950));
+  }
+}

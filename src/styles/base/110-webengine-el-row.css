@@ -1,0 +1,102 @@
+.webengine-el-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.webengine-el-sel {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--terminal-font);
+  font-size: 11px;
+  color: var(--ink-950);
+  word-break: break-all;
+}
+.webengine-el-line {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.webengine-el-line span {
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+.webengine-el-line code {
+  font-family: var(--terminal-font);
+  font-size: 11px;
+  color: var(--ink-900);
+  word-break: break-all;
+}
+.webengine-el-line pre {
+  margin: 0;
+  padding: 6px 8px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--ink-900);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.webengine-console {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.webengine-console-list {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+/* ChatMonoScroll owns the console scroll; padding/gap live on its viewport. */
+.webengine-console-list .chat-mono-scroll-viewport {
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+/* The «Консоль» toolbar button collapses/expands the log list to its header. */
+.webengine-console:not(.is-open) .webengine-console-list { display: none; }
+.webengine-console-empty {
+  padding: 10px 8px;
+  font-size: 11px;
+  color: var(--ink-500);
+}
+.webengine-log {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  padding: 3px 6px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink-900);
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+.webengine-log:hover { background: var(--hover-bg); }
+.webengine-log.is-selected { background: var(--surface-2); border-color: var(--border-strong); }
+.webengine-log-level {
+  flex: none;
+  font-size: 9px;
+  letter-spacing: .06em;
+  color: var(--ink-500);
+  padding-top: 1px;
+}
+.webengine-log-level.is-error { color: var(--danger); }
+.webengine-log-level.is-warning { color: #c8a24a; }
+.webengine-log-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

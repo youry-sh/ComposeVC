@@ -1,0 +1,119 @@
+/* ── Quick bar (second, thinner strip under the title bar) ───────────────────
+   Destinations that are not primary workspace tabs — Prompts, MCP, Tasks,
+   Terminal, Usage — live here instead of in the MultiIDE rail footer, so
+   they stay one click away from every tab. It is deliberately thinner than the
+   title bar (30px vs 46px), uses the mono chrome font and a single
+   horizontally scrolling row: additional entries scroll sideways and can never
+   grow the strip or push the workspace down. */
+.quickbar {
+  position: relative;
+  z-index: 45;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--sidebar-tint) 82%, var(--bg)),
+    color-mix(in srgb, var(--sidebar-tint) 94%, var(--bg))
+  );
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--border) 55%, transparent);
+  font-family: var(--terminal-font);
+  user-select: none;
+  -webkit-app-region: drag;
+}
+.quickbar-row {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-app-region: no-drag;
+}
+.quickbar-row::-webkit-scrollbar { display: none; }
+.quickbar-btn {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink-500);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .14s ease, color .14s ease, border-color .14s ease;
+}
+.quickbar-btn svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  display: block;
+  opacity: .95;
+}
+.quickbar-btn:hover {
+  border-color: color-mix(in srgb, var(--border) 88%, transparent);
+  background: var(--hover-bg);
+  color: var(--ink-950);
+}
+.quickbar-btn:focus-visible { outline: 1px solid var(--focus-ring); outline-offset: 1px; }
+.quickbar-btn.is-active {
+  border-color: color-mix(in srgb, var(--active-border) 34%, transparent);
+  background: var(--active-bg);
+  color: var(--active-fg);
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--accent) 62%, transparent);
+}
+/* MCP — тёмно-оранжевая плашка: коннекторы должны находиться сразу, но
+   заливка остаётся приглушённой, чтобы полоса не превращалась в набор
+   цветных чипов. */
+.quickbar-btn.is-mcp {
+  border-color: color-mix(in srgb, var(--graph-orange, #f0883e) 22%, transparent);
+  background: color-mix(in srgb, var(--graph-orange, #f0883e) 15%, var(--bg));
+  color: color-mix(in srgb, var(--graph-orange, #f0883e) 54%, var(--ink-700));
+}
+.quickbar-btn.is-mcp svg { opacity: .9; }
+.quickbar-btn.is-mcp:hover {
+  border-color: color-mix(in srgb, var(--graph-orange, #f0883e) 36%, transparent);
+  background: color-mix(in srgb, var(--graph-orange, #f0883e) 22%, var(--bg));
+  color: color-mix(in srgb, var(--graph-orange, #f0883e) 64%, var(--ink-800));
+}
+.quickbar-btn.is-mcp.is-active {
+  border-color: color-mix(in srgb, var(--graph-orange, #f0883e) 54%, transparent);
+  background: color-mix(in srgb, var(--graph-orange, #f0883e) 30%, var(--bg));
+  color: color-mix(in srgb, var(--graph-orange, #f0883e) 72%, var(--ink-800));
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--graph-orange, #f0883e) 44%, transparent);
+}
+/* Prompts — единственный цветной вход в полосе: тёмно-оранжевая плашка.
+   Тот же рецепт, что у `.quickbar-btn.is-tasks`: оранжевый подмешивается в
+   поверхность, а подпись разбавлена приглушённым ink, поэтому плашка
+   остаётся тёмной и не светится на чёрной полосе. */
+.quickbar-btn--prompts {
+  border-color: color-mix(in srgb, var(--graph-orange, #f0883e) 26%, transparent);
+  background: color-mix(in srgb, var(--graph-orange, #f0883e) 11%, var(--surface));
+  color: color-mix(in srgb, var(--graph-orange, #f0883e) 62%, var(--text-muted, #6f6f6e));
+}
+.quickbar-btn--prompts svg { opacity: .9; }
+.quickbar-btn--prompts:hover {
+  border-color: color-mix(in srgb, var(--graph-orange, #f0883e) 38%, transparent);
+  background: color-mix(in srgb, var(--graph-orange, #f0883e) 16%, var(--surface));
+  color: color-mix(in srgb, var(--graph-orange, #f0883e) 70%, var(--text-muted, #6f6f6e));
+}
+.quickbar-btn--prompts.is-active {
+  border-color: color-mix(in srgb, var(--graph-orange, #f0883e) 52%, transparent);
+  background: color-mix(in srgb, var(--graph-orange, #f0883e) 24%, var(--surface));
+  color: color-mix(in srgb, var(--graph-orange, #f0883e) 80%, var(--text-muted, #6f6f6e));
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--graph-orange, #f0883e) 50%, transparent);
+}

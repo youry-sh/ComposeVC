@@ -1,0 +1,118 @@
+.runner-reports > .flex-1 > div:first-child button:hover { background: var(--hover-bg) !important; }
+.runner-reports > .flex-1 > div:first-child button[class*="bg-accent-muted"] {
+  background: var(--active-bg) !important;
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.runner-reports pre {
+  border-radius: 1px !important;
+  border-color: var(--border-strong) !important;
+  background: color-mix(in srgb, var(--bg) 74%, #131312) !important;
+  tab-size: 2;
+}
+.runner-reports [class*="rounded-md"] { border-radius: 1px !important; }
+.runner-editor-scrim {
+  align-items: center !important;
+  padding: 18px !important;
+  background: color-mix(in srgb, var(--scrim) 96%, #131312) !important;
+  backdrop-filter: none !important;
+}
+.runner-editor {
+  width: min(760px, calc(100vw - 36px)) !important;
+  max-width: none !important;
+  margin-top: 0 !important;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border-strong));
+  border-radius: 2px !important;
+  background: var(--surface);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, .64), inset 0 1px 0 color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.runner-editor.runner-send-modal { width: min(520px, calc(100vw - 36px)) !important; }
+.runner-editor > div:first-child {
+  min-height: 39px;
+  padding: 0 12px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent-muted) 30%, var(--panel-header-bg)), var(--panel-header-bg));
+  border-color: var(--border) !important;
+  font-family: var(--terminal-font);
+  letter-spacing: .04em;
+}
+.runner-editor > div:nth-child(2) { padding: 14px; }
+.runner-editor label {
+  font-family: var(--terminal-font);
+  font-size: 9px !important;
+  letter-spacing: .09em;
+}
+.runner-editor :is(input:not([type="checkbox"]), select, textarea) {
+  border-radius: 1px !important;
+  border-color: var(--border-strong);
+  background: var(--input-bg);
+  font-family: var(--terminal-font);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .12);
+}
+.runner-editor textarea { min-height: 132px; line-height: 1.55; }
+.runner-editor input[type="checkbox"] { border-radius: 1px; }
+.runner-editor > div:last-child {
+  min-height: 46px;
+  padding: 7px 12px;
+  background: var(--panel-header-bg);
+  border-color: var(--border) !important;
+}
+@media (max-width: 800px) {
+  .runner-header > div:first-child > div:first-child > div:last-child { display: none; }
+  .runner-header > div:first-child { height: 42px; }
+  .runner-editor > div:nth-child(2) > .grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ══ Runner, second pass (M7/M8/M10/M13): report sheet, verdict head,
+   create modal, action toasts, trash + orphan rows. Additive only; every
+   colour/line/space comes from the existing tokens, radius never above 1px. ══ */
+
+/* ── M10 · verdict header: one metadata line that wraps only when narrow ── */
+.runner-verdict {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 9px 12px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-header-bg);
+}
+.runner-verdict-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.runner-verdict-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink-950);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Rows sit in one line; they only wrap when the pane is genuinely narrow. */
+.runner-verdict-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 10px;
+  min-width: 0;
+  font: 400 10px/1.45 var(--terminal-font);
+  color: var(--ink-500);
+}
+.runner-verdict-meta-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.runner-verdict-num {
+  font: 500 10px/1.45 var(--terminal-font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+  color: var(--ink-800);
+}
+.runner-verdict-num.is-warn { color: var(--warn); }

@@ -1,0 +1,117 @@
+.kw-iso-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.kw-mono-note {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  line-height: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.kw-hist {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 7px 8px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--surface-2);
+}
+
+.kw-hist-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--text-muted);
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+
+.kw-hist-row {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 12px;
+}
+
+.kw-hist-label {
+  color: var(--text-dim);
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.kw-hist-track {
+  display: block;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.kw-hist-fill {
+  display: block;
+  height: 100%;
+  background: color-mix(in srgb, var(--accent) 55%, var(--surface-3));
+  transition: width 0.18s linear;
+}
+
+.kw-hist-count {
+  color: var(--text-muted);
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.kw-hist-slowest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 2px;
+  color: var(--text-dim);
+  font-family: var(--terminal-font);
+  font-size: 9px;
+}
+
+/* ── журнал ─────────────────────────────────────────────────────────────── */
+
+.kw-scope {
+  display: inline-flex;
+  gap: 2px;
+  padding: 1px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface-2);
+}
+
+.kw-scope button {
+  height: 18px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 1px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.kw-scope button.is-active {
+  background: var(--active-bg);
+  color: var(--text);
+}

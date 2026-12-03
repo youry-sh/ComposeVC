@@ -1,0 +1,113 @@
+.proxy-prompt-md .md-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+}
+.proxy-prompt-md .md-li-row,
+.proxy-prompt-md .md-num-row,
+.proxy-prompt-md .md-task-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  min-width: 0;
+}
+.proxy-prompt-md .md-bullet {
+  flex: 0 0 auto;
+  width: 3px;
+  height: 3px;
+  margin: 0;
+  border-radius: 0;
+  background: var(--ink-600);
+  transform: translateY(-2px);
+}
+.proxy-prompt-md .md-num {
+  flex: 0 0 auto;
+  min-width: 13px;
+  margin: 0;
+  font: 400 10.5px/1.62 var(--terminal-font);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-500);
+}
+.proxy-prompt-md .md-li-body,
+.proxy-prompt-md .md-num-body,
+.proxy-prompt-md .md-task-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.proxy-prompt-md .md-quote {
+  margin: 0;
+  padding: 0 0 0 8px;
+  border-left: 1px solid var(--border-strong);
+  font-style: normal;
+  color: var(--ink-600);
+}
+.proxy-prompt-md .md-hr {
+  margin: 2px 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+.proxy-prompt-md .md-link {
+  color: var(--ink-900);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 2px;
+}
+.proxy-prompt-md .md-link:hover {
+  color: var(--ink-950);
+  text-decoration-color: currentColor;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ══ Memory dig bar + memory lever (composer) ═══════════════════════════════
+   The visible half of the per-chat «Память» lever: a clean countdown while the
+   digger searches the global memory, then the briefing it handed the agent. */
+.memory-dig-bar {
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  overflow: hidden;
+  animation: thinking-label-swap .25s ease-out;
+}
+.memory-dig-bar.is-running { border-color: color-mix(in srgb, var(--accent) 34%, var(--border)); }
+.memory-dig-bar.is-done { border-color: color-mix(in srgb, var(--accent) 22%, var(--border)); }
+.memory-dig-bar.is-error { border-color: color-mix(in srgb, var(--status-err, #f87171) 32%, var(--border)); }
+.memory-dig-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 7px 8px 7px 11px;
+}
+.memory-dig-mark { flex: none; color: var(--accent); }
+.memory-dig-bar.is-running .memory-dig-mark { animation: memory-dig-pulse 1.2s ease-in-out infinite; }
+.memory-dig-bar.is-error .memory-dig-mark { color: var(--status-err, #f87171); }
+.memory-dig-title {
+  flex: none;
+  font-family: var(--terminal-font);
+  font-size: 12px;
+  letter-spacing: .02em;
+  color: var(--ink-900);
+}
+.memory-dig-timer {
+  flex: none;
+  min-width: 34px;
+  font-family: var(--terminal-font);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-950);
+}

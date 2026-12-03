@@ -1,0 +1,118 @@
+.prompts-save-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--accent-muted) 55%, transparent);
+  color: var(--accent-soft);
+  font: 600 11px/1 var(--terminal-font);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+.prompts-save-btn:hover:not(:disabled) { border-color: var(--accent); }
+.prompts-save-btn:disabled { opacity: 0.55; cursor: default; }
+
+/* ── Prompt copy modal (Ctrl/Cmd+Shift+P) ───────────────────────────────── */
+@keyframes prompt-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.prompt-copy-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 96px;
+  background: var(--scrim);
+  animation: prompt-fade-in 0.14s ease;
+}
+.prompt-copy-modal {
+  width: 480px;
+  max-width: calc(100vw - 40px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  box-shadow: var(--shadow-modal, 0 24px 64px rgba(0, 0, 0, 0.45));
+}
+.prompt-copy-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ink-50) 92%, transparent), color-mix(in srgb, var(--ink-0) 90%, transparent));
+}
+.prompt-copy-head-icon { flex: none; width: 16px; height: 16px; color: var(--ink-500); }
+.prompt-copy-head input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink-900);
+  font: 400 14px/1 var(--terminal-font);
+}
+.prompt-copy-head input::placeholder { color: var(--ink-500); }
+.prompt-copy-close {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 4px;
+  color: var(--ink-500);
+  cursor: pointer;
+}
+.prompt-copy-close:hover { background: var(--hover-bg); color: var(--ink-950); }
+.prompt-copy-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 28px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-500);
+  font: 400 10px/1 var(--terminal-font);
+}
+.prompt-copy-kbd {
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--input-bg);
+  color: var(--ink-600);
+  font: 500 9px/1 var(--terminal-font);
+  letter-spacing: 0.02em;
+}
+.prompt-copy-list { max-height: 300px; }
+.prompt-copy-list .chat-mono-scroll-viewport { padding: 6px; }
+.prompt-copy-empty {
+  padding: 26px 12px;
+  text-align: center;
+  color: var(--ink-500);
+  font: 400 12px/1.5 var(--terminal-font);
+}
+.prompt-copy-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 4px;
+  text-align: left;
+  color: var(--ink-700);
+  background: transparent;
+  cursor: pointer;
+}
+.prompt-copy-item:hover { background: color-mix(in srgb, var(--surface) 80%, transparent); }
+.prompt-copy-item.is-selected { background: var(--surface); color: var(--ink-950); }

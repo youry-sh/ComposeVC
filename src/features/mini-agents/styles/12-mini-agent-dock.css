@@ -1,0 +1,297 @@
+/* Мини-агенты одного чата — одной панелью в шапке.
+   Кнопка с плюсом и список агентов больше не висят рейлами по краям:
+   всё управление этого чата раскрывается из иконки в верхней панели. */
+
+.mini-agent-dock {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.mini-agent-dock-menu {
+  position: fixed;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--panel-bg);
+  box-shadow: 0 14px 44px rgba(0, 0, 0, .62), inset 0 1px 0 rgba(255, 255, 255, .04);
+  animation: mini-agent-dock-in .1s ease-out;
+}
+
+@keyframes mini-agent-dock-in {
+  from { opacity: 0; transform: translateY(-2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mini-agent-dock-menu { animation: none; }
+}
+
+.mini-agent-dock-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 0 1px 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mini-agent-dock-title {
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.mini-agent-dock-count {
+  padding: 0 3px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-family: var(--terminal-font);
+  font-size: 8.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-soft);
+}
+
+.mini-agent-dock-head-spacer {
+  flex: 1 1 auto;
+}
+
+.mini-agent-dock-add {
+  width: 16px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+.mini-agent-dock-add.is-add:hover {
+  color: var(--accent-soft);
+}
+
+.mini-agent-dock-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 260px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.mini-agent-dock-list::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.mini-agent-dock-empty {
+  padding: 6px 2px;
+  font-family: var(--terminal-font);
+  font-size: 9.5px;
+  color: var(--text-dim);
+}
+
+.mini-agent-dock-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  height: 26px;
+  padding: 0 2px;
+  border-radius: 2px;
+  color: var(--text-soft);
+}
+
+.mini-agent-dock-row:hover {
+  background: var(--hover-bg);
+}
+
+.mini-agent-dock-glyph {
+  position: relative;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface-3);
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+.mini-agent-dock-row:hover .mini-agent-dock-glyph {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.mini-agent-dock-dot {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .3;
+}
+
+.mini-agent-dock-row.is-running .mini-agent-dock-glyph {
+  color: #e08a3c;
+  border-color: color-mix(in srgb, #e08a3c 34%, var(--border));
+}
+
+.mini-agent-dock-row.is-running .mini-agent-dock-dot {
+  opacity: 1;
+  animation: mini-agent-header-blink 1.1s ease-in-out infinite;
+}
+
+.mini-agent-dock-row.is-done .mini-agent-dock-glyph {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 32%, var(--border));
+}
+
+.mini-agent-dock-row.is-done .mini-agent-dock-dot {
+  opacity: 1;
+}
+
+.mini-agent-dock-row.is-fresh .mini-agent-dock-glyph {
+  animation: mini-agent-done-pulse 1.1s ease-in-out infinite;
+}
+
+.mini-agent-dock-row.is-stopped .mini-agent-dock-glyph {
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 32%, var(--border));
+}
+
+.mini-agent-dock-row.is-error .mini-agent-dock-glyph {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 36%, var(--border));
+}
+
+.mini-agent-dock-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mini-agent-dock-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--terminal-font);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.mini-agent-dock-status {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--terminal-font);
+  font-size: 8.5px;
+  letter-spacing: .02em;
+  color: var(--text-dim);
+}
+
+.mini-agent-dock-status.is-running { color: #e08a3c; }
+.mini-agent-dock-status.is-done { color: var(--ok); }
+.mini-agent-dock-status.is-stopped { color: var(--warn); }
+.mini-agent-dock-status.is-error { color: var(--danger); }
+
+.mini-agent-dock-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  opacity: 0;
+  transition: opacity .12s ease;
+}
+
+.mini-agent-dock-row:hover .mini-agent-dock-actions,
+.mini-agent-dock-actions:focus-within {
+  opacity: 1;
+}
+
+.mini-agent-dock-btn {
+  width: 19px;
+  height: 19px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.mini-agent-dock-btn:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: var(--hover-bg);
+}
+
+.mini-agent-dock-btn.is-run {
+  color: var(--accent-soft);
+}
+
+.mini-agent-dock-btn.is-pinned {
+  color: var(--accent-soft);
+}
+
+.mini-agent-dock-btn svg.is-off {
+  opacity: .45;
+}
+
+.mini-agent-dock-btn.is-stop {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 34%, transparent);
+}
+
+.mini-agent-dock-btn:disabled {
+  opacity: .38;
+  cursor: default;
+}
+
+.mini-agent-dock-row.is-pinned .mini-agent-dock-glyph {
+  border-color: color-mix(in srgb, var(--accent) 26%, var(--border));
+}
+
+.mini-agent-dock-hint {
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+  font-family: var(--terminal-font);
+  font-size: 8.5px;
+  line-height: 1.4;
+  letter-spacing: .02em;
+  color: var(--text-dim);
+  opacity: .7;
+}

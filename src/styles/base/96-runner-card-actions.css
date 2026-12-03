@@ -1,0 +1,119 @@
+/* ── Runner under 960px: one column of cards, never a sideways scroll ──── */
+/* Action cluster layout lives outside the media query, so the same class can
+   be used in a table cell from 960px up without changing its current look. */
+.runner-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
+.runner-cards,
+.runner-card-list { display: none; flex-direction: column; min-width: 0; }
+@media (max-width: 959.98px) {
+  .runner-content { overflow-x: hidden; }
+  /* Header in a narrow pane: the value line gives up width first, the actions
+     on the right keep their intrinsic size. */
+  .runner-header > div:first-child > div:first-child { flex: 1 1 auto; min-width: 0; }
+  .runner-header > div:first-child > div:last-child { flex: 0 0 auto; min-width: 0; }
+  /* The table disappears only when the card list is really rendered, so a
+     half-finished screen never turns into an empty pane. */
+  .runner-content:has(:is(.runner-cards, .runner-card-list)) .runner-table,
+  .runner-content:has(:is(.runner-cards, .runner-card-list)) .runner-table-wrap { display: none; }
+  .runner-cards,
+  .runner-card-list { display: flex; flex-direction: column; min-width: 0; }
+
+  /* Row 1: name + status. Row 2: schedule. Row 3: last run. Row 4: actions. */
+  .runner-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 9px 12px 10px;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+    font-variant-numeric: tabular-nums;
+  }
+  .runner-card:last-child { border-bottom: 0; }
+  .runner-card.is-running { background: color-mix(in srgb, var(--accent) 4%, transparent); }
+  .runner-card.is-interrupted { box-shadow: inset 2px 0 0 var(--warn); }
+  .runner-card-head { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+  .runner-card-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink-950);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .runner-card-name .runner-card-badge {
+    margin-left: 6px;
+    padding: 0 4px;
+    border: 1px solid var(--border);
+    border-radius: 1px;
+    font: 500 9px/14px var(--terminal-font);
+    color: var(--ink-500);
+  }
+  .runner-card-status {
+    flex: 0 0 auto;
+    font: 500 10px/1.35 var(--terminal-font);
+    letter-spacing: .04em;
+    color: var(--ink-600);
+  }
+  .runner-card-meta,
+  .runner-card-run {
+    min-width: 0;
+    margin-top: 3px;
+    overflow: hidden;
+    font: 400 10px/1.45 var(--terminal-font);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* Schedule ("каждые N мин · следующий HH:MM") is the line people scan for,
+     the last-run line is history: one step quieter. */
+  .runner-card-meta { color: var(--ink-600); }
+  .runner-card-run { color: var(--ink-500); }
+  .runner-card-actions { margin-top: 8px; }
+  .runner-card-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 26px;
+    padding: 0 8px;
+    border: 1px solid var(--border);
+    border-radius: 1px;
+    background: transparent;
+    font: 500 10px/1 var(--terminal-font);
+    color: var(--ink-800);
+  }
+  .runner-card-actions button:hover {
+    border-color: var(--border-strong);
+    background: var(--hover-bg) !important;
+    color: var(--ink-950);
+  }
+  .runner-card-actions button:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+  .runner-card-actions button:disabled { color: var(--ink-500); opacity: .55; }
+  .runner-card-actions button > svg { width: 12px; height: 12px; }
+  .runner-card-actions button.is-stop { border-color: var(--danger-border); color: var(--danger); }
+  .runner-card-actions button.is-stop:hover { background: var(--danger-bg) !important; }
+  .runner-card-actions .runner-menu-anchor { margin-left: auto; }
+}
+.runner-reports > div:first-child {
+  min-height: 37px;
+  background: var(--panel-header-bg);
+  border-color: var(--border) !important;
+}
+.runner-workspace select,
+.runner-editor select {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink-500) 50%),
+    linear-gradient(135deg, var(--ink-500) 50%, transparent 50%);
+  background-position: calc(100% - 12px) 50%, calc(100% - 8px) 50%;
+  background-size: 4px 4px, 4px 4px;
+  background-repeat: no-repeat;
+  padding-right: 24px !important;
+  font-family: var(--terminal-font);
+}
+.runner-reports > .flex-1 > div:first-child { background: var(--sidebar-tint); }
+.runner-reports > .flex-1 > div:first-child button {
+  border-color: var(--border) !important;
+  font-family: var(--terminal-font);
+}

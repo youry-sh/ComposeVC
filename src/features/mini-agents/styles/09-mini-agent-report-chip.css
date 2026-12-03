@@ -1,0 +1,118 @@
+.mini-agent-report-chip {
+  height: 21px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 320px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface-2);
+  color: var(--text-dim);
+  font-family: var(--terminal-font);
+  font-size: 9.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mini-agent-report-chip.is-done {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 30%, transparent);
+}
+
+.mini-agent-report-chip.is-error {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 34%, transparent);
+}
+
+.mini-agent-report-chip.is-stopped {
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 30%, transparent);
+}
+
+.mini-agent-report-chip.is-scope {
+  color: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 26%, var(--border));
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface-2));
+}
+
+.mini-agent-report-body {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.mini-agent-report-content {
+  padding: 14px 18px 26px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.mini-agent-report-content .md-root,
+.mini-agent-report-content > * {
+  max-width: none;
+}
+
+.mini-agent-edited {
+  margin-bottom: 14px;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--surface-2) 62%, transparent);
+}
+
+.mini-agent-edited-title {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--terminal-font);
+  font-size: 9.5px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.mini-agent-edited-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.mini-agent-edited-chip {
+  max-width: 100%;
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface-3);
+  color: var(--text-soft);
+  font-family: var(--terminal-font);
+  font-size: 9.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mini-agent-brief {
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--surface-2) 58%, transparent);
+}
+
+.mini-agent-brief summary {
+  padding: 8px 10px;
+  cursor: pointer;
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  color: var(--text-soft);
+  user-select: none;
+}
+
+.mini-agent-brief summary:hover {
+  color: var(--text);
+}
+
+.mini-agent-brief-body {
+  padding: 0 10px 10px;
+  border-top: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+}

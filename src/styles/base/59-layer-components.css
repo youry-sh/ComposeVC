@@ -1,0 +1,117 @@
+/* ─── Flat console tool stream (no cards / indicators) ─── */
+@layer components  {
+
+
+  .chat-queue-remove {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--ink-500);
+    outline: none;
+    cursor: pointer;
+    opacity: 0.55;
+    transition: opacity 0.12s ease, color 0.12s ease, background 0.12s ease;
+  }
+
+  .chat-queue-item:hover .chat-queue-remove {
+    opacity: 1;
+  }
+
+  .chat-queue-remove:hover {
+    color: var(--ink-900);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .chat-queue-item.is-editing {
+    align-items: flex-start;
+  }
+
+  /* "В ход": push a queued message into the running turn. */
+  .chat-queue-inject {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    height: 18px;
+    padding: 0 6px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: var(--ink-200);
+    color: var(--ink-900);
+    font-size: 10.5px;
+    line-height: 1;
+    cursor: pointer;
+    outline: none;
+    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  }
+  .chat-queue-inject:hover {
+    border-color: var(--ink-500);
+    background: var(--ink-250);
+    color: var(--ink-950);
+  }
+  .chat-queue-inject:active {
+    background: var(--active-bg);
+  }
+  .chat-queue-injecting {
+    flex-shrink: 0;
+    font-size: 10.5px;
+    color: var(--accent);
+    animation: chat-queue-injecting-pulse 1.2s ease-in-out infinite;
+  }
+  .chat-queue-item.is-injecting .chat-queue-text {
+    opacity: 0.6;
+  }
+  @keyframes chat-queue-injecting-pulse {
+    50% { opacity: 0.45; }
+  }
+
+  .chat-queue-edit-input {
+    flex: 1;
+    min-width: 0;
+    resize: none;
+    padding: 4px 6px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: var(--input-bg);
+    color: var(--ink-900);
+    font: inherit;
+    font-size: 11px;
+    line-height: 1.4;
+    outline: none;
+  }
+
+  .chat-queue-edit-input:focus {
+    border-color: var(--accent);
+  }
+
+  .chat-queue-edit-save {
+    color: var(--accent-soft);
+  }
+
+  .chat-queue-edit-save:hover {
+    color: var(--accent-soft);
+  }
+
+  /* Composer + bubble image thumbs */
+  .chat-composer-images {
+    min-width: 0;
+  }
+
+  .chat-image-thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .chat-image-thumb-wrap {
+    position: relative;
+    flex-shrink: 0;
+  }
+}

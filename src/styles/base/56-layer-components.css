@@ -1,0 +1,117 @@
+/* ─── Flat console tool stream (no cards / indicators) ─── */
+@layer components  {
+
+
+  .tool-web-title {
+    min-width: 0;
+    flex: 1;
+    font-size: 11px;
+    font-weight: 400;
+    color: #b0b0af;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tool-web-row:hover .tool-web-title {
+    color: #cececd;
+  }
+
+  .tool-web-row:hover .tool-web-domain {
+    color: var(--ink-600);
+  }
+
+  .tool-web-snippet {
+    font-size: 10px;
+    line-height: 1.4;
+    color: var(--ink-500);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding-left: 0;
+  }
+
+  .tool-web-more {
+    align-self: flex-start;
+    margin-left: 0;
+    padding: 1px 0;
+    border: 0;
+    background: none;
+    outline: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 10px;
+    color: var(--ink-500);
+  }
+
+  .tool-web-more:hover {
+    color: var(--ink-700);
+  }
+
+  .tool-history {
+    margin-bottom: 8px;
+  }
+
+  .tool-history-btn {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 1px 0;
+    margin: 0;
+    outline: none;
+    cursor: pointer;
+    font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--ink-600);
+    transition: color 0.12s ease;
+  }
+
+  .tool-history-btn:hover,
+  .tool-history-btn.is-open {
+    color: #bbbbba;
+    border: 0;
+    background: transparent;
+  }
+
+  /* Prompt and label are one line: the «$» takes the button's own colour, so it
+     dims and brightens with the label instead of sitting a shade behind it. */
+  .tool-history-btn .tool-prompt {
+    color: inherit;
+    transition: color 0.12s ease;
+  }
+
+  .tool-history-label {
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .tool-history-chevron {
+    color: var(--ink-500);
+    font-size: 10px;
+  }
+
+  .tool-history-panel {
+    margin-top: 4px;
+  }
+
+  /* ── agent todo — same flat console stream as tools ── */
+  .todo-console {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    max-width: 100%;
+    font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  }
+
+  .todo-console-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+    line-height: 1.45;
+  }
+}

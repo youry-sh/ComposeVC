@@ -1,0 +1,116 @@
+@layer components  {
+
+  .settings-rail-foot {
+    flex-shrink: 0;
+    padding: 10px 12px 12px;
+    border-top: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  }
+  .settings-main {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+  }
+  .settings-header {
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 18px;
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+    background: transparent;
+    flex-shrink: 0;
+  }
+  .settings-header-title {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink-950);
+    line-height: 1.2;
+  }
+  .settings-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .settings-body {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .settings-body-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 18px 22px 28px;
+  }
+  .settings-body-fill {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+  }
+  .settings-section {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .settings-section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .settings-section-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink-950);
+  }
+  .settings-section-desc {
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--ink-500);
+  }
+  .settings-card {
+    border-radius: 2px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 14px 16px;
+  }
+  .settings-card + .settings-card {
+    margin-top: 0;
+  }
+  .settings-card-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink-950);
+    margin-bottom: 10px;
+  }
+  .settings-lang-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .settings-chip {
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 12px;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-700);
+    font-size: 12px;
+    cursor: pointer;
+    outline: none;
+    transition: background 120ms linear, color 120ms linear, border-color 120ms linear;
+  }
+}

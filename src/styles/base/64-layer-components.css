@@ -1,0 +1,75 @@
+/* ─── Flat console tool stream (no cards / indicators) ─── */
+@layer components  {
+
+
+  .md-ai .md-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .md-ai .md-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: max(100%, max-content);
+    min-width: 100%;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .md-ai .md-table th,
+  .md-ai .md-table td {
+    border-bottom: 1px solid var(--border);
+    padding: 0.35em 0.5em 0.35em 0;
+    color: var(--text);
+    vertical-align: top;
+    white-space: nowrap;
+  }
+
+  .md-ai .md-table th:last-child,
+  .md-ai .md-table td:last-child {
+    border-right: 0;
+  }
+
+  .md-ai .md-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .md-ai .md-table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: transparent;
+    color: var(--text);
+    font-weight: 550;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    text-transform: none;
+  }
+
+  .md-ai .md-table tbody tr:nth-child(even) td {
+    background: transparent;
+  }
+
+  .md-ai .md-table tbody tr:hover td {
+    background: color-mix(in srgb, var(--hover-bg) 35%, transparent);
+  }
+
+  .md-ai .md-align-left {
+    text-align: left;
+  }
+
+  .md-ai .md-align-center {
+    text-align: center;
+  }
+
+  .md-ai .md-align-right {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}

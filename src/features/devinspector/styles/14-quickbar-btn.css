@@ -1,0 +1,29 @@
+/* ------------------------------------------------------------- narrow win */
+
+@media (max-width: 780px) {
+  .devins-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .devins-rail {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .devins-shot {
+    width: 96px;
+    height: 62px;
+    flex-shrink: 0;
+  }
+  .devins-files,
+  .devins-rail-title,
+  .devins-chips {
+    display: none;
+  }
+  .devins-modal {
+    height: min(760px, 94vh);
+  }
+}

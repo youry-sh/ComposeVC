@@ -1,0 +1,110 @@
+/* ─── Flat console tool stream (no cards / indicators) ─── */
+@layer components  {
+
+
+  .tool-otp-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tool-otp-badge {
+    display: inline-flex;
+    align-items: center;
+    height: 18px;
+    padding: 0 7px;
+    border-radius: 999px;
+    border: 1px solid var(--ink-400);
+    background: var(--ink-150);
+    color: var(--ink-800);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .tool-otp-badge.is-live {
+    border-color: #3e3e3d;
+    background: var(--ok-bg);
+    color: #aeaead;
+  }
+
+  .tool-otp-site {
+    font-size: 10.5px;
+    color: #7a7a79;
+  }
+
+  .tool-otp-dest {
+    font-size: 10.5px;
+    color: var(--ok);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tool-otp-q {
+    color: var(--ink-700);
+    font-size: 10.5px;
+  }
+
+  .tool-otp-footer {
+    gap: 8px;
+  }
+
+  .tool-otp-input {
+    height: 30px;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    text-align: center;
+  }
+
+  .tool-otp-send {
+    height: 30px;
+    padding: 0 12px;
+    border-color: #3c3c3b;
+    color: #d1d1d0;
+  }
+
+  .tool-otp-send:hover:not(:disabled) {
+    border-color: #5f5f5e;
+    color: #e4e4e3;
+  }
+
+  .tool-otp-hint {
+    font-size: 10px;
+    color: var(--ink-500);
+  }
+
+  .tool-row.is-otp.is-running .tool-name {
+    color: #b6b6b5;
+  }
+
+  .tool-ask-send:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  /* spawn_subagent — nested worker with live child tools */
+  .tool-row.is-subagent.is-running {
+    gap: 5px;
+  }
+
+  .tool-subagent {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 1px 0 1px 1.35em;
+  }
+
+  .tool-subagent-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 6px;
+    min-width: 0;
+  }
+}

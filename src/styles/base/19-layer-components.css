@@ -1,0 +1,118 @@
+@layer components  {
+
+  .proxy-terminal-search {
+    height: 30px;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+  }
+  .proxy-terminal-search:hover {
+    border-color: color-mix(in srgb, var(--ink-600) 55%, var(--border-strong));
+  }
+  .proxy-terminal-search-prompt {
+    width: 24px;
+    display: grid;
+    place-items: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    border-right: 1px solid var(--border);
+  }
+  .proxy-terminal-search .proxy-search {
+    padding-left: 38px;
+  }
+  .proxy-terminal-search svg {
+    color: var(--text-muted);
+  }
+  .proxy-header-bar .theme-btn-ok,
+  .proxy-header-bar .theme-btn-danger {
+    min-width: 76px;
+    justify-content: center;
+    box-shadow: none;
+  }
+  .proxy-sidebar {
+    width: 17.5rem;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: color-mix(in srgb, var(--sidebar-tint) 88%, transparent);
+    border-right: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+  }
+  .proxy-sidebar-log {
+    background: color-mix(in srgb, var(--surface) 22%, transparent);
+  }
+  @media (min-width: 1280px) {
+    .proxy-sidebar {
+      width: 19rem;
+    }
+  }
+  .proxy-section-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-500);
+  }
+  .proxy-soft-card {
+    border-radius: 12px;
+    border: 0;
+    background: var(--surface);
+    transition: background 0.15s ease;
+  }
+  .proxy-soft-card.is-fav {
+    background: color-mix(in srgb, var(--surface-2) 80%, var(--surface));
+    box-shadow: none;
+  }
+  .proxy-soft-card.is-clickable {
+    cursor: pointer;
+  }
+  .proxy-soft-card.is-clickable:hover {
+    background: color-mix(in srgb, var(--hover-bg) 55%, var(--surface));
+  }
+  .proxy-provider-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+    border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+    color: var(--text);
+  }
+  .proxy-provider-icon-custom {
+    background: transparent;
+    border: 1px dashed color-mix(in srgb, var(--text-muted) 48%, transparent);
+    color: var(--text-muted);
+  }
+  /* Keep vendor artwork authentic: themes should not recolour brand assets. */
+  .proxy-provider-icon img,
+  img.proxy-provider-icon,
+  .providers-square-mark img,
+  .provider-preset-btn img {
+    filter: none !important;
+    mix-blend-mode: normal;
+  }
+  /* Branded logo tiles remain vivid on every dark theme. */
+  img.proxy-provider-logo.proxy-brand-kiro {
+    background: #1a1a19;
+  }
+  img.proxy-provider-logo.proxy-brand-perplexity {
+    background: #1e1e1d;
+  }
+  img.proxy-provider-logo.proxy-brand-antigravity {
+    background: #1b1b1a;
+  }
+  img.proxy-provider-logo.proxy-brand-gemini-cli {
+    background: #1c1c1b;
+  }
+  img.proxy-provider-logo[src$="anthropic.svg"] {
+    background: #d97757;
+  }
+}

@@ -1,0 +1,116 @@
+.kw-log {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+.kw-log li {
+  display: grid;
+  grid-template-columns: 58px 84px 84px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 1px;
+  font-family: var(--terminal-font);
+  font-size: 9.5px;
+  line-height: 18px;
+}
+
+.kw-log li:nth-child(odd) {
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+}
+
+.kw-log-time {
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.kw-log-module {
+  overflow: hidden;
+  color: var(--text-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.kw-log-event {
+  overflow: hidden;
+  color: var(--text);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.kw-log-detail {
+  overflow: hidden;
+  color: var(--text-dim);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.kw-fault-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.kw-fault-list-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-dim);
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.kw-fault-list-title svg {
+  width: 11px;
+  height: 11px;
+}
+
+.kw-fault-list-row {
+  color: var(--danger);
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  line-height: 13px;
+  overflow-wrap: anywhere;
+}
+
+.kw-blank {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 48px 24px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.kw-blank svg {
+  width: 18px;
+  height: 18px;
+  opacity: 0.5;
+}
+
+.kw-blank-title {
+  margin: 0;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.kw-blank-text {
+  margin: 0;
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  line-height: 15px;
+}

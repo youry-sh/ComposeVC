@@ -1,0 +1,102 @@
+.aside-table {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin: 0 -4px;
+}
+.aside-tr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px 62px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+  color: var(--ink-700);
+  font-size: 11px;
+}
+.aside-tr-head {
+  padding-top: 0;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  color: var(--ink-500);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.aside-tr-row {
+  /* status text sits on its own line under the name */
+  grid-template-areas: "name every last" "status status status";
+  cursor: pointer;
+  transition: background .12s ease, color .12s ease;
+}
+.aside-tr-row:hover { background: var(--hover-bg); color: var(--ink-950); }
+.aside-td-name {
+  grid-area: name;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.aside-name-text {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.aside-td-mono {
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-500);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.aside-tr-row .aside-td-mono:nth-of-type(2) { grid-area: every; }
+.aside-tr-row .aside-td-mono:nth-of-type(3) { grid-area: last; }
+.aside-td-status {
+  grid-area: status;
+  padding-left: 14px;
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+  opacity: .8;
+}
+.aside-dot {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 0;
+  background: var(--ink-300);
+}
+.tone-run .aside-dot {
+  background: var(--ink-950);
+  animation: chat-rail-pulse 1.4s ease-in-out infinite;
+}
+.tone-run .aside-td-status { color: var(--ink-900); opacity: 1; }
+.tone-ok .aside-dot { background: var(--ok); }
+.tone-err .aside-dot { background: var(--danger); }
+.tone-err .aside-td-status { color: var(--danger); opacity: 1; }
+.tone-off .aside-dot { background: var(--ink-300); opacity: .5; }
+.tone-off .aside-name-text { opacity: .55; }
+
+/* ── Ouroboros at the bottom of the aside ─────────────────────────────────
+   Pinned to the bottom of the right column, above nothing: it is the last
+   block, so it keeps its natural height and never fights the runner table. */
+.aside-block-signal {
+  flex: 0 0 auto;
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  border-bottom: 0;
+  padding: 8px 8px 10px;
+  overflow: hidden;
+}

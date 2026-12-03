@@ -1,0 +1,35 @@
+/* --- Thinking indicator (Claude-style morph glyph + Coding / Work / Jump) --- */
+@layer components  {
+
+
+	  .proxy-popup-titlebar {
+	    height: 34px;
+	    flex-shrink: 0;
+	    display: flex;
+	    align-items: center;
+	    gap: 8px;
+	    padding: 0 6px 0 12px;
+	    user-select: none;
+	    -webkit-app-region: drag;
+	    background: var(--sidebar-tint);
+	    border-bottom: 1px solid var(--border);
+	    z-index: 50;
+	  }
+
+	  .proxy-popup-title {
+	    font-size: 12px;
+	    font-weight: 500;
+	    color: var(--text-primary);
+	    white-space: nowrap;
+	    overflow: hidden;
+	    text-overflow: ellipsis;
+	  }
+
+	  .proxy-popup-controls {
+	    display: flex;
+	    align-items: center;
+	    height: 100%;
+	    flex-shrink: 0;
+	    -webkit-app-region: no-drag;
+	  }
+}

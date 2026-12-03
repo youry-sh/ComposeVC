@@ -1,0 +1,119 @@
+.kw-switch {
+  position: relative;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 16px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--input-bg);
+  cursor: pointer;
+  transition: background-color 0.12s linear, border-color 0.12s linear;
+}
+
+.kw-switch:hover {
+  border-color: var(--ink-500);
+}
+
+.kw-switch-dot {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink-500);
+  transition: transform 0.12s linear, background-color 0.12s linear;
+}
+
+.kw-switch.is-on {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.kw-switch.is-on .kw-switch-dot {
+  background: var(--accent-fg);
+  transform: translateX(12px);
+}
+
+.kw-toggle-label {
+  color: var(--text-muted);
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ── контролы ───────────────────────────────────────────────────────────── */
+
+.kw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.12s linear, border-color 0.12s linear, color 0.12s linear;
+}
+
+.kw-btn svg {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  opacity: 0.8;
+}
+
+.kw-btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--hover-bg);
+}
+
+.kw-btn:active:not(:disabled) {
+  background: var(--active-bg);
+}
+
+.kw-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.kw-btn.is-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 500;
+}
+
+.kw-btn.is-primary:hover:not(:disabled) {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+.kw-btn.is-danger {
+  color: var(--danger);
+}
+
+.kw-btn.is-danger:hover:not(:disabled) {
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+}
+
+.kw-spin {
+  animation: kw-spin 0.9s linear infinite;
+}
+
+@keyframes kw-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

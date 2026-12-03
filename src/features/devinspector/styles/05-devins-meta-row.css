@@ -1,0 +1,117 @@
+.devins-meta-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.devins-meta-row span {
+  color: var(--ink-500);
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.devins-meta-row b {
+  color: var(--ink-800);
+  font-weight: 500;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.devins-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex-shrink: 0;
+  max-height: 46px;
+  overflow: hidden;
+}
+
+.devins-chip {
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--panel-bg);
+  color: var(--ink-700);
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  letter-spacing: 0.02em;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.devins-rail-title {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--ink-500);
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.devins-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.devins-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--panel-bg);
+  color: var(--ink-700);
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  letter-spacing: 0.02em;
+}
+
+.devins-tool svg {
+  width: 11px;
+  height: 11px;
+  color: var(--ink-600);
+}
+
+.devins-files {
+  flex: 1 1 auto;
+  min-height: 0;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--panel-bg);
+}
+
+.devins-files .chat-mono-scroll-viewport {
+  padding: 4px;
+}
+
+.devins-files-empty {
+  padding: 10px 8px;
+  color: var(--ink-500);
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  text-align: center;
+}
+
+.devins-file {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 4px 5px;
+  border-radius: 2px;
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  line-height: 1.35;
+}

@@ -1,0 +1,117 @@
+/* --- Thinking indicator (Claude-style morph glyph + Coding / Work / Jump) --- */
+@layer components  {
+
+
+  .titlebar-media-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .titlebar-media-art span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--accent);
+    opacity: 0.7;
+  }
+
+  .titlebar-media-copy {
+    min-width: 0;
+    line-height: 1.05;
+  }
+
+  .titlebar-media-title,
+  .titlebar-media-artist {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .titlebar-media-title {
+    color: var(--text-primary);
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .titlebar-media-artist {
+    margin-top: 3px;
+    color: var(--text-secondary);
+    font-size: 9px;
+  }
+
+  .titlebar-media-wave {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 16px;
+    margin-left: auto;
+    flex: 0 0 auto;
+  }
+
+  .titlebar-media-wave i {
+    display: block;
+    width: 2px;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--accent);
+    animation: titlebar-media-wave 0.9s ease-in-out infinite alternate;
+  }
+
+  .titlebar-media-wave i:nth-child(2) { height: 11px; animation-delay: -0.35s; }
+  .titlebar-media-wave i:nth-child(3) { height: 15px; animation-delay: -0.65s; }
+  .titlebar-media-wave i:nth-child(4) { height: 9px; animation-delay: -0.2s; }
+  .titlebar-media-wave i:nth-child(5) { height: 5px; animation-delay: -0.5s; }
+
+  @keyframes titlebar-media-wave {
+    from { transform: scaleY(0.45); opacity: 0.55; }
+    to { transform: scaleY(1); opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .titlebar-media-wave i { animation: none; }
+  }
+
+  .titlebar-controls {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    height: 100%;
+    flex-shrink: 0;
+    -webkit-app-region: no-drag;
+  }
+
+  .titlebar-btn {
+    width: 44px;
+    height: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    color: #727271;
+    outline: none;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease;
+  }
+
+  .titlebar-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #e9e9e8;
+  }
+
+	  .titlebar-btn-close:hover {
+	    background: rgba(239, 68, 68, 0.2);
+	    color: #fca5a5;
+	  }
+
+	  .proxy-popup-root {
+	    display: flex;
+	    flex-direction: column;
+	    width: 100%;
+	    height: 100%;
+    overflow: hidden;
+	    background: var(--bg);
+	  }
+}

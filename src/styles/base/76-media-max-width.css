@@ -1,0 +1,113 @@
+/* < 1000 — densest tier that still shows all three metrics (main window
+   minimum is 900, where this leaves ~60px of slack). */
+@media (max-width: 999px) {
+  .titlebar-root { gap: 4px; }
+  .topbar-tabs { gap: 1px; padding: 0 2px; }
+  .topbar-tab { padding: 0 6px; }
+  .topbar-wave-group { padding: 0 4px; }
+  .topbar-metrics { gap: 4px; }
+  /* The hanging tab keeps its grip + caret; only the caption goes. */
+  .titlebar-blinds-tab-label { display: none; }
+}
+
+/* < 860 — below the app's minimum width there is nothing left to trim without
+   losing a panel entry: keep the tabs, drop the readouts whole (never sliced). */
+@media (max-width: 859px) {
+  .topbar-metrics { display: none; }
+}
+
+/* ── Шторы (blinds) ─────────────────────────────────────────────────────────
+   A low tab hangs off the bottom edge of the bar (grip + caption + caret) and
+   the drawer unrolls downward from it like a roller blind. `.blinds-roll` is
+   the roller bar: it rides the leading edge of the reveal and stays behind as
+   the pull rail that rolls the blind back up. */
+.titlebar-blinds-tab {
+  position: relative;
+  z-index: 61;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-self: flex-end; /* flush with the bar's bottom border → a hanging tab */
+  align-items: center;
+  gap: 7px;
+  height: 25px;
+  margin: 0 2px -1px 0;
+  padding: 0 8px;
+  border: 1px solid color-mix(in srgb, var(--border) 92%, transparent);
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 96%, transparent), color-mix(in srgb, var(--ink-50) 96%, transparent));
+  color: var(--ink-500);
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  transition: color 0.15s ease, background 0.18s ease, border-color 0.18s ease, height 0.18s ease;
+}
+.titlebar-blinds-tab:hover {
+  color: var(--ink-950);
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
+}
+.titlebar-blinds-tab.is-open {
+  height: 28px;
+  color: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 52%, var(--border));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent-muted) 45%, var(--surface)), var(--bg));
+  box-shadow: inset 0 2px 0 var(--accent);
+}
+.titlebar-blinds-grip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.titlebar-blinds-grip i {
+  width: 2px;
+  height: 9px;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0.5;
+  transition: opacity 0.15s ease;
+}
+.titlebar-blinds-tab:hover .titlebar-blinds-grip i,
+.titlebar-blinds-tab.is-open .titlebar-blinds-grip i { opacity: 1; }
+.titlebar-blinds-tab-label {
+  font: 600 9.5px/1 var(--terminal-font);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.titlebar-blinds-caret {
+  width: 11px;
+  height: 11px;
+  opacity: 0.8;
+  transition: transform 0.32s cubic-bezier(0.22, 0.9, 0.16, 1);
+}
+.titlebar-blinds-tab.is-open .titlebar-blinds-caret { transform: rotate(180deg); }
+.titlebar-blinds-tab:focus-visible { outline: 1px solid var(--focus-ring); outline-offset: 1px; }
+
+.titlebar-blinds-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  height: min(72vh, 600px);
+  /* The rail keeps its own 12px at the bottom so the roller never covers content. */
+  padding-bottom: 12px;
+  background: var(--bg);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 20%, var(--border));
+  /* No outer shadow: clip-path would cut it off at the reveal edge, so the
+     drawer keeps a crisp hairline instead of a shadow that pops in late. */
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ink-950) 6%, transparent);
+  /* Rolled up: the whole drawer is clipped at its top edge, exactly like a
+     blind wound onto its roller. No transform, so fixed children stay put. */
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+  visibility: hidden;
+  -webkit-app-region: no-drag;
+  transition: clip-path 0.42s cubic-bezier(0.22, 0.9, 0.16, 1), visibility 0s linear 0.42s;
+}
+.titlebar-blinds-panel.is-open {
+  clip-path: inset(0 0 0 0);
+  pointer-events: auto;
+  visibility: visible;
+  transition: clip-path 0.42s cubic-bezier(0.22, 0.9, 0.16, 1), visibility 0s;
+}

@@ -1,0 +1,174 @@
+# Release — manual only. Actions → Release → Run workflow → enter a version.
+#
+#   version  "1.2.0" / "v1.2.0" → that version
+#            empty / "patch" / "minor" / "major" → bump of the latest tag
+#
+# Builds the Windows installer and the Linux AppImage, then publishes one
+# GitHub Release (tag v<version>) with latest.yml / latest-linux.yml.
+# Installed apps poll that feed and show the update right away.
+#
+# Safety:
+#   - only manual runs (workflow_dispatch) — no push / PR / fork triggers
+#   - only the repository owner can start it (checked below)
+#   - read-only token everywhere; write access only in the final publish job
+#   - one secret, COMPOSEVC_OAUTH_CLIENTS (third-party OAuth client ids for the
+#     proxy logins), only in the build step; GitHub masks it in logs
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Версия: 1.2.0 · пусто = patch · minor · major"
+        required: false
+        default: ""
+        type: string
+      notes:
+        description: "Что нового (одной строкой, можно пусто)"
+        required: false
+        default: ""
+        type: string
+      prerelease:
+        description: "Пре-релиз (только для канала beta)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Version + tests
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Resolve version
+        id: version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          VERSION="$(node scripts/release-version.mjs "$INPUT_VERSION")"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "### ComposeVC v$VERSION" >> "$GITHUB_STEP_SUMMARY"
+
+      - run: npm ci
+      - run: npx tsc --noEmit -p .
+      - run: npm test
+
+  build:
+    name: Build ${{ matrix.name }}
+    needs: prepare
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - name: Windows
+            os: windows-latest
+            flag: ""
+            files: |
+              release/*.exe
+              release/*.exe.blockmap
+              release/latest.yml
+          - name: Linux
+            os: ubuntu-latest
+            flag: "--linux"
+            files: |
+              release/*.AppImage
+              release/latest-linux.yml
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Set version
+        shell: bash
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: npm version "$VERSION" --no-git-tag-version --allow-same-version
+
+      - run: npm ci
+
+      - name: Package
+        shell: bash
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+          # Third-party OAuth client ids (JSON) — kept out of the public repo.
+          COMPOSEVC_OAUTH_CLIENTS: ${{ secrets.COMPOSEVC_OAUTH_CLIENTS }}
+        run: node scripts/package-dist.mjs ${{ matrix.flag }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: composevc-${{ matrix.name }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error
+          retention-days: 3
+
+  publish:
+    name: Publish release
+    needs: [prepare, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+
+      - name: Check feeds
+        run: |
+          ls -la out
+          test -f out/latest.yml
+          test -f out/latest-linux.yml
+          ls out/*.exe out/*.AppImage
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+          NOTES: ${{ inputs.notes }}
+          PRERELEASE: ${{ inputs.prerelease }}
+        run: |
+          {
+            echo "## ComposeVC v$VERSION"
+            echo
+            if [ -n "$NOTES" ]; then echo "$NOTES"; echo; fi
+            echo "**Windows** — \`ComposeVC-Setup-$VERSION-x64.exe\`"
+            echo "**Linux** — \`ComposeVC-$VERSION-x86_64.AppImage\` (\`chmod +x\` и запуск)"
+            echo
+            echo "Установленные копии обновятся сами: в IDE появится уведомление «Есть обновление»."
+          } > notes.md
+          FLAGS=()
+          if [ "$PRERELEASE" = "true" ]; then FLAGS+=(--prerelease); else FLAGS+=(--latest); fi
+          gh release create "v$VERSION" out/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "ComposeVC v$VERSION" \
+            --notes-file notes.md \
+            "${FLAGS[@]}"

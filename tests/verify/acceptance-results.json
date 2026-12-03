@@ -1,0 +1,195 @@
+{
+  "generatedAt": "2026-11-27T22:30:52.195Z",
+  "userDataPath": "C:\\Project\\Coding\\archide-ide\\ComposeVC-source\\.verify-userdata",
+  "results": [
+    {
+      "fixture": "python-ledger",
+      "durationMs": 98102,
+      "verdict": "errors_found",
+      "findings": 24,
+      "checks": [
+        {
+          "type": "uncaught_exception",
+          "function": "nth_smallest",
+          "label": "off-by-one / out-of-bounds",
+          "found": true
+        },
+        {
+          "type": "uncaught_exception",
+          "function": "mean",
+          "label": "null/empty input",
+          "found": true
+        },
+        {
+          "type": "float_money_arithmetic",
+          "function": "apply_interest",
+          "label": "float used for money",
+          "found": true
+        },
+        {
+          "type": "contract_violation",
+          "function": "split_bill",
+          "label": "money split does not preserve the sum",
+          "found": true
+        },
+        {
+          "type": "contract_violation",
+          "function": "transfer",
+          "label": "transfer does not preserve the total",
+          "found": true
+        },
+        {
+          "type": "idempotency_violation",
+          "function": "charge",
+          "label": "repeated operation is not idempotent",
+          "found": true
+        },
+        {
+          "type": "roundtrip_mismatch",
+          "label": "serialize/deserialize round-trip",
+          "found": true
+        },
+        {
+          "type": "symbolic_counterexample",
+          "function": "risk_score",
+          "label": "branch reachable only for a narrow value",
+          "found": true
+        },
+        {
+          "type": "redos_confirmed",
+          "function": "validate",
+          "label": "catastrophic regex",
+          "found": true
+        }
+      ],
+      "missed": [],
+      "falsePositiveFunctions": [],
+      "mechanisms": [
+        "static-analysis",
+        "static-security",
+        "type-checking",
+        "prepare",
+        "test-generation",
+        "property-based",
+        "boundary-values",
+        "metamorphic",
+        "coverage",
+        "fuzz",
+        "symbolic-execution",
+        "mutation-baseline",
+        "mutation-testing",
+        "runtime-checks",
+        "concurrency",
+        "performance-scaling"
+      ],
+      "missingMechanisms": [],
+      "integrity": true,
+      "peakMemoryMb": 169.21,
+      "report": "C:\\Project\\Coding\\archide-ide\\ComposeVC-source\\.verify-userdata\\verify-runs\\verify-20261127222802-92e8d0db\\report.json"
+    },
+    {
+      "fixture": "js-payments",
+      "durationMs": 31006,
+      "verdict": "errors_found",
+      "findings": 15,
+      "checks": [
+        {
+          "type": "float_money_arithmetic",
+          "function": "applyInterest",
+          "label": "float used for money",
+          "found": true
+        },
+        {
+          "type": "contract_violation",
+          "function": "splitBill",
+          "label": "money split does not preserve the sum",
+          "found": true
+        },
+        {
+          "type": "contract_violation",
+          "function": "transfer",
+          "label": "transfer does not preserve the total",
+          "found": true
+        },
+        {
+          "type": "idempotency_violation",
+          "function": "charge",
+          "label": "repeated operation is not idempotent",
+          "found": true
+        },
+        {
+          "type": "roundtrip_mismatch",
+          "label": "serialize/deserialize round-trip",
+          "found": true
+        },
+        {
+          "type": "redos_confirmed",
+          "function": "validate",
+          "label": "catastrophic regex",
+          "found": false
+        }
+      ],
+      "missed": [
+        {
+          "type": "redos_confirmed",
+          "function": "validate",
+          "label": "catastrophic regex",
+          "found": false
+        }
+      ],
+      "falsePositiveFunctions": [],
+      "mechanisms": [
+        "static-analysis",
+        "type-checking",
+        "prepare",
+        "test-generation",
+        "property-based",
+        "boundary-values",
+        "metamorphic",
+        "coverage",
+        "coverage-guided-fuzzing",
+        "symbolic",
+        "mutation-baseline",
+        "mutation-testing",
+        "sanitize",
+        "concurrency",
+        "performance-scaling"
+      ],
+      "missingMechanisms": [],
+      "integrity": true,
+      "peakMemoryMb": 340.45703125,
+      "report": "C:\\Project\\Coding\\archide-ide\\ComposeVC-source\\.verify-userdata\\verify-runs\\verify-20261127222940-d5776199\\report.json"
+    },
+    {
+      "fixture": "python-clean",
+      "durationMs": 41094,
+      "verdict": "no_errors_within_limits",
+      "findings": 0,
+      "checks": [],
+      "missed": [],
+      "falsePositiveFunctions": [],
+      "mechanisms": [
+        "static-analysis",
+        "static-security",
+        "type-checking",
+        "prepare",
+        "test-generation",
+        "property-based",
+        "boundary-values",
+        "metamorphic",
+        "coverage",
+        "fuzz",
+        "symbolic-execution",
+        "mutation-baseline",
+        "mutation-testing",
+        "runtime-checks",
+        "concurrency",
+        "performance-scaling"
+      ],
+      "missingMechanisms": [],
+      "integrity": true,
+      "peakMemoryMb": 82.32,
+      "report": "C:\\Project\\Coding\\archide-ide\\ComposeVC-source\\.verify-userdata\\verify-runs\\verify-20261127223011-96585caa\\report.json"
+    }
+  ]
+}

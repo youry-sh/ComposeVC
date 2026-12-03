@@ -1,0 +1,114 @@
+.chat-switcher-count {
+  grid-area: count;
+  min-width: 18px;
+  height: 16px;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--ink-600);
+}
+.chat-switcher-path {
+  grid-area: path;
+  min-width: 0;
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  line-height: 1.35;
+  color: var(--ink-500);
+  opacity: .62;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Centre stage: one panel visible, the rest hidden but alive ── */
+.chat-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+/* Hidden panes keep their layout (visibility, not display: none) so a
+   streaming panel still measures its viewport and its scroll position is
+   exactly where you left it when you switch back. */
+.chat-stage-pane {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity .13s ease;
+}
+.chat-stage-pane.is-visible {
+  position: relative;
+  inset: auto;
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 1;
+}
+.chat-stage.is-split {
+  flex-direction: row;
+}
+.chat-stage.is-split .chat-stage-pane.is-visible {
+  min-width: 0;
+  height: 100%;
+}
+/* Window turn: only the incoming row set slides, because paging is the one
+   moment the stage content really changes. Compositing only (opacity +
+   transform), so a streaming chat is never re-laid out by the animation. */
+@keyframes chat-stage-page-next {
+  from { opacity: .35; transform: translateX(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes chat-stage-page-prev {
+  from { opacity: .35; transform: translateX(-18px); }
+  to { opacity: 1; transform: none; }
+}
+.chat-stage.is-paging-next .chat-stage-pane.is-visible {
+  animation: chat-stage-page-next .18s cubic-bezier(.22, .61, .36, 1) both;
+}
+.chat-stage.is-paging-prev .chat-stage-pane.is-visible {
+  animation: chat-stage-page-prev .18s cubic-bezier(.22, .61, .36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-stage.is-paging-next .chat-stage-pane.is-visible,
+  .chat-stage.is-paging-prev .chat-stage-pane.is-visible { animation: none; }
+}
+
+/* A fixed overlay opened inside a chat pane (auto-insert, instructions, …) is
+   trapped in that pane's z-index:1 stacking context, so in split view it would
+   render BEHIND sibling chats. Raise the owning pane above everything. */
+.chat-stage-pane:has(.theme-scrim) {
+  z-index: 9999;
+}
+.chat-stage-pane.is-drop .chat-stage-frame {
+  outline: 1px solid var(--ink-400);
+  outline-offset: -1px;
+}
+.chat-stage-frame { position: relative; }
+/* The skill lever and the row-unpin X share the pane's top-right corner, on
+   top of the chat header: 32px lever + 4px gap + 24px close = 60px, plus the
+   header's own 12px gutter. The folder picker (.multi-slot-folder) is flex:1
+   and used to run underneath those controls, so the X looked glued to "select
+   folder" and stole its clicks. Reserve that gutter for the corner cluster
+   instead — a single row has no close control, so only the lever is reserved. */
+.chat-stage .chat-stage-pane.is-visible .multi-slot-header {
+  padding-right: 52px;
+}
+.chat-stage.is-split .chat-stage-pane.is-visible .multi-slot-header {
+  padding-right: 72px;
+}

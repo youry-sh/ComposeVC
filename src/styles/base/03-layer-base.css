@@ -1,0 +1,60 @@
+@layer base  {
+
+
+  /* ── Mono is the only palette ───────────────────────────────────────────
+     The old winter/graphite palettes and their overrides were removed together
+     with the theme switcher; every surface below reads the mono tokens only. */
+
+	  * {
+	    margin: 0;
+	    padding: 0;
+	    box-sizing: border-box;
+	  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  ::selection {
+    background: var(--selection);
+    color: var(--text);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    outline: none;
+  }
+
+  /* No circular focus rings on fields while typing/focused — quiet IDE chrome */
+  input:focus,
+  input:focus-visible,
+  textarea:focus,
+  textarea:focus-visible,
+  select:focus,
+  select:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+
+  /* Keyboard only: buttons keep a hairline, not a glowing ring */
+  button:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 1px solid var(--focus-ring);
+    outline-offset: 0;
+  }
+}

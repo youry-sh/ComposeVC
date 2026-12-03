@@ -1,0 +1,68 @@
+/* ─── Ephemeral live think (never persisted) ─── */
+@layer components {
+  .think-live {
+    max-width: min(100%, 42rem);
+    margin: 0 0 10px;
+    padding: 9px 11px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--ink-300);
+    background: var(--ink-100);
+    animation: think-live-in 0.22s ease-out;
+  }
+
+  .think-live-head {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .think-live-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--ink-700);
+    box-shadow: 0 0 0 1px var(--ink-400);
+    animation: think-live-pulse 1.6s ease-in-out infinite;
+  }
+
+  .think-live-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-600);
+    font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  }
+
+  .think-live-body {
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--ink-700);
+    max-height: 11rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink-400) transparent;
+  }
+
+  @keyframes think-live-in {
+    from {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes think-live-pulse {
+    0%,
+    100% {
+      opacity: 0.45;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+}

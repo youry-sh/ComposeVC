@@ -1,0 +1,106 @@
+@media (prefers-reduced-motion: reduce) {
+  .memory-dig-bar, .memory-dig-bar.is-running .memory-dig-mark { animation: none; }
+  .memory-dig-rail > span { transition: none; }
+}
+
+/* End-of-answer footer: one spec sheet — the turn time in the header, then
+   hairline rows with the label in a fixed gutter and the value right-aligned.
+   Changed files are the first row, so the whole turn reads as one record. */
+.turn-footer {
+  display: flex;
+  flex-direction: column;
+  margin-top: 12px;
+  font-family: var(--terminal-font);
+  font-size: 10.5px;
+  color: var(--ink-600);
+}
+/* Flatten the stats card so hero / rows / foot join the footer column. */
+.turn-stats { display: contents; }
+.turn-stats-hero {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  order: -3;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-strong);
+}
+.turn-stats-big { font-size: 16px; font-weight: 700; letter-spacing: -.01em; color: var(--ink-950); font-variant-numeric: tabular-nums; }
+.turn-stats-speed { font-size: 10px; font-weight: 500; color: var(--ink-500); font-variant-numeric: tabular-nums; }
+.turn-stats-speed small { margin-left: 3px; font-size: 9.5px; font-weight: 400; color: var(--ink-500); }
+.turn-footer .changed-files-summary {
+  order: -2;
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 10px;
+  margin: 0;
+  padding: 4px 0;
+  border-top: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+}
+.turn-footer .changed-files-title {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 500 8.5px/1.6 var(--terminal-font);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+/* The file row carries the totals; the title badges would say it twice. */
+.turn-footer .changed-files-title .changed-files-add,
+.turn-footer .changed-files-title .changed-files-del { display: none; }
+.turn-footer .changed-files-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+}
+.turn-footer .changed-file-row { display: flex; justify-content: flex-end; align-items: baseline; gap: 8px; min-width: 0; }
+.turn-footer .changed-file-path {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-900);
+}
+.turn-footer .changed-files-add { color: var(--graph-green); }
+.turn-footer .changed-files-del { color: var(--danger); }
+.turn-stats-grid {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  column-gap: 0;
+  row-gap: 0;
+  margin: 0;
+}
+.turn-stats-grid dt,
+.turn-stats-grid dd { padding: 4px 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent); }
+.turn-stats-grid dt {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 8.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+.turn-stats-grid dd { margin: 0; text-align: right; color: var(--ink-900); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.turn-stats-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 5px;
+  font-size: 9.5px;
+  color: var(--ink-500);
+}
+.turn-stats-model { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Narrow chat panels: tighten the label gutter so values keep their room. */
+.turn-footer { container-type: inline-size; }
+@container (max-width: 560px) {
+  .turn-footer .changed-files-summary,
+  .turn-stats-grid { grid-template-columns: 70px minmax(0, 1fr); }
+}

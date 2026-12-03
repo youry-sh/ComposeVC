@@ -1,0 +1,107 @@
+/* Compact, high-density terminal controls while retaining the existing
+   component class hooks and interaction states. */
+.terminal-chat-wall .chat-composer-shell {
+  border-radius: 3px;
+  border-color: var(--terminal-dim-line);
+  background: color-mix(in srgb, var(--input-bg) 94%, transparent);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.terminal-chat-wall .chat-composer-shell:focus-within {
+  border-color: var(--terminal-line);
+  box-shadow: inset 2px 0 0 var(--accent), 0 0 0 1px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+/* Composer is intentionally short: overflow becomes its own textarea scroll,
+   never pushes the conversation out of the terminal cell. */
+.terminal-chat-wall .chat-composer-shell { flex: 0 0 auto; }
+.terminal-chat-wall .chat-composer-shell textarea {
+  min-height: 28px !important;
+  max-height: 52px !important;
+  text-align: center;
+}
+.terminal-chat-wall .chat-composer-shell textarea::placeholder { text-align: center; }
+.terminal-chat-wall .chat-composer-actions { min-height: 27px; padding: 0 6px 5px; }
+.terminal-chat-wall .chat-chip-row { align-items: center; }
+
+/* Six simultaneous terminals: keep the compositor cheap while typing. */
+.terminal-chat-wall .chat-empty-stars,
+.terminal-chat-wall .thinking-glyph,
+.terminal-chat-wall .tool-logo-spin,
+.terminal-chat-wall .thinking-label,
+.terminal-chat-wall .context-ring-spin {
+  animation: none !important;
+  filter: none !important;
+}
+.terminal-chat-wall .chat-empty-stars { display: none; }
+.terminal-chat-wall .chat-center-logo-btn:hover .chat-center-logo {
+  filter: none;
+  transform: none;
+}
+.terminal-chat-wall .chat-composer-shell,
+.terminal-chat-wall .chat-chip,
+.terminal-chat-wall .chat-header-icon,
+.terminal-chat-wall .model-picker-menu {
+  transition: none;
+}
+.terminal-chat-wall .chat-chip,
+.terminal-chat-wall .chat-send-fab,
+.terminal-chat-wall .model-picker-item,
+.terminal-chat-wall .model-picker-search-clear {
+  border-radius: 2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.terminal-chat-wall .chat-chip {
+  height: 23px;
+  padding: 0 8px;
+  border-color: var(--terminal-dim-line);
+  background: var(--surface-2);
+  font-size: 9px;
+  letter-spacing: .015em;
+}
+.terminal-chat-wall .chat-chip:hover:not(:disabled),
+.terminal-chat-wall .chat-chip.is-open {
+  border-color: var(--terminal-line);
+  box-shadow: none;
+  transform: none;
+}
+.terminal-chat-wall .chat-send-fab {
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  gap: 0;
+  border: 1px solid var(--btn-primary-border);
+}
+.terminal-chat-wall .model-picker { max-width: none; }
+.terminal-chat-wall .model-picker-menu {
+  z-index: 100;
+  min-width: 220px;
+  border-radius: 3px;
+  border-color: var(--terminal-line);
+  background: var(--panel-bg);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .55);
+}
+.terminal-chat-wall .model-picker-search,
+.terminal-chat-wall .model-picker-group-head {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.terminal-chat-wall .model-picker-item { padding: 7px 8px; }
+.terminal-chat-wall .model-picker-item.is-active {
+  border-color: var(--terminal-line);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.terminal-chat-wall .chat-empty-title,
+.terminal-chat-wall .chat-empty-sub,
+.terminal-chat-wall .chat-empty {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.terminal-chat-wall .chat-empty-title { font-size: 11px; }
+.terminal-chat-wall .chat-empty-sub { font-size: 10px; }
+
+/* A 3 × 2 terminal wall must never turn into a page that scrolls vertically.
+   Instead each terminal switches to a denser scale as the available viewport
+   gets smaller. The slot itself keeps its full dimensions, so flex/scroll
+   areas and every chat action remain available. */
+.terminal-chat-wall {
+  overflow: hidden;
+  overscroll-behavior: none;
+}

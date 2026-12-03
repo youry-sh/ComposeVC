@@ -1,0 +1,112 @@
+body.is-resizing-ns { cursor: ns-resize; user-select: none; }
+.aside-web.is-resizing .aside-web-view { pointer-events: none; }
+
+.aside-web-head {
+  flex: 0 0 auto;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 5px 0 11px;
+}
+/* Folded away: a single thin strip, nothing else takes room in the rail. */
+.aside-web:not(.is-open) .aside-web-head { height: 22px; }
+.aside-web:not(.is-open) { opacity: .78; }
+.aside-web:not(.is-open):hover { opacity: 1; }
+
+/* The whole strip is the fold control. */
+.aside-web-toggle {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.aside-web-chevron {
+  flex: none;
+  font-size: 8px;
+  line-height: 1;
+  color: var(--ink-500);
+}
+.aside-web-toggle .aside-title { flex: none; }
+.aside-web-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  color: var(--ink-500);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Folded with a page still loaded — it is running, not gone. */
+.aside-web-live {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  background: var(--ink-950);
+  animation: chat-rail-pulse 1.8s ease-in-out infinite;
+}
+.aside-web-acts {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Address row */
+.aside-web-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 6px 6px 10px;
+}
+.aside-web-btn,
+.aside-web-go {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-500);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .12s ease, color .12s ease, border-color .12s ease;
+}
+.aside-web-btn:hover:not(:disabled),
+.aside-web-go:hover {
+  background: var(--hover-bg);
+  border-color: var(--border);
+  color: var(--ink-950);
+}
+.aside-web-btn:disabled { opacity: .3; cursor: default; }
+.aside-web-go { border-color: var(--border); }
+.aside-web-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 20px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface-2);
+  color: var(--ink-900);
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  line-height: 1;
+  outline: none;
+}
+.aside-web-input:focus { border-color: var(--border-strong); }
+.aside-web-input::placeholder { color: var(--ink-500); opacity: .7; }

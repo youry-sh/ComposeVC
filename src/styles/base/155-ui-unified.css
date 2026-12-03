@@ -1,0 +1,125 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Unified UI layer (2026-12-02) — one look across every workspace:
+   Coding, Studio, Proxy, Profile, Cli-fast, Hub. Loaded last.
+   Only shared basics: headers, scrollbars, focus, selection, fields.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Selection + placeholders */
+::selection {
+  background: rgba(255, 255, 255, 0.14);
+  color: inherit;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #6e6d68;
+  opacity: 1;
+}
+
+/* Thin, quiet scrollbars everywhere */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.18);
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Focus: one soft neutral ring, no colored glows */
+:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.22);
+  outline-offset: 1px;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  box-shadow: none;
+}
+
+/* Workspace title bars (Studio / Proxy / Profile): same height, color and
+   hairline as the Coding title bar. */
+header[class*="h-[42px]"] {
+  height: 44px !important;
+  background: #121211 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Native selects and plain fields that have no component styling */
+select {
+  color-scheme: dark;
+}
+select option {
+  background: #1c1c1b;
+  color: #d8d7d2;
+}
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  accent-color: #d8d7d2;
+}
+
+/* Cli-fast rail: the shared Hub button centred in the 42px rail slot */
+.cf-rail .cf-hub-back {
+  align-self: center;
+  margin: 5px 0;
+}
+
+/* ── Shape: no puffy corners anywhere. Modals 8px,
+cards/panels 6px. ── */
+.vc-modal,
+.chat-history-modal,
+.pm-shell,
+.chat-switcher,
+.mcp-market,
+.prompt-copy-modal,
+.skills-modal,
+.ui-modal,
+.proxy-modal,
+.settings-modal,
+.providers-modal,
+.chat-image-lightbox-inner,
+.mini-agent-modal,
+.cf-modal,
+.cf-cfg-modal,
+.mcp-connector-pop {
+  border-radius: 8px !important;
+}
+.proxy-soft-card, .proxy-kpi, .proxy-panel, .proxy-oauth-card, .proxy-provider-icon,
+.usage-kpi, .agent-prompt-card, .ph-panel, .ph-banner-card,
+.chat-mini-flanks .mini-agent-card {
+  border-radius: 6px !important;
+}
+
+/* ── 60 fps: no live backdrop blur. Scrims become a plain dark veil; floating
+   glass pills/HUDs over animated canvases get a solid surface instead. ── */
+.theme-scrim,
+.chat-switcher-scrim,
+.prompt-copy-scrim,
+.mini-agent-scrim,
+.cf-modal-backdrop,
+.chat-image-lightbox {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-color: rgba(10, 10, 9, 0.74) !important;
+}
+.pxu-hud {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-color: rgba(26, 26, 25, 0.94) !important;
+}

@@ -1,0 +1,109 @@
+@layer components  {
+
+  .chat-note {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    max-width: 100%;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink-600);
+    font-family: var(--terminal-font);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+    transition: color 0.12s ease;
+  }
+  .chat-note:hover {
+    color: var(--ink-800);
+  }
+  .chat-note.is-tinted:hover {
+    filter: brightness(1.14);
+  }
+  .chat-note-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.85;
+  }
+  .chat-note-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    letter-spacing: 0;
+  }
+  .chat-note-pen {
+    flex-shrink: 0;
+    opacity: 0.7;
+  }
+  .chat-note-clear {
+    width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink-600);
+    opacity: 0;
+    cursor: pointer;
+    transition: opacity 0.12s ease, color 0.12s ease;
+  }
+  .chat-note-row:hover .chat-note-clear,
+  .chat-note-row:focus-within .chat-note-clear {
+    opacity: 0.8;
+  }
+  .chat-note-clear svg {
+    width: 12px;
+    height: 12px;
+  }
+  .chat-note-clear:hover {
+    opacity: 1;
+    color: var(--ink-950);
+  }
+  .chat-note-input {
+    width: 100%;
+    min-width: 0;
+    height: 22px;
+    padding: 0 1px;
+    border: 0;
+    border-bottom: 1px solid var(--border-strong);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink-950);
+    font-family: var(--terminal-font);
+    font-size: 13px;
+    line-height: 1.2;
+    outline: none;
+    caret-color: var(--accent);
+  }
+  .chat-note-input::placeholder {
+    color: var(--ink-500);
+    opacity: 0.8;
+  }
+
+  .chat-history-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    background: var(--scrim);
+  }
+}

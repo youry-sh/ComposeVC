@@ -1,0 +1,115 @@
+.devins-file:hover {
+  background: var(--hover-bg);
+}
+
+.devins-file-path {
+  color: var(--ink-700);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.devins-file-line {
+  color: var(--ink-500);
+}
+
+.devins-file-preview {
+  flex-basis: 100%;
+  color: var(--ink-500);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- thread */
+
+.devins-main {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.devins-thread {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.devins-thread .chat-mono-scroll-viewport {
+  padding: 14px 16px 8px;
+}
+
+.devins-thread .chat-mono-scroll-rail {
+  right: 2px;
+}
+
+.devins-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 520px;
+  padding: 18px 4px;
+}
+
+.devins-empty-title {
+  color: var(--ink-950);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.devins-empty-hint {
+  color: var(--ink-600);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.devins-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.devins-suggestion {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface-2);
+  color: var(--ink-700);
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.devins-suggestion:hover {
+  background: var(--hover-bg);
+  border-color: var(--border-strong);
+  color: var(--ink-950);
+}
+
+.devins-turn {
+  display: flex;
+  margin-bottom: 10px;
+}
+
+.devins-turn.is-user {
+  justify-content: flex-end;
+}
+
+.devins-bubble {
+  max-width: 88%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.devins-bubble.is-user {
+  background: var(--input-bg);
+  color: var(--ink-900);
+  border-color: var(--border-strong);
+}

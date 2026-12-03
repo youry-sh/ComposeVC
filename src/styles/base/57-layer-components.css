@@ -1,0 +1,117 @@
+/* ─── Flat console tool stream (no cards / indicators) ─── */
+@layer components  {
+
+
+  .todo-console-title {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-800);
+    letter-spacing: -0.01em;
+  }
+
+  .todo-console-meta {
+    min-width: 0;
+    flex: 1 1 auto;
+    font-size: 10.5px;
+    color: var(--ink-500);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .todo-console-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    max-height: 11rem;
+    overflow: auto;
+    scrollbar-width: none;
+    padding: 0 0 0 1.35em;
+    min-width: 0;
+  }
+
+  .todo-console-list::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  .todo-console-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+    line-height: 1.45;
+    padding: 1px 0;
+  }
+
+  .todo-console-mark {
+    flex-shrink: 0;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--ink-500);
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+  }
+
+  .todo-console-row.is-running .todo-console-mark {
+    color: var(--ink-700);
+  }
+
+  .todo-console-row.is-done .todo-console-mark {
+    color: var(--ink-400);
+  }
+
+  .todo-console-text {
+    min-width: 0;
+    flex: 1 1 auto;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--ink-700);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .todo-console-row.is-running .todo-console-text {
+    color: var(--ink-900);
+  }
+
+  .todo-console-row.is-pending .todo-console-text {
+    color: var(--ink-700);
+  }
+
+  .todo-console-row.is-done .todo-console-text {
+    color: var(--ink-500);
+    text-decoration: line-through;
+    text-decoration-color: rgba(128, 128, 127, 0.45);
+  }
+
+  .todo-console-pin {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-500);
+    user-select: none;
+  }
+
+  .todo-console-row.is-pinned .todo-console-text {
+    color: var(--ink-800);
+  }
+
+  /* Chat panel left-edge resize */
+  .chat-resize-handle {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    margin-left: -2px;
+    z-index: 30;
+    cursor: col-resize;
+    touch-action: none;
+    background: transparent;
+    transition: background 0.12s ease;
+  }
+}

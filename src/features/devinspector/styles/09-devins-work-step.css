@@ -1,0 +1,118 @@
+.devins-work-step.is-error .devins-work-step-ico,
+.devins-work-step.is-error .devins-work-step-state {
+  color: var(--danger);
+}
+
+.devins-work-step.is-error .devins-work-step-path {
+  color: var(--danger);
+  opacity: 0.8;
+}
+
+/* Тонкая бегущая полоска: видно, что процесс живой. */
+.devins-work-bar {
+  position: relative;
+  height: 1px;
+  overflow: hidden;
+  background: var(--border);
+}
+
+.devins-work-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, var(--ink-600), transparent);
+  animation: devins-work-sweep 1.4s ease-in-out infinite;
+}
+
+@keyframes devins-work-sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(320%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .devins-work-bar::after { animation: none; opacity: 0.4; }
+}
+
+.devins-working-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.devins-working-dots i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ink-700);
+  animation: devins-dot 0.9s ease-in-out infinite;
+}
+
+.devins-working-dots i:nth-child(2) { animation-delay: 0.14s; }
+.devins-working-dots i:nth-child(3) { animation-delay: 0.28s; }
+
+@keyframes devins-dot {
+  0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-2px); }
+}
+
+/* -------------------------------------------------------------- composer */
+
+.devins-composer {
+  flex-shrink: 0;
+  padding: 8px 12px 10px;
+  border-top: 1px solid var(--border);
+  background: var(--panel-header-bg);
+}
+
+.devins-input {
+  width: 100%;
+  min-height: 46px;
+  max-height: 140px;
+  resize: none;
+  padding: 7px 9px;
+  border: 1px solid var(--input-border);
+  border-radius: 2px;
+  outline: none;
+  background: var(--input-bg);
+  color: var(--input-fg);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.45;
+  caret-color: var(--accent);
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.devins-input::placeholder {
+  color: var(--ink-500);
+}
+
+.devins-input:focus {
+  border-color: var(--focus-border);
+  box-shadow: 0 0 0 1px var(--focus-ring);
+}
+
+.devins-composer-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+  min-width: 0;
+}
+
+.devins-model {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.devins-model .model-picker {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.devins-model .model-picker-menu {
+  bottom: calc(100% + 6px);
+}

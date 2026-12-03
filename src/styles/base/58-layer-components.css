@@ -1,0 +1,120 @@
+/* ─── Flat console tool stream (no cards / indicators) ─── */
+@layer components  {
+
+
+  .chat-resize-handle::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    transform: translateX(-50%);
+    background: transparent;
+    transition: background 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .chat-resize-handle:hover::after,
+  .chat-resize-handle.is-dragging::after {
+    background: rgba(255, 255, 255, 0.22);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.12);
+  }
+
+  .chat-resize-handle:hover,
+  .chat-resize-handle.is-dragging {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  /* Message queue — mono, minimal */
+  .chat-queue {
+    font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+    min-width: 0;
+  }
+
+  .chat-queue-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    margin-bottom: 4px;
+  }
+
+  .chat-queue-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-900);
+    letter-spacing: -0.02em;
+  }
+
+  .chat-queue-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.1rem;
+    height: 1.1rem;
+    padding: 0 4px;
+    border-radius: 999px;
+    font-size: 9.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-950);
+    background: var(--ink-200);
+    border: 1px solid var(--ink-300);
+  }
+
+  .chat-queue-hint {
+    font-size: 10px;
+    color: var(--ink-500);
+  }
+
+  .chat-queue-clear {
+    margin-left: auto;
+    border: 0;
+    background: none;
+    outline: none;
+    cursor: pointer;
+    font: inherit;
+    font-size: 10px;
+    color: var(--ink-500);
+    padding: 0;
+  }
+
+  .chat-queue-clear:hover {
+    color: var(--ink-800);
+  }
+
+  .chat-queue-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .chat-queue-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 2px 0;
+  }
+
+  .chat-queue-index {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-500);
+  }
+
+  .chat-queue-text {
+    min-width: 0;
+    flex: 1;
+    font-size: 11px;
+    color: var(--ink-700);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

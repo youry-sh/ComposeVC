@@ -1,0 +1,118 @@
+.mini-agent-action.is-danger {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 35%, var(--border));
+  background: transparent;
+}
+
+.mini-agent-action.is-danger.is-armed {
+  color: #dcdcdb;
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.mini-agent-action:disabled {
+  opacity: .36;
+  cursor: default;
+}
+
+.mini-agent-reports-layout {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+}
+
+.mini-agent-report-list {
+  min-height: 0;
+  border-right: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface-2) 52%, transparent);
+}
+
+.mini-agent-report-list-scroll {
+  height: 100%;
+}
+
+.mini-agent-report-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 9px;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  background: transparent;
+  color: var(--text-soft);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mini-agent-report-item:hover {
+  background: var(--hover-bg);
+}
+
+.mini-agent-report-item.is-active {
+  background: var(--active-bg);
+}
+
+.mini-agent-report-status {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--text-dim);
+}
+
+.mini-agent-report-item.is-done .mini-agent-report-status {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 35%, transparent);
+}
+
+.mini-agent-report-item.is-error .mini-agent-report-status {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 38%, transparent);
+}
+
+.mini-agent-report-item.is-stopped .mini-agent-report-status {
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 35%, transparent);
+}
+
+.mini-agent-report-item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mini-agent-report-item-time {
+  font-family: var(--terminal-font);
+  font-size: 10.5px;
+  color: var(--text);
+}
+
+.mini-agent-report-item-meta {
+  font-family: var(--terminal-font);
+  font-size: 9px;
+  color: var(--text-dim);
+}
+
+.mini-agent-report-detail {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.mini-agent-report-meta {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+}

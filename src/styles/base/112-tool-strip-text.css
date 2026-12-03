@@ -1,0 +1,119 @@
+.tool-strip-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink-700);
+  animation: none;
+}
+/* The highlight travels across the glyphs of this same node: the gradient
+   carries the base colour everywhere and a brighter band in the middle, so no
+   second copy of the text is needed to paint it. */
+.tool-strip-text.is-shining {
+  color: var(--ink-700);
+  -webkit-text-fill-color: currentColor;
+  background: none;
+  animation: none;
+}
+.tool-strip-count {
+  flex: none;
+  min-width: 20px;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink-800);
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-strip-spin.is-running,
+  .tool-strip-text.is-shining {
+    animation: none;
+  }
+  .tool-strip-text.is-shining {
+    color: var(--ink-700);
+    -webkit-text-fill-color: var(--ink-700);
+  }
+}
+
+/* ══ Sub-agent bar (above the composer) ════════════════════════════════════
+   One quiet line while sub-agents run — spinner, label, progress count.
+   The full per-agent detail stays folded in the live tool strip. */
+.subagent-bar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 8px;
+  padding: 7px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  animation: thinking-label-swap .25s ease-out;
+}
+.subagent-bar-spin {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--ink-300);
+  border-top-color: var(--ink-950);
+  animation: subagent-spin .7s linear infinite;
+}
+@keyframes subagent-spin {
+  to { transform: rotate(360deg); }
+}
+.subagent-bar-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--terminal-font);
+  font-size: 12px;
+  letter-spacing: .02em;
+  color: var(--ink-800);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.subagent-bar-count {
+  flex: none;
+  padding: 1px 8px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+  font-family: var(--terminal-font);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-600);
+}
+@media (prefers-reduced-motion: reduce) {
+  .subagent-bar-spin { animation: none; }
+}
+
+/* ══ Skill scout bar (above the composer) ═══════════════════════════════════
+   The visible half of the «Скиллы» lever: one quiet row while the background
+   scout reads the whole library chunk by chunk, then the ordered list it
+   handed to the agent. Same terminal language as the sub-agent bar. */
+.skill-scout-bar {
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  overflow: hidden;
+  animation: thinking-label-swap .25s ease-out;
+}
+.skill-scout-bar.is-done { border-color: color-mix(in srgb, var(--accent) 26%, var(--border)); }
+.skill-scout-bar.is-error { border-color: color-mix(in srgb, var(--status-err, #f87171) 32%, var(--border)); }
+.skill-scout-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 7px 8px 7px 11px;
+}

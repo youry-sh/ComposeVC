@@ -1,0 +1,112 @@
+.devins-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 8px;
+  flex-shrink: 0;
+  border: 1px solid var(--btn-secondary-border);
+  border-radius: 2px;
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-fg);
+  font-family: var(--terminal-font);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.devins-mini-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+.devins-mini-btn:hover,
+.devins-mini-btn.is-open {
+  background: var(--btn-secondary-hover);
+  border-color: var(--btn-secondary-border-hover);
+  color: var(--btn-secondary-fg-hover);
+}
+
+.devins-count {
+  min-width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+  border-radius: 2px;
+  background: var(--accent-muted);
+  color: var(--ink-900);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+
+.devins-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border: 1px solid var(--btn-primary-border);
+  border-radius: 2px;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  cursor: pointer;
+  transition: background 0.12s ease, opacity 0.12s ease;
+}
+
+.devins-send svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2.2;
+}
+
+.devins-send:hover:not(:disabled) {
+  background: var(--btn-primary-hover);
+}
+
+.devins-send:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.devins-send.is-stop {
+  background: var(--btn-secondary-bg);
+  border-color: var(--btn-secondary-border);
+  color: var(--btn-secondary-fg);
+}
+
+.devins-send.is-stop:hover {
+  background: var(--btn-secondary-hover);
+  color: var(--btn-secondary-fg-hover);
+}
+
+/* ---------------------------------------------------------- skills popover */
+
+.devins-skills-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.devins-skills-pop {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 60;
+  width: 292px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background: var(--panel-bg);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  animation: devins-pop-in 0.12s ease-out;
+}
+
+@keyframes devins-pop-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}

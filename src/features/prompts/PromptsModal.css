@@ -1,0 +1,560 @@
+/* ── Prompts overlay window (quickbar → Prompts) ─────────────────────────────
+   Same chrome as the other ComposeVC modals: hairline frame, one scroll owner
+   per pane (ChatMonoScroll), dense 26–34px controls, terminal-font метаданные.
+   Kept next to the component so the global stylesheet stays untouched. */
+
+.pm-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* The modal stays mounted after the first open (an unsaved draft survives a
+   quick close/reopen), so hiding must beat the flex layout above. */
+.pm-scrim[hidden] {
+  display: none !important;
+}
+
+.pm-shell {
+  display: flex;
+  flex-direction: column;
+  width: min(1180px, 96vw);
+  height: min(840px, 92vh);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--bg);
+  color: var(--ink-800);
+  box-shadow: var(--shadow-modal);
+}
+
+/* ── Header ───────────────────────────────────────────────────────────────── */
+.pm-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 44px;
+  padding: 0 12px 0 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-header-bg);
+}
+.pm-head-main {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+.pm-head-icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--accent);
+}
+.pm-head-title {
+  flex: none;
+  font: 600 13px/1 var(--terminal-font);
+  letter-spacing: -0.01em;
+  color: var(--ink-950);
+}
+.pm-head-hint {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 400 10px/1 var(--terminal-font);
+  color: var(--ink-500);
+}
+.pm-head-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+.pm-kbd {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 5px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--ink-500);
+  font: 500 9px/1 var(--terminal-font);
+  letter-spacing: 0.06em;
+}
+
+/* ── Two-pane body ────────────────────────────────────────────────────────── */
+.pm-body {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Left: searchable library */
+.pm-side {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-right: 1px solid var(--border);
+  background: color-mix(in srgb, var(--sidebar-tint) 80%, var(--bg));
+}
+.pm-side-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 10px 8px;
+  border-bottom: 1px solid var(--border);
+}
+.pm-side-title {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 6px;
+}
+.pm-kicker {
+  font: 500 9px/1.2 var(--terminal-font);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+.pm-count {
+  padding: 2px 5px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--ink-600);
+  font: 600 9px/1 var(--terminal-font);
+  letter-spacing: 0.04em;
+}
+.pm-new {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--ink-700);
+  font: 500 11px/1 var(--terminal-font);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+.pm-new:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-3);
+  color: var(--ink-950);
+}
+
+.pm-search {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  margin: 9px 10px 7px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--input-bg);
+  color: var(--ink-400);
+  transition: border-color 0.15s ease;
+}
+.pm-search:focus-within {
+  border-color: var(--focus-border, var(--border-strong));
+}
+.pm-search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink-800);
+  font: 400 12px/1 var(--terminal-font);
+}
+.pm-search input::placeholder {
+  color: var(--ink-400);
+}
+.pm-search button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  color: var(--ink-400);
+}
+.pm-search button:hover {
+  color: var(--ink-800);
+}
+
+/* Переключатель сортировки — тот же сегментный контрол, что в остальных панелях */
+.pm-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex: none;
+  margin: 0 10px 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface-2);
+}
+.pm-seg-btn {
+  height: 24px;
+  padding: 0 4px;
+  border: 0;
+  border-right: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  font: 500 10px/1 var(--terminal-font);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.pm-seg-btn:last-child {
+  border-right: 0;
+}
+.pm-seg-btn:hover {
+  background: var(--hover-bg);
+  color: var(--ink-900);
+}
+.pm-seg-btn.is-on {
+  background: var(--surface-3);
+  color: var(--ink-950);
+  box-shadow: inset 0 -1px 0 var(--ink-600);
+}
+
+.pm-list-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.pm-list {
+  padding: 2px 6px 10px;
+}
+.pm-list-empty {
+  padding: 20px 12px;
+  text-align: center;
+  color: var(--ink-500);
+  font: 400 11px/1.5 var(--terminal-font);
+}
+.pm-item {
+  position: relative;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 3px;
+  padding: 8px 9px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  text-align: left;
+  color: var(--ink-700);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+.pm-item:hover {
+  background: var(--hover-bg);
+}
+.pm-item.is-active {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--ink-900);
+}
+.pm-item.is-active::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--accent);
+}
+.pm-item-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 600 12px/1.35 var(--terminal-font);
+}
+.pm-item.is-active .pm-item-title {
+  color: var(--ink-950);
+}
+.pm-item-preview {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--ink-500);
+  font: 400 10.5px/1.45 var(--terminal-font);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pm-item-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+  color: var(--ink-400);
+  font: 400 9px/1 var(--terminal-font);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.pm-item-meta > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Right: editor */
+.pm-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg);
+}
+.pm-main-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 46px;
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.pm-main-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+.pm-doc {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-600);
+  font: 400 11px/1 var(--terminal-font);
+}
+.pm-doc svg {
+  flex: none;
+  color: var(--ink-400);
+}
+.pm-doc-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-800);
+}
+.pm-dirty {
+  flex: none;
+  font-style: normal;
+  color: var(--accent-soft);
+}
+.pm-main-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.pm-editor {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+.pm-form {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  overflow: hidden;
+}
+.pm-field {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+.pm-field > span {
+  flex: none;
+  font: 500 9px/1.2 var(--terminal-font);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+/* The title row keeps its height — the growing prompt text never squeezes it. */
+.pm-field input {
+  flex: none;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 2px;
+  font: 500 13px/1 var(--terminal-font);
+  outline: none;
+}
+.pm-field--grow {
+  flex: 1 1 0;
+  overflow: hidden;
+}
+/* Prompt text auto-grows with its content; the ChatMonoScroll wrapper owns the
+   visible scrollbar instead of the field's native one. */
+.pm-text-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+}
+.pm-text-scroll textarea {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 100%;
+  flex: none;
+  resize: none;
+  overflow: hidden;
+  padding: 10px;
+  border-radius: 2px;
+  font: 400 13px/1.6 var(--terminal-font);
+  outline: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pm-state {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  color: var(--ink-500);
+}
+.pm-state svg {
+  color: var(--ink-300);
+}
+.pm-state p {
+  max-width: 460px;
+  font: 500 13px/1.5 var(--terminal-font);
+  color: var(--ink-700);
+}
+.pm-state span {
+  max-width: 460px;
+  font: 400 11px/1.5 var(--terminal-font);
+  color: var(--ink-500);
+}
+.pm-state.is-error svg {
+  color: var(--danger);
+}
+
+/* Inline confirmation — never a native window.confirm inside the modal */
+.pm-confirm {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--accent-muted) 45%, transparent);
+}
+.pm-confirm-text {
+  min-width: 0;
+  font: 400 11px/1.35 var(--terminal-font);
+  color: var(--ink-800);
+}
+.pm-confirm-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+.pm-confirm .is-danger {
+  color: var(--danger) !important;
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--border)) !important;
+}
+.pm-confirm .is-danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger) 14%, transparent) !important;
+}
+
+.pm-foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-top: 1px solid var(--border);
+  background: var(--panel-header-bg);
+}
+.pm-foot-status {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-500);
+  font: 400 11px/1 var(--terminal-font);
+}
+.pm-saved {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent-soft);
+}
+.pm-save-error {
+  color: var(--danger);
+  overflow-wrap: anywhere;
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .pm-scrim {
+    padding: 0;
+  }
+  .pm-shell {
+    width: 100vw;
+    height: 100vh;
+    border: 0;
+  }
+  .pm-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 42%) minmax(0, 1fr);
+  }
+  .pm-side {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+}
+@media (max-width: 640px) {
+  .pm-head-hint,
+  .pm-kbd {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pm-new,
+  .pm-item,
+  .pm-seg-btn {
+    transition: none;
+  }
+}

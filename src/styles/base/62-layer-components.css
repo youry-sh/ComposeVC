@@ -1,0 +1,112 @@
+/* ─── Flat console tool stream (no cards / indicators) ─── */
+@layer components  {
+
+
+  .chat-center-logo-btn:hover .chat-center-logo {
+    opacity: 1;
+    transform: scale(1);
+    filter: drop-shadow(0 0 22px rgba(137, 137, 136, 0.28)) brightness(1.1);
+  }
+
+  /* ── AI answer markdown — fully theme-driven ── */
+  .md-ai {
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.65;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .md-ai .md-p {
+    margin: 0;
+    color: var(--text);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .md-ai .md-h1 {
+    margin: 0.15em 0 0;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .md-ai .md-h2 {
+    margin: 0.1em 0 0;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .md-ai .md-h3 {
+    margin: 0.08em 0 0;
+    font-size: 13px;
+    font-weight: 550;
+    color: var(--text);
+  }
+
+  .md-ai .md-h4 {
+    margin: 0.06em 0 0;
+    font-size: 13px;
+    font-weight: 550;
+    color: var(--text);
+  }
+
+  .md-ai .md-strong {
+    font-weight: 550;
+    color: inherit;
+  }
+
+  .md-ai .md-em {
+    font-style: italic;
+    color: var(--text-dim);
+  }
+
+  .md-ai .md-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+    min-width: 0;
+  }
+
+  .md-ai .md-num-row,
+  .md-ai .md-li-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .md-ai .md-num {
+    flex-shrink: 0;
+    margin-top: 0.15em;
+    font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+    min-width: 1.35em;
+    text-align: right;
+  }
+
+  .md-ai .md-bullet {
+    flex-shrink: 0;
+    width: 4px;
+    height: 4px;
+    margin-top: 0.65em;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+
+  .md-ai .md-li-body,
+  .md-ai .md-num-body {
+    min-width: 0;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+}

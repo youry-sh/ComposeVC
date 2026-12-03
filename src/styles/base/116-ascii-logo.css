@@ -1,0 +1,113 @@
+/* ══ COMPOSEVC ASCII banner ════════════════════════════════════════════════
+   One <pre>, one slow sway. The banner is 78 columns of U+2588 — ~48em wide in
+   any monospace face — so it is sized off the slot it is given (cqw), never off
+   the window: it used to render at 9–11px inside a 230px chat slot and hang out
+   over the edge. The wrapper clips instead of scrolling. */
+.ascii-logo {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  text-align: center;
+  user-select: none;
+  cursor: default;
+  /* 100cqw below resolves against this box, not against the viewport. */
+  container-type: inline-size;
+  /* The sway lifts the <pre> 2px inside the clip box; overflow clips at the
+     padding edge, so 2px of block padding keeps the top row's glyph tips
+     visible at the peak of the animation. The negative margin cancels the
+     extra 4px of height in the surrounding flow. */
+  padding-block: 2px;
+  margin-block: -2px;
+}
+.ascii-logo-art {
+  display: inline-block;
+  margin: 0;
+  font-family: var(--terminal-font);
+  font-size: clamp(3.5px, 1.05vw, 9px);
+  /* Hard ceiling: 78 columns of the banner, so the whole line is 78 × advance.
+     The project's mono faces (Cascadia Code, Menlo, Consolas, DejaVu Sans Mono)
+     advance 0.6em, i.e. 46.8em of slot per line; dividing by 48 leaves ~2.5% of
+     slack, which is why the banner fills the 620px slot (9px, the clamp roof)
+     instead of sitting at 7.7px. The /80 here paid for a hypothetical 1em
+     fallback face and halved the letters: on a 620px slot it computed 7.75px and
+     then the clamp could not lift it back. `overflow: hidden` on the wrapper
+     still guards the last columns on a freak wide face. */
+  font-size: min(clamp(3.5px, 1.05vw, 9px), calc(100cqw / 48));
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: pre;
+  color: var(--ink-600);
+  transform: translateZ(0);
+  /* transform only — stays on the compositor, no layout or paint per frame. */
+  animation: ascii-logo-sway 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Sink and resurface only. No rotation: a 78-column glyph grid tilted by a
+   quarter of a degree renders off the pixel grid and is exactly what read as
+   "crooked" at 9px. */
+@keyframes ascii-logo-sway {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+/* The centre logo slot holds the banner now, not a 230px image. */
+.chat-shell .chat-center-logo-btn {
+  width: min(100%, 620px);
+  padding: 4px;
+  cursor: default;
+  container-type: inline-size;
+}
+
+/* Below tablet the window is narrower than the chat column, so the floor drops
+   and the same cqw ceiling keeps every line inside the wrapper. */
+@media (max-width: 420px) {
+  .ascii-logo-art {
+    font-size: clamp(3.5px, 1.05vw, 9px);
+    font-size: min(clamp(3.5px, 1.05vw, 9px), calc(100cqw / 48));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ascii-logo-art { animation: none; will-change: auto; }
+}
+
+/* ══ Composer dock ═════════════════════════════════════════════════════════
+   The composer is the bottom edge of the chat column, not a floating card:
+   one hairline on top + a soft surface wash, edge to edge. Inner padding keeps
+   the text and controls off the panel borders, and the left/right insets line
+   up with the transcript above. */
+.chat-composer-context {
+  min-width: 0;
+  max-height: min(40vh, 320px);
+  padding: 8px 16px 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* Held request: memory lever on and the panel asks before sending. One line above
+the composer — what is waiting, and the three decisions, in reading order. */
+.chat-send-confirm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0 16px 6px;
+  padding: 5px 6px 5px 8px;
+  border: 1px solid color-mix(in srgb, #dcdcdb 38%, var(--border));
+  border-radius: 2px;
+  background: var(--surface, transparent);
+  animation: chat-send-confirm-in 0.14s ease-out;
+}
+@keyframes chat-send-confirm-in {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-send-confirm { animation: none; }
+}
+.chat-send-confirm-icon {
+  flex: none;
+  display: inline-flex;
+  color: var(--ink-800);
+}

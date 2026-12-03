@@ -1,0 +1,101 @@
+/* --- Thinking indicator (Claude-style morph glyph + Coding / Work / Jump) --- */
+@layer components  {
+
+  .thinking-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 20px;
+    user-select: none;
+  }
+
+  .thinking-glyph-wrap {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    position: relative;
+  }
+
+  .thinking-glyph {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--thinking-dot, var(--accent, #898988));
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    transform-origin: center center;
+    animation: thinking-glyph-morph 0.32s cubic-bezier(0.34, 1.4, 0.64, 1);
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--thinking-dot, var(--accent)) 55%, transparent));
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .thinking-logo-wrap {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: 0 0 8px color-mix(in srgb, var(--glow) 55%, transparent);
+  }
+
+  .thinking-matrix {
+    display: none;
+  }
+
+  .thinking-logo {
+    display: block;
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    opacity: 0.88;
+    user-select: none;
+    pointer-events: none;
+    transform-origin: center center;
+    animation: tool-logo-spin 0.85s linear infinite;
+    filter: drop-shadow(0 0 6px var(--glow));
+  }
+
+  .thinking-label {
+    position: relative;
+    display: inline-block;
+    min-width: 5.2em;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1.4;
+    animation: thinking-label-swap 0.28s ease-out;
+  }
+
+  .thinking-label-max {
+    min-width: 25em;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    animation: none;
+  }
+
+  @keyframes thinking-label-swap {
+    0% {
+      opacity: 0.45;
+      transform: translateY(3px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .thinking-label-base {
+    color: var(--ink-700);
+  }
+}

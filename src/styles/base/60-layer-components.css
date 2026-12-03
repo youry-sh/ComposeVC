@@ -1,0 +1,117 @@
+/* ─── Flat console tool stream (no cards / indicators) ─── */
+@layer components  {
+
+
+  .chat-image-thumb {
+    display: block;
+    padding: 0;
+    border: 1px solid var(--ink-300);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--ink-100);
+    cursor: zoom-in;
+    outline: none;
+    transition: border-color 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .chat-image-thumb:hover {
+    border-color: var(--ink-500);
+    box-shadow: 0 0 0 1px var(--ink-300);
+  }
+
+  .chat-image-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .chat-image-thumb-remove {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--ink-300);
+    border-radius: 999px;
+    background: var(--ink-100);
+    color: var(--ink-700);
+    padding: 0;
+    cursor: pointer;
+    outline: none;
+    z-index: 1;
+  }
+
+  .chat-image-thumb-remove:hover {
+    color: var(--ink-950);
+    background: var(--ink-150);
+    border-color: var(--ink-400);
+  }
+
+  /* Full-screen image lightbox */
+  .chat-image-lightbox {
+    position: fixed;
+    inset: 0;
+    /* Rendered through a portal on <body>, so it has to outrank the chat panes
+       (z-index: 9999 while one of them owns a scrim) — otherwise a sibling chat
+       column paints over the viewer and clips it. */
+    z-index: 10020;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(6px);
+    animation: fade-in 0.12s ease;
+  }
+
+  .chat-image-lightbox-inner {
+    display: flex;
+    flex-direction: column;
+    width: min(960px, 100%);
+    max-height: min(92vh, 900px);
+    border-radius: var(--radius-modal);
+    border: 1px solid var(--ink-300);
+    background: var(--ink-50);
+    box-shadow: var(--shadow-modal);
+    overflow: hidden;
+  }
+
+  .chat-image-lightbox-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--ink-200);
+    background: var(--ink-100);
+  }
+
+  .chat-image-lightbox-title {
+    min-width: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-900);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .chat-image-lightbox-close {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink-600);
+    cursor: pointer;
+    outline: none;
+  }
+}

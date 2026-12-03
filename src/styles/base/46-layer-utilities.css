@@ -1,0 +1,79 @@
+@layer utilities  {
+
+  .rt-toolbar button:hover {
+    background: var(--ink-250);
+    color: var(--ink-950);
+  }
+  .rt-toolbar button.active {
+    background: var(--ink-300);
+    color: var(--ink-950);
+  }
+  .rt-toolbar .rt-swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+  }
+  .rt-toolbar .rt-sep {
+    width: 1px;
+    height: 18px;
+    background: var(--ink-300);
+    margin: 0 3px;
+    flex-shrink: 0;
+  }
+  .rt-fontsize-select {
+    background: transparent;
+    color: var(--text-soft);
+    border: none;
+    outline: none;
+    font-size: 11px;
+    height: 28px;
+    border-radius: 6px;
+    padding: 0 2px;
+    cursor: pointer;
+  }
+  .rt-fontsize-select:hover {
+    background: var(--ink-250);
+    color: var(--ink-950);
+  }
+  .rt-fontsize-select option {
+    background: var(--ink-150);
+    color: var(--ink-900);
+  }
+  .rt-color-wrap {
+    position: relative;
+  }
+  .rt-color-popover {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--ink-150);
+    border: 1px solid var(--ink-300);
+    border-radius: 8px;
+    padding: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    z-index: 62;
+  }
+
+  .rt-math-popover {
+    position: fixed;
+    z-index: 61;
+    background: var(--ink-150);
+    border: 1px solid var(--ink-300);
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    width: 280px;
+  }
+  .rt-code-popover {
+    width: 320px;
+  }
+  .rt-code-popover textarea {
+    font-family: "JetBrains Mono", "Fira Code", monospace;
+  }
+}

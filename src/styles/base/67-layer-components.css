@@ -1,0 +1,116 @@
+/* --- Thinking indicator (Claude-style morph glyph + Coding / Work / Jump) --- */
+@layer components  {
+
+  .topbar-tab-sep {
+    width: 1px;
+    height: 16px;
+    background: var(--border);
+    margin: 0 4px;
+    flex: 0 0 auto;
+  }
+  .topbar-tab-ico {
+    width: 13px;
+    height: 13px;
+    opacity: 0.92;
+  }
+
+  /* ── top bar metrics — white sound-wave equalizer ── */
+  .topbar-metrics {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 100%;
+    padding: 0 8px;
+    min-width: 0;
+    -webkit-app-region: no-drag;
+  }
+
+  .topbar-wave-group {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 100%;
+    min-width: 0;
+  }
+
+  .topbar-wave-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 18px;
+  }
+
+  .topbar-wave-bar {
+    width: 2px;
+    border-radius: 1px;
+    transform-origin: bottom;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.3));
+    animation: topbar-wave-bounce 0.85s ease-in-out infinite alternate;
+  }
+
+  @keyframes topbar-wave-bounce {
+    from {
+      transform: scaleY(0.35);
+      opacity: 0.55;
+    }
+    to {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+  }
+
+  .topbar-wave-copy {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+    min-width: 0;
+  }
+  .topbar-wave-value {
+    font-size: 11px;
+    font-weight: 600;
+    color: #e9e9e8;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .topbar-wave-label {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.45);
+    margin-top: 1px;
+  }
+
+  /* Narrow-window tiers for the top bar are owned in ONE place: the unlayered
+     "Title bar responsive ladder" further down (next to the top-bar re-skin).
+     Tiers used to live here, inside @layer components, where the unlayered
+     re-skin silently overrode them — that is why the MEM/TOK/CTX equalizer
+     ended up on top of the workspace tabs on narrow windows. */
+
+  .titlebar-spacer {
+    flex: 1 1 auto;
+    min-width: 8px;
+  }
+
+  .titlebar-media {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: min(260px, 28vw);
+    min-width: 0;
+    height: 24px;
+    padding: 0 8px;
+    border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--sidebar-tint) 84%, transparent);
+    -webkit-app-region: no-drag;
+  }
+
+  .titlebar-media-art {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--border);
+  }
+}

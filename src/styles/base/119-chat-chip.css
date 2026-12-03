@@ -1,0 +1,104 @@
+/* Flat controls — no pills, no glass, no colour. */
+.chat-chip {
+  height: 26px;
+  gap: 5px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: var(--ink-600);
+  font-size: 11px;
+  font-weight: 400;
+  box-shadow: none;
+}
+.chat-chip:hover:not(:disabled),
+.chat-chip.is-open {
+  border-color: var(--border-strong);
+  background: var(--hover-bg);
+  color: var(--ink-950);
+  box-shadow: none;
+  transform: none;
+}
+.chat-chip:disabled { opacity: .4; }
+/* The model chip sizes to its label — it must not eat the whole row. */
+.chat-chip-model { height: 26px; border-radius: 6px; flex: 0 1 auto; max-width: min(100%, 230px); }
+.chat-chip-tools:hover:not(:disabled),
+.chat-chip-tools.is-open {
+  border-color: var(--border-strong);
+  box-shadow: none;
+}
+.chat-chip-active {
+  background: var(--active-bg);
+  border-color: var(--active-border);
+  color: var(--ink-950);
+}
+.chat-chip-active:hover:not(:disabled) { background: var(--active-bg); }
+.model-picker { flex: 0 1 auto; max-width: min(100%, 230px); }
+/* Menus stay usable even though their trigger is now content-sized. */
+.chat-shell .model-picker-menu { min-width: 260px; }
+
+/* Popovers of the dock follow the same flat language as the card. */
+.chat-shell .model-picker-menu,
+.chat-shell .chat-tools-menu {
+  border-radius: 8px !important;
+  border-color: var(--border) !important;
+  background: var(--panel-bg);
+  box-shadow: var(--shadow-menu);
+}
+.chat-tools-menu { min-width: 240px; }
+
+.chat-composer-icon-btn,
+.context-ring-btn { border-radius: 6px; }
+/* Beats the global terminal re-skin that flattens every .rounded-* utility. */
+.chat-composer-actions > button:not(.chat-send-fab) { border-radius: 6px !important; }
+
+.gen-image-card { margin: 6px 8px 8px 22px; }
+.gen-image-frame {
+  display: block;
+  padding: 0;
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(45deg, var(--ink-200) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--ink-200) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--ink-200) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--ink-200) 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+  background-color: var(--surface);
+  cursor: zoom-in;
+}
+.gen-image-frame img { display: block; max-width: min(280px, 100%); height: auto; }
+.gen-image-toggle {
+  margin-top: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-500);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.gen-image-lightbox {
+  position: fixed;
+  inset: 0;
+  /* Portalled to <body> for the same reason as the chat image viewer: inside a chat
+     pane a fixed overlay is trapped in that pane and covered by sibling columns. */
+  z-index: 10020;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  background: rgba(0, 0, 0, .72);
+  cursor: zoom-out;
+}
+.gen-image-lightbox img { max-width: min(920px, 100%); max-height: 100%; object-fit: contain; }
+
+/* vision: thumbnails of the picture the tool actually looked at.
+   Same visual language as the generated-image card, one figure per inspected image. */
+.vision-image-card { display: flex; flex-direction: column; gap: 6px; }
+.vision-image-grid { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
+.vision-image-figure { margin: 0; display: flex; flex-direction: column; gap: 3px; max-width: 220px; min-width: 0; }
+.vision-image-figure .gen-image-frame { border-radius: 2px; }
+.vision-image-figure .gen-image-frame img { max-width: min(220px, 100%); max-height: 168px; object-fit: contain; }
