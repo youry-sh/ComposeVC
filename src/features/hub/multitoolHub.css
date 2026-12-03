@@ -225,7 +225,8 @@ html.cvc-reduce-motion *::after {
   50% { filter: drop-shadow(0 0 12px rgba(244, 63, 94, 0.7)); }
 }
 
-/* Name tag centred above the glyph, so every tab reads the same way along the rail. */
+/* Name tag centred above the glyph: bare text on the canvas, no pill or
+   backdrop — a soft shadow keeps it readable over the star field. */
 .cvc-star-tag {
   position: absolute;
   left: 0;
@@ -233,41 +234,40 @@ html.cvc-reduce-motion *::after {
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  padding: 3px;
-  border-radius: 999px;
   white-space: nowrap;
   transform: translateX(-50%);
-  background: rgba(14, 14, 16, 0.72);
-  border: 1px solid rgba(214, 222, 255, 0.14);
-  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  transition: border-color 180ms ease, background-color 180ms ease;
-}
-.cvc-star:hover .cvc-star-tag,
-.cvc-star:focus-within .cvc-star-tag {
-  border-color: rgba(214, 222, 255, 0.36);
-  background: rgba(18, 18, 22, 0.88);
 }
 .cvc-star-label {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   height: 26px;
-  padding: 0 9px 0 10px;
+  padding: 0 4px;
   border: 0;
-  border-radius: 999px;
   background: transparent;
-  color: rgba(232, 234, 240, 0.78);
+  color: rgba(232, 234, 240, 0.62);
   font-family: "Inter", system-ui, -apple-system, sans-serif;
   font-size: 12.5px;
   font-weight: 500;
   letter-spacing: -0.01em;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.95), 0 1px 2px rgba(0, 0, 0, 0.9);
   cursor: pointer;
-  transition: color 160ms ease, transform 100ms ease;
+  transition: color 160ms ease, text-shadow 160ms ease, transform 100ms ease;
+}
+.cvc-star-label svg {
+  opacity: 0.7;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9));
+  transition: opacity 160ms ease;
 }
 .cvc-star:hover .cvc-star-label,
 .cvc-star-label:focus-visible {
   color: #f4f6ff;
+  text-shadow: 0 0 14px rgba(201, 210, 255, 0.45), 0 1px 2px rgba(0, 0, 0, 0.9);
   outline: none;
+}
+.cvc-star:hover .cvc-star-label svg,
+.cvc-star-label:focus-visible svg {
+  opacity: 1;
 }
 .cvc-star-label:active { transform: scale(0.97); }
 .cvc-star-badge {
@@ -275,20 +275,18 @@ html.cvc-reduce-motion *::after {
   font-size: 9px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  padding: 1px 5px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
   color: rgba(255, 255, 255, 0.42);
 }
 .cvc-star-key {
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 9.5px;
-  padding: 1px 5px;
-  border-radius: 4px;
-  border: 1px solid rgba(214, 222, 255, 0.14);
-  color: rgba(214, 222, 255, 0.5);
+  color: rgba(214, 222, 255, 0.34);
+  transition: color 160ms ease;
 }
-/* The detach button folds away until hover, keeping the tags narrow. */
+.cvc-star:hover .cvc-star-key {
+  color: rgba(214, 222, 255, 0.6);
+}
+/* The detach icon folds away until hover, keeping the tags narrow. */
 .cvc-star-detach {
   display: inline-flex;
   align-items: center;
@@ -298,28 +296,24 @@ html.cvc-reduce-motion *::after {
   padding: 0;
   overflow: hidden;
   opacity: 0;
-  border: 1px solid transparent;
-  border-radius: 999px;
+  border: 0;
   background: transparent;
-  color: rgba(228, 228, 227, 0.7);
+  color: rgba(228, 228, 227, 0.55);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9));
   cursor: pointer;
-  transition: width 160ms ease, opacity 160ms ease, color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+  transition: width 160ms ease, opacity 160ms ease, color 150ms ease;
 }
 .cvc-star:hover .cvc-star-detach,
 .cvc-star:focus-within .cvc-star-detach,
 .cvc-star-detach.is-open {
-  width: 22px;
+  width: 20px;
   opacity: 1;
 }
 .cvc-star-detach:hover {
   color: #f1f1f0;
-  border-color: rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.12);
 }
 .cvc-star-detach.is-open {
   color: #c9d2ff;
-  border-color: rgba(201, 210, 255, 0.4);
-  background: rgba(201, 210, 255, 0.12);
 }
 
 /* Reserved places for future tabs: a small dim glyph on the rail, no tag, no string. */
