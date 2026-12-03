@@ -46,6 +46,7 @@ async function cancel(jobId) {
   if (!job.cancelReason) job.cancelReason = "cancelled";
   if (!wasPreparing) job.state = "cancelled";
   killTree(job.child);
+  if (typeof job.abortDownload === "function") job.abortDownload();
   emitProgress(job, "cancelled", { message: "Cancelled by user" });
   job.cancelEmitted = true;
 
@@ -89,17 +90,6 @@ function normalizeRepoUrl(input) {
   }
   if (value.startsWith("-")) {
     return { ok: false, code: "invalid-url", error: "URL не может начинаться с дефиса" };
-  }
-  // A link to a folder inside a repo (…/tree/<ref>/<path>) cannot be cloned as
-  // is: say so instead of cloning the default branch and silently installing a
-  // different revision than the one the user pointed at.
-  if (/^https?:\/\/[^/]+\/[^/]+\/[^/]+\/(?:tree|blob)\//i.test(value)) {
-    return {
-      ok: false,
-      code: "invalid-url",
-      error:
-        "URL указывает на папку внутри репозитория. Укажите URL самого репозитория (например https://github.com/owner/repo) и subpath (например skills/my-skill).",
-    };
   }
   const allowed =
     /^https?:\/\/[^\s]+$/i.test(value) ||

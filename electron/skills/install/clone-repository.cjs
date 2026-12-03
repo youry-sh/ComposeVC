@@ -4,10 +4,10 @@ const { killTree } = require("./kill-tree.cjs");
 
 
 /**
- * Shallow clone into an existing empty directory. Resolves with
+ * Shallow clone (optionally of one branch/tag `ref`) into an existing empty directory. Resolves with
  * `{ ok:true }` or `{ ok:false, code, error }`; never rejects.
  */
-function cloneRepository({ url, tmpDir, record, emit }) {
+function cloneRepository({ url, ref, tmpDir, record, emit }) {
   return new Promise((resolve) => {
     let child = null;
     let settled = false;
@@ -34,7 +34,7 @@ function cloneRepository({ url, tmpDir, record, emit }) {
     try {
       child = spawn(
         "git",
-        ["clone", "--depth", "1", "--single-branch", "--no-tags", "--", url, tmpDir],
+        ["clone", "--depth", "1", "--single-branch", "--no-tags", ...(ref ? ["--branch", ref] : []), "--", url, tmpDir],
         {
           cwd: os.tmpdir(),
           windowsHide: true,

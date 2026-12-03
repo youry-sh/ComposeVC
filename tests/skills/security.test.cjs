@@ -12,7 +12,12 @@ const path = require("node:path");
 const test = require("node:test");
 
 const { scanSkillFolder, formatScanReport } = require("../../electron/skills/security.cjs");
-const { parseSource } = require("../../electron/tools/skillInstallTool.cjs");
+const { parseSkillSource } = require("../../electron/skills/install/parse-source.cjs");
+
+const parseSource = (raw, subpath) => {
+  const parsed = parseSkillSource(raw, subpath);
+  return parsed && { url: parsed.url, ref: parsed.ref, subpath: parsed.subpath };
+};
 
 function skillDir(files) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "skill-scan-"));
@@ -67,11 +72,12 @@ test("report names file and line", () => {
 test("install sources are parsed into url + subpath", () => {
   assert.deepEqual(parseSource("https://github.com/anthropics/skills/tree/main/skills/pdf"), {
     url: "https://github.com/anthropics/skills",
+    ref: "main",
     subpath: "skills/pdf",
   });
-  assert.deepEqual(parseSource("https://github.com/o/r/blob/main/a/b/SKILL.md"), { url: "https://github.com/o/r", subpath: "a/b" });
-  assert.deepEqual(parseSource("https://github.com/o/r.git"), { url: "https://github.com/o/r", subpath: "" });
-  assert.deepEqual(parseSource("o/r/skills/x"), { url: "https://github.com/o/r", subpath: "skills/x" });
-  assert.deepEqual(parseSource("git@github.com:o/r.git", "s"), { url: "git@github.com:o/r.git", subpath: "s" });
+  assert.deepEqual(parseSource("https://github.com/o/r/blob/dev/a/b/SKILL.md"), { url: "https://github.com/o/r", ref: "dev", subpath: "a/b" });
+  assert.deepEqual(parseSource("https://github.com/o/r.git"), { url: "https://github.com/o/r", ref: "", subpath: "" });
+  assert.deepEqual(parseSource("o/r/skills/x"), { url: "https://github.com/o/r", ref: "", subpath: "skills/x" });
+  assert.deepEqual(parseSource("git@github.com:o/r.git", "s"), { url: "git@github.com:o/r.git", ref: "", subpath: "s" });
   assert.equal(parseSource("pdf"), null);
 });

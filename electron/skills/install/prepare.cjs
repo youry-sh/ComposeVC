@@ -5,6 +5,8 @@ const { createJob, emitProgress } = require("./move-directory.cjs");
 const { normalizeJobId, makeJobId, checkGit, cancelledResult, scheduleJobExpiry, disposeJob } = require("./acquire-slug-lock.cjs");
 const { cloneRepository } = require("./clone-repository.cjs");
 const { normalizeRepoUrl } = require("./cancel.cjs");
+const { parseSkillSource } = require("./parse-source.cjs");
+const { downloadGithubArchive } = require("./download-archive.cjs");
 const { extractRepoName, isInsecureHttpUrl } = require("./is-insecure-http-url.cjs");
 const { prepareQuarantine } = require("./choose-slug.cjs");
 const { stageCandidate } = require("./stage-candidate.cjs");
@@ -19,7 +21,8 @@ const { scanSkillFolder } = require("../security.cjs");
  *
  * @param {{
  *   userDataPath: string,
- *   url: string,
+ *   url: string,   // repo URL, GitHub tree/blob link (ref + folder) or owner/repo[/path]
+ *   ref?: string,      // branch/tag; a tree link carries its own
  *   subpath?: string,
  *   overwrite?: boolean,
  *   jobId?: string,
@@ -48,7 +51,8 @@ async function prepare(input = {}) {
     });
   }
 
-  const urlCheck = normalizeRepoUrl(options.url);
+  const source = parseSkillSource(options.url, options.subpath);
+  const urlCheck = normalizeRepoUrl(source ? source.url : options.url);
   if (!urlCheck.ok) {
     return errorResult("INVALID_PATH", urlCheck.error, {
       field: "url",
@@ -73,7 +77,8 @@ async function prepare(input = {}) {
   try {
     const git = await checkGit();
     if (job.cancelled) return await cancelledResult(job);
-    if (!git.ok) {
+    const githubRepo = source && source.github;
+    if (!git.ok && !githubRepo) {
       throw skillError("OFFLINE", git.error || "Git не установлен", { reason: "git-missing" });
     }
 
@@ -82,12 +87,16 @@ async function prepare(input = {}) {
 
     emitProgress(job, "clone", { message: "Cloning…" });
     const repoDir = path.join(job.jobDir, "repo");
-    const clone = await cloneRepository({
-      url: urlCheck.url,
-      tmpDir: repoDir,
-      record: job,
-      emit: (_phase, payload) => emitProgress(job, "clone", payload || {}),
-    });
+    const emitClone = (_phase, payload) => emitProgress(job, "clone", payload || {});
+    const ref = (source && source.ref) || (typeof options.ref === "string" ? options.ref.trim() : "");
+    let clone = git.ok
+      ? await cloneRepository({ url: urlCheck.url, ref, tmpDir: repoDir, record: job, emit: emitClone })
+      : { ok: false, code: "no-git", error: git.error || "Git не установлен" };
+    // No git or a failed clone of a GitHub repo: fall back to the codeload archive.
+    if (!clone.ok && clone.code !== "cancelled" && githubRepo && !job.cancelled) {
+      await fsp.rm(repoDir, { recursive: true, force: true }).catch(() => undefined);
+      clone = await downloadGithubArchive({ ...githubRepo, ref, tmpDir: repoDir, record: job, emit: emitClone });
+    }
     // The token is checked before anything is trusted: a late clone answer from
     // a cancelled job is thrown away here.
     if (job.cancelled) return await cancelledResult(job);
@@ -105,7 +114,7 @@ async function prepare(input = {}) {
     const staged = await stageCandidate({
       job,
       repoDir,
-      subpath: options.subpath,
+      subpath: source ? source.subpath : options.subpath,
       requireRootSkill: false,
     });
     emitProgress(job, "validate", { message: "Security scan…" });
