@@ -11,7 +11,8 @@ const KILL_GRACE_MS = 3_000;
 
 const MAX_SKILL_BYTES = 100 * 1024 * 1024;
 
-const MAX_SEARCH_DEPTH = 2;
+/** Deep enough for plugin marketplaces: plugins/<plugin>/skills/<skill>. */
+const MAX_SEARCH_DEPTH = 4;
 
 const MAX_CANDIDATES = 50;
 

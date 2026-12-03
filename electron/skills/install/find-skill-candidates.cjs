@@ -4,9 +4,46 @@ const { isInside } = require("./require-user-data.cjs");
 const { SKIP_DIRECTORIES, isAbsoluteSubpath, safeSubpath, statOrNull } = require("./is-insecure-http-url.cjs");
 
 
-/** SKILL.md one or two levels deep; the clone root is handled by the caller. */
+const MANIFESTS = [".claude-plugin/marketplace.json", ".claude-plugin/plugin.json", "plugin.json"];
+
+/**
+ * Skill folders declared by Claude Code plugin manifests (`skills: ["./skills/x"]`,
+ * per plugin in a marketplace, relative to the plugin `source`). Only folders
+ * that really hold SKILL.md inside the clone are returned.
+ */
+async function manifestSkillDirs(cloneRoot) {
+  const out = [];
+  const addDir = async (base, rel) => {
+    const safe = safeSubpath(path.posix.join(base || ".", String(rel || "")).replace(/^\.\/?/, ""));
+    if (!safe.ok || !safe.rel) return;
+    const target = path.resolve(cloneRoot, ...safe.rel.split("/"));
+    if (!isInside(cloneRoot, target)) return;
+    const stats = await statOrNull(path.join(target, store.SKILL_FILE));
+    if (stats && stats.isFile()) out.push(safe.rel);
+  };
+  const fromPlugin = async (plugin, base) => {
+    const skills = plugin && Array.isArray(plugin.skills) ? plugin.skills : typeof plugin?.skills === "string" ? [plugin.skills] : [];
+    for (const entry of skills) if (typeof entry === "string") await addDir(base, entry);
+  };
+  for (const manifest of MANIFESTS) {
+    let json;
+    try {
+      json = JSON.parse(await fsp.readFile(path.join(cloneRoot, manifest), "utf8"));
+    } catch {
+      continue;
+    }
+    await fromPlugin(json, ".");
+    for (const plugin of Array.isArray(json && json.plugins) ? json.plugins : []) {
+      const base = typeof plugin?.source === "string" ? plugin.source : ".";
+      await fromPlugin(plugin, base);
+    }
+  }
+  return out;
+}
+
+/** Every folder with SKILL.md: manifest-declared skills first, then a scan of the tree. */
 async function findSkillCandidates(cloneRoot) {
-  const found = [];
+  const found = [...new Set(await manifestSkillDirs(cloneRoot))];
 
   const walk = async (dir, rel, depth) => {
     if (depth > MAX_SEARCH_DEPTH || found.length >= MAX_CANDIDATES) return;
@@ -18,7 +55,7 @@ async function findSkillCandidates(cloneRoot) {
     }
     entries.sort((a, b) => a.name.localeCompare(b.name));
     const hasSkillFile = entries.some((entry) => entry.isFile() && entry.name === store.SKILL_FILE);
-    if (rel && hasSkillFile) found.push(rel);
+    if (rel && hasSkillFile && !found.includes(rel)) found.push(rel);
     if (depth === MAX_SEARCH_DEPTH) return;
     for (const entry of entries) {
       if (!entry.isDirectory()) continue;

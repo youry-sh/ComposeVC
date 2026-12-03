@@ -15,6 +15,7 @@
 const path = require("path");
 const { searchDocs } = require("../skills/search.cjs");
 const { scanSkillFolder, formatScanReport } = require("../skills/security.cjs");
+const { parseSkillSource } = require("../skills/install/parse-source.cjs");
 
 const GITHUB_API = "https://api.github.com";
 const OFFICIAL_REPO = "anthropics/skills";
@@ -22,6 +23,8 @@ const OFFICIAL_DIR = "skills";
 const FETCH_TIMEOUT_MS = 15_000;
 const MAX_FIND_RESULTS = 10;
 const SKILL_NAME_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/;
+/** Upper bound for one `all=true` pack install. */
+const MAX_PACK_SKILLS = 50;
 
 function loadInstaller() {
   return require("../skills/skillsInstall.cjs");
@@ -52,27 +55,6 @@ async function githubJson(url) {
   } finally {
     clearTimeout(timer);
   }
-}
-
-/**
- * Parse what the user gave into a clone URL + subpath:
- * GitHub tree/blob links, owner/repo[/path], any git URL. A bare name → null.
- */
-function parseSource(raw, subpathInput) {
-  const value = String(raw || "").trim().replace(/\/+$/, "");
-  const extraSubpath = String(subpathInput || "").trim().replace(/^\/+|\/+$/g, "");
-  const tree = /^https?:\/\/github\.com\/([^/\s]+)\/([^/\s]+?)(?:\.git)?\/(?:tree|blob)\/[^/\s]+\/(.+)$/i.exec(value);
-  if (tree) {
-    let sub = tree[3];
-    if (/(^|\/)SKILL\.md$/i.test(sub)) sub = path.posix.dirname(sub);
-    return { url: `https://github.com/${tree[1]}/${tree[2]}`, subpath: extraSubpath || (sub === "." ? "" : sub) };
-  }
-  const repo = /^https?:\/\/github\.com\/([^/\s]+)\/([^/\s]+?)(?:\.git)?$/i.exec(value);
-  if (repo) return { url: `https://github.com/${repo[1]}/${repo[2]}`, subpath: extraSubpath };
-  if (/^(https?|ssh|git):\/\//i.test(value) || /^git@[^:]+:/.test(value)) return { url: value, subpath: extraSubpath };
-  const short = /^([A-Za-z0-9][\w.-]*)\/([A-Za-z0-9][\w.-]*)(?:\/(.+))?$/.exec(value);
-  if (short) return { url: `https://github.com/${short[1]}/${short[2]}`, subpath: extraSubpath || short[3] || "" };
-  return null;
 }
 
 /** Candidates for a skill name: the official skills repo first, then GitHub repositories. */
@@ -132,64 +114,104 @@ function errorText(result) {
   return `${error.code || "ERROR"}: ${error.message || "install failed"}${details}`;
 }
 
-async function installSkill(userDataPath, input) {
+/** Prepare → scan → commit one skill folder; never throws. */
+async function installOne(userDataPath, target, input) {
   const installer = loadInstaller();
+  const where = `${target.url}${target.ref ? `@${target.ref}` : ""}${target.subpath ? ` / ${target.subpath}` : ""}`;
+  const prepared = await installer.prepare({
+    userDataPath,
+    url: target.url,
+    ref: target.ref || undefined,
+    subpath: target.subpath || undefined,
+    overwrite: input.overwrite === true,
+  });
+  if (!prepared || !prepared.ok) {
+    return { installed: false, where, error: prepared && prepared.error, text: `${where}: install failed — ${errorText(prepared)}` };
+  }
+  const { jobId, candidate } = prepared.data;
+  const security = prepared.data.security || { verdict: "clean", counts: {}, findings: [], filesScanned: 0 };
+  const report = formatScanReport(security, candidate.slug);
+  const allowRisky = input.allow_risky === true || input.allowRisky === true;
+  if (security.verdict === "blocked" || (security.verdict === "risky" && !allowRisky)) {
+    await installer.cancel(jobId).catch(() => undefined);
+    const advice =
+      security.verdict === "blocked"
+        ? "NOT installed: critical findings. Show this report to the user; do not retry."
+        : "NOT installed: high-risk findings. Show this report to the user and ask; only if they explicitly accept the risk, retry with allow_risky=true.";
+    return { installed: false, where, slug: candidate.slug, security, text: `${candidate.slug}: ${advice}\n${report}` };
+  }
+  const committed = await installer.commit({ jobId, enable: true, allowRisky });
+  if (!committed || !committed.ok) {
+    await installer.cancel(jobId).catch(() => undefined);
+    return { installed: false, where, error: committed && committed.error, text: `${where}: install failed — ${errorText(committed)}` };
+  }
+  const slug = committed.data.slug;
+  return {
+    installed: true,
+    where,
+    slug,
+    name: candidate.name,
+    security,
+    text:
+      `Installed and enabled "${candidate.name || slug}" (${slug}) from ${where}, ${security.filesScanned} files.` +
+      `${candidate.description ? `\ndescription: ${candidate.description}` : ""}\n${report}`,
+  };
+}
+
+/** Skill folders of a multi-skill repo (pack/plugin), from the installer's "multiple" answer. */
+async function listRepoSkills(userDataPath, target) {
+  const installer = loadInstaller();
+  const probe = await installer.prepare({ userDataPath, url: target.url, ref: target.ref || undefined });
+  if (probe && probe.ok) {
+    await installer.cancel(probe.data.jobId).catch(() => undefined);
+    return { subpaths: [""] };
+  }
+  const candidates = probe && probe.error && probe.error.details && probe.error.details.candidates;
+  return Array.isArray(candidates) && candidates.length ? { subpaths: candidates } : { error: probe };
+}
+
+async function installSkill(userDataPath, input) {
   const source = String(input.source || input.url || input.name || "").trim();
   if (!source) throw new Error("skill_install action=install requires 'source' (URL, owner/repo[/path] or a skill name).");
 
-  let parsed = parseSource(source, input.subpath);
-  if (!parsed) {
+  let target = parseSkillSource(source, input.subpath);
+  if (!target) {
     if (!SKILL_NAME_RE.test(source)) throw new Error(`Not a URL, owner/repo or skill name: ${source}`);
     const found = await findSkills(source);
     const official = found.results.find((item) => item.origin === "official" && item.name.toLowerCase() === source.toLowerCase());
     if (!official) {
       return { installed: false, needsChoice: true, candidates: found.results, __toolText: findText(source, found) };
     }
-    parsed = { url: official.source, subpath: official.subpath };
+    target = parseSkillSource(official.source, official.subpath);
   }
 
-  const prepared = await installer.prepare({
-    userDataPath,
-    url: parsed.url,
-    subpath: parsed.subpath || undefined,
-    overwrite: input.overwrite === true,
-  });
-  if (!prepared || !prepared.ok) {
-    return { installed: false, error: prepared && prepared.error, __toolText: `Install failed — ${errorText(prepared)}` };
+  let subpaths = Array.isArray(input.subpaths) ? input.subpaths.map((item) => String(item || "").trim()).filter(Boolean) : [];
+  if (!subpaths.length && input.all === true && !target.subpath) {
+    const listed = await listRepoSkills(userDataPath, target);
+    if (!listed.subpaths) return { installed: false, __toolText: `Install failed — ${errorText(listed.error)}` };
+    subpaths = listed.subpaths;
   }
+  if (!subpaths.length) subpaths = [target.subpath];
 
-  const { jobId, candidate } = prepared.data;
-  const security = prepared.data.security || { verdict: "clean", counts: {}, findings: [], filesScanned: 0 };
-  const report = formatScanReport(security, candidate.slug);
-  const allowRisky = input.allow_risky === true || input.allowRisky === true;
-
-  if (security.verdict === "blocked" || (security.verdict === "risky" && !allowRisky)) {
-    await installer.cancel(jobId).catch(() => undefined);
-    const advice =
-      security.verdict === "blocked"
-        ? "Not installed: critical findings. Show this report to the user; do not retry."
-        : "Not installed: high-risk findings. Show this report to the user and ask; only if they explicitly accept the risk, retry with allow_risky=true.";
-    return { installed: false, slug: candidate.slug, security, __toolText: `${advice}\n\n${report}` };
+  const results = [];
+  for (const subpath of subpaths.slice(0, MAX_PACK_SKILLS)) {
+    results.push(await installOne(userDataPath, { ...target, subpath }, input));
   }
-
-  const committed = await installer.commit({ jobId, enable: true, allowRisky });
-  if (!committed || !committed.ok) {
-    await installer.cancel(jobId).catch(() => undefined);
-    return { installed: false, error: committed && committed.error, __toolText: `Install failed — ${errorText(committed)}` };
-  }
-  invalidatePromptCache();
-  const slug = committed.data.slug;
+  if (results.some((result) => result.installed)) invalidatePromptCache();
+  const installed = results.filter((result) => result.installed);
+  const multiple = results.length === 1 && results[0].error && results[0].error.details && results[0].error.details.candidates;
+  const hint = multiple
+    ? "\nThis repo holds several skills: pass subpath (one), subpaths (several) or all=true (the whole pack, like a Claude Code plugin)."
+    : "";
   return {
-    installed: true,
-    slug,
-    name: candidate.name,
-    source: parsed.url,
-    subpath: parsed.subpath || "",
-    security,
+    installed: installed.length > 0,
+    slugs: installed.map((result) => result.slug),
+    results: results.map(({ text, ...rest }) => rest),
     __toolText:
-      `Installed and enabled skill "${candidate.name || slug}" (${slug}) from ${parsed.url}${parsed.subpath ? ` / ${parsed.subpath}` : ""}.\n` +
-      `${candidate.description ? `description: ${candidate.description}\n` : ""}` +
-      `Load it with the skill tool: action=read, slug=${slug}.\n\n${report}`,
+      `${installed.length}/${results.length} skill(s) installed.` +
+      `${installed.length ? ` Load with the skill tool: action=read, slug=${installed.map((result) => result.slug).join(" | ")}.` : ""}\n\n` +
+      results.map((result) => result.text).join("\n\n") +
+      hint,
   };
 }
 
@@ -207,7 +229,8 @@ module.exports = {
   description:
     "Find, install and security-check skills (folders with SKILL.md plus any scripts/, references/, assets/) when the user asks to add a skill. " +
     "Actions: find {query} → candidates from the official anthropics/skills catalog and GitHub; " +
-    "install {source, subpath?, overwrite?, allow_risky?} → source is a GitHub link (repo or tree/blob link to the skill folder), owner/repo[/path], any git URL, or an official skill name; " +
+    "install {source, subpath?|subpaths?|all?, overwrite?, allow_risky?} → source is a GitHub link (repo, or tree/blob link to the skill folder incl. branch), owner/repo[/path], any git URL, or an official skill name; " +
+    "all=true installs every skill of a multi-skill repo / Claude Code plugin pack (marketplace.json/plugin.json and skills/*/SKILL.md); " +
     "the whole folder is cloned into quarantine, validated, statically scanned (prompt injection, hidden Unicode, remote exec, reverse shells, credential theft, exfiltration, obfuscation, miners, binaries) and only then installed and enabled; " +
     "scan {slug} → re-scan an installed skill. " +
     "A blocked scan is never installed; a risky scan needs allow_risky=true, which you may pass ONLY after showing the report to the user and getting explicit consent.",
@@ -222,6 +245,8 @@ module.exports = {
         description: "For action=install: GitHub URL (repo or …/tree/<ref>/<skill-folder>), owner/repo[/path], git URL, or official skill name",
       },
       subpath: { type: "string", description: "For action=install: folder inside the repo that holds SKILL.md" },
+      subpaths: { type: "array", items: { type: "string" }, description: "For action=install: several skill folders of one repo" },
+      all: { type: "boolean", description: "For action=install: install every skill found in the repo (pack/plugin)" },
       overwrite: { type: "boolean", description: "For action=install: replace an installed skill with the same slug (old copy is backed up)" },
       allow_risky: { type: "boolean", description: "For action=install: accept HIGH findings — only after the user explicitly agreed" },
       slug: { type: "string", description: "For action=scan: installed skill slug" },
@@ -242,5 +267,4 @@ module.exports = {
     if (action === "scan") return scanInstalled(userDataPath, input.slug || input.name);
     throw new Error(`Unknown skill_install action: ${action || "(empty)"}`);
   },
-  parseSource,
 };

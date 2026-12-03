@@ -111,6 +111,7 @@ function fromResolveError(resolved, subpath) {
       field: "subpath",
       value,
       reason: "multiple-skills",
+      candidates: Array.isArray(resolved.candidates) ? resolved.candidates : [],
     });
   }
   return skillError("NO_SKILL_MD", resolved.error, {
