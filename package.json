@@ -3,6 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "description": "ComposeVC — AI IDE",
+  "license": "Apache-2.0",
   "author": "ComposeVC",
   "type": "module",
   "main": "electron/main.cjs",
