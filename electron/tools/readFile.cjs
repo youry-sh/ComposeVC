@@ -1,4 +1,5 @@
 const fs = require("fs");
+const lsp = require("../lsp/index.cjs");
 
 const MAX_BYTES = 512 * 1024;
 /** Hard max lines per read_file call — keeps context tokens under control. */
@@ -29,7 +30,7 @@ module.exports = {
     },
     required: ["path"],
   },
-  async execute(input) {
+  async execute(input, context = {}) {
     const filePath = input.path;
     if (typeof filePath !== "string" || !filePath.trim()) {
       throw new Error("read_file requires a 'path' string. Use the exact absolute or project-relative file path.");
@@ -51,6 +52,8 @@ module.exports = {
     // useless "call again with offset=…".
     if (lines.length > 1 && lines[lines.length - 1] === "") lines.pop();
     const totalLines = lines.length;
+    // Warm the file's checker now so the next edit_file gets diagnostics fast.
+    lsp.prewarm(filePath, text, { rootPath: context.rootPath });
 
     const offset = input.offset && input.offset > 0 ? Math.floor(input.offset) : 1;
     let limit =

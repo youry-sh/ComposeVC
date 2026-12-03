@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const lsp = require("../lsp/index.cjs");
 const fileBackup = require("../system/fileBackup.cjs");
 
 module.exports = {
@@ -9,7 +10,8 @@ module.exports = {
       "Creates parent directories as needed. " +
       "Before create the project history records that the file did not exist, so «История» can undo the creation. " +
       "To change an existing file you MUST use edit_file (read_file first, then old_string → new_string). " +
-      "Never call create_file on a path that already exists.",
+      "Never call create_file on a path that already exists. " +
+      "The result carries `diagnostics` (errors/warnings of the new file from its language checker); if errors > 0, fix them right away with edit_file.",
   isReadOnly: false,
   inputSchema: {
     type: "object",
@@ -54,6 +56,8 @@ module.exports = {
       console.warn("fileBackup after create_file failed:", err?.message || err);
     }
 
+    const diagnostics = await lsp.diagnoseFile(filePath, input.content ?? "", { rootPath: context.rootPath });
+
     return {
       path: filePath,
       bytesWritten: Buffer.byteLength(input.content ?? "", "utf8"),
@@ -61,6 +65,7 @@ module.exports = {
       backup: backup
         ? { id: backup.id, path: backup.path, createdAt: backup.createdAt }
         : null,
+      ...(diagnostics ? { diagnostics } : {}),
     };
   },
 };

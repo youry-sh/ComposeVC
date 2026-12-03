@@ -21,7 +21,8 @@ const TOOL_SPECS = {
     "- Use for: all modifications to existing files after reading the target region.\n" +
     "- Avoid: creating new files (use `create_file`), whole-file rewrites, or multiple sequential edit_file calls on the same file.\n" +
     "- Params: `path` (string, required), `edits` (array of `{ old_string, new_string, replace_all? }`, preferred for multiple hunks), or single `{ old_string, new_string, replace_all? }`.\n" +
-    "- Output: confirmation of applied edits; batch is atomic (if one hunk fails, nothing is written).\n" +
+    "- Output: confirmation of applied edits plus `diagnostics` of the file (errors/warnings); batch is atomic (if one hunk fails, nothing is written).\n" +
+    "- Diagnostics: errors > 0 -> fix those lines in the next edit_file before moving on; `status: starting` -> the language server is warming up.\n" +
     "- Errors: 'not found' or 'not unique' -> `read_file` that region once to include unique surrounding context, then resend the batch; 'identical' -> fix `new_string`.\n" +
     "- Side effects: writes directly to disk; no extra `read_file` needed to confirm a successful edit.",
 
@@ -30,7 +31,7 @@ const TOOL_SPECS = {
     "- Use for: creating new source files, configs, or tests that do not exist yet.\n" +
     "- Avoid: overwriting existing files (fails with EEXIST; use `edit_file` instead).\n" +
     "- Params: `path` (string, required), `content` (string, initial file content).\n" +
-    "- Output: created path confirmation.\n" +
+    "- Output: created path confirmation plus `diagnostics` of the new file; errors > 0 -> fix them with `edit_file`.\n" +
     "- Errors: EEXIST -> switch to `read_file` + `edit_file`.",
 
   list_dir:

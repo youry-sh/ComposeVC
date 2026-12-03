@@ -1,4 +1,5 @@
 const fs = require("fs");
+const lsp = require("../lsp/index.cjs");
 const fileBackup = require("../system/fileBackup.cjs");
 
 const LEFT_SINGLE_CURLY_QUOTE = "‘";
@@ -623,6 +624,7 @@ module.exports = {
     "ellipsis-truncated prefixes, literal \\\\n escapes, read_file line-number prefixes, Windows path control-char repair and deletion newlines. " +
     "Each old_string must match uniquely unless replace_all is set; copy it from the real file content without read_file line-number prefixes. " +
     "A successful result is authoritative — do not read_file afterwards to confirm it. " +
+    "The result carries `diagnostics` (errors/warnings of the file after the edit from its language checker); if errors > 0, fix them right away. " +
     "If a hunk fails (not found / not unique): read_file that region again and resend the whole batch with a fresh unique snippet. " +
     "Before each write a snapshot goes to the project .backup/ folder; to undo use cvc_changes → cvc_revert, not re-editing. " +
     "Do not bypass with _tmp_*.mjs scripts, create_file rewrites, or bash/node patch scripts.",
@@ -692,6 +694,7 @@ module.exports = {
     }
 
     await fs.promises.writeFile(filePath, content, "utf8");
+    const diagnostics = await lsp.diagnoseFile(filePath, content, { rootPath: context.rootPath });
 
     return {
       path: filePath,
@@ -701,6 +704,7 @@ module.exports = {
       backup: backup
         ? { id: backup.id, path: backup.path, createdAt: backup.createdAt }
         : null,
+      ...(diagnostics ? { diagnostics } : {}),
     };
   },
 };
