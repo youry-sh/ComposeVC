@@ -1,133 +1,88 @@
 <div align="center">
 
-<img src="docs/assets/banner.svg" alt="ComposeVC — AI IDE" width="100%"/>
-
-<h3>AI-IDE вокруг одного спокойного Хаба и пяти рабочих пространств.</h3>
+<img src=".github/assets/hero.svg" alt="ComposeVC" width="100%"/>
 
 <p>
-  <a href="https://github.com/youry-sh/ComposeVC/releases/latest"><img alt="Последний релиз" src="https://img.shields.io/github/v/release/youry-sh/ComposeVC?style=for-the-badge&label=release&color=ffb27a&labelColor=0d0c16"></a>
-  <a href="https://github.com/youry-sh/ComposeVC/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/youry-sh/ComposeVC/ci.yml?branch=main&style=for-the-badge&label=ci&labelColor=0d0c16"></a>
-  <img alt="Платформы" src="https://img.shields.io/badge/windows%20%C2%B7%20linux-b49cff?style=for-the-badge&labelColor=0d0c16&label=platforms">
-  <a href="LICENSE"><img alt="Лицензия" src="https://img.shields.io/github/license/youry-sh/ComposeVC?style=for-the-badge&color=6d6890&labelColor=0d0c16"></a>
+  <a href="https://github.com/youry-sh/ComposeVC/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/youry-sh/ComposeVC?label=ComposeVC&style=for-the-badge&labelColor=26272b&color=3a3b40&logo=data:image%2Fsvg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI%2BPHJlY3QgeD0iMTQuODUiIHk9IjguNjUiIHdpZHRoPSIyLjMiIGhlaWdodD0iMi4zIiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjEiLz48cmVjdCB4PSIxNS4wNSIgeT0iNS40NSIgd2lkdGg9IjEuOSIgaGVpZ2h0PSIxLjkiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC44Ii8%2BPHJlY3QgeD0iMTUuMjUiIHk9IjIuNjUiIHdpZHRoPSIxLjUiIGhlaWdodD0iMS41IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuNTUiLz48cmVjdCB4PSIxOS4yMyIgeT0iMTAuNDciIHdpZHRoPSIyLjMiIGhlaWdodD0iMi4zIiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjEiLz48cmVjdCB4PSIyMS44NCIgeT0iOC4yNiIgd2lkdGg9IjEuOSIgaGVpZ2h0PSIxLjkiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC44Ii8%2BPHJlY3QgeD0iMjQuMTYiIHk9IjYuMzQiIHdpZHRoPSIxLjUiIGhlaWdodD0iMS41IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuNTUiLz48cmVjdCB4PSIyMS4wNSIgeT0iMTQuODUiIHdpZHRoPSIyLjMiIGhlaWdodD0iMi4zIiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjEiLz48cmVjdCB4PSIyNC42NSIgeT0iMTUuMDUiIHdpZHRoPSIxLjkiIGhlaWdodD0iMS45IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuOCIvPjxyZWN0IHg9IjI3Ljg1IiB5PSIxNS4yNSIgd2lkdGg9IjEuNSIgaGVpZ2h0PSIxLjUiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC41NSIvPjxyZWN0IHg9IjE5LjIzIiB5PSIxOS4yMyIgd2lkdGg9IjIuMyIgaGVpZ2h0PSIyLjMiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMSIvPjxyZWN0IHg9IjIxLjg0IiB5PSIyMS44NCIgd2lkdGg9IjEuOSIgaGVpZ2h0PSIxLjkiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC44Ii8%2BPHJlY3QgeD0iMjQuMTYiIHk9IjI0LjE2IiB3aWR0aD0iMS41IiBoZWlnaHQ9IjEuNSIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIwLjU1Ii8%2BPHJlY3QgeD0iMTQuODUiIHk9IjIxLjA1IiB3aWR0aD0iMi4zIiBoZWlnaHQ9IjIuMyIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIxIi8%2BPHJlY3QgeD0iMTUuMDUiIHk9IjI0LjY1IiB3aWR0aD0iMS45IiBoZWlnaHQ9IjEuOSIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIwLjgiLz48cmVjdCB4PSIxNS4yNSIgeT0iMjcuODUiIHdpZHRoPSIxLjUiIGhlaWdodD0iMS41IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuNTUiLz48cmVjdCB4PSIxMC40NyIgeT0iMTkuMjMiIHdpZHRoPSIyLjMiIGhlaWdodD0iMi4zIiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjEiLz48cmVjdCB4PSI4LjI2IiB5PSIyMS44NCIgd2lkdGg9IjEuOSIgaGVpZ2h0PSIxLjkiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC44Ii8%2BPHJlY3QgeD0iNi4zNCIgeT0iMjQuMTYiIHdpZHRoPSIxLjUiIGhlaWdodD0iMS41IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuNTUiLz48cmVjdCB4PSI4LjY1IiB5PSIxNC44NSIgd2lkdGg9IjIuMyIgaGVpZ2h0PSIyLjMiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMSIvPjxyZWN0IHg9IjUuNDUiIHk9IjE1LjA1IiB3aWR0aD0iMS45IiBoZWlnaHQ9IjEuOSIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIwLjgiLz48cmVjdCB4PSIyLjY1IiB5PSIxNS4yNSIgd2lkdGg9IjEuNSIgaGVpZ2h0PSIxLjUiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC41NSIvPjxyZWN0IHg9IjEwLjQ3IiB5PSIxMC40NyIgd2lkdGg9IjIuMyIgaGVpZ2h0PSIyLjMiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMSIvPjxyZWN0IHg9IjguMjYiIHk9IjguMjYiIHdpZHRoPSIxLjkiIGhlaWdodD0iMS45IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuOCIvPjxyZWN0IHg9IjYuMzQiIHk9IjYuMzQiIHdpZHRoPSIxLjUiIGhlaWdodD0iMS41IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuNTUiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIzLjIiIGZpbGw9IiNmZmYiLz48L3N2Zz4%3D"></a>
+  <img alt="AI IDE" src="https://img.shields.io/badge/desktop-AI%20IDE-3a3b40?style=for-the-badge&labelColor=26272b&color=3a3b40&logo=data:image%2Fsvg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI%2BPHJlY3QgeD0iMTQuODUiIHk9IjguNjUiIHdpZHRoPSIyLjMiIGhlaWdodD0iMi4zIiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjEiLz48cmVjdCB4PSIxNS4wNSIgeT0iNS40NSIgd2lkdGg9IjEuOSIgaGVpZ2h0PSIxLjkiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC44Ii8%2BPHJlY3QgeD0iMTUuMjUiIHk9IjIuNjUiIHdpZHRoPSIxLjUiIGhlaWdodD0iMS41IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuNTUiLz48cmVjdCB4PSIxOS4yMyIgeT0iMTAuNDciIHdpZHRoPSIyLjMiIGhlaWdodD0iMi4zIiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjEiLz48cmVjdCB4PSIyMS44NCIgeT0iOC4yNiIgd2lkdGg9IjEuOSIgaGVpZ2h0PSIxLjkiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC44Ii8%2BPHJlY3QgeD0iMjQuMTYiIHk9IjYuMzQiIHdpZHRoPSIxLjUiIGhlaWdodD0iMS41IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuNTUiLz48cmVjdCB4PSIyMS4wNSIgeT0iMTQuODUiIHdpZHRoPSIyLjMiIGhlaWdodD0iMi4zIiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjEiLz48cmVjdCB4PSIyNC42NSIgeT0iMTUuMDUiIHdpZHRoPSIxLjkiIGhlaWdodD0iMS45IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuOCIvPjxyZWN0IHg9IjI3Ljg1IiB5PSIxNS4yNSIgd2lkdGg9IjEuNSIgaGVpZ2h0PSIxLjUiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC41NSIvPjxyZWN0IHg9IjE5LjIzIiB5PSIxOS4yMyIgd2lkdGg9IjIuMyIgaGVpZ2h0PSIyLjMiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMSIvPjxyZWN0IHg9IjIxLjg0IiB5PSIyMS44NCIgd2lkdGg9IjEuOSIgaGVpZ2h0PSIxLjkiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC44Ii8%2BPHJlY3QgeD0iMjQuMTYiIHk9IjI0LjE2IiB3aWR0aD0iMS41IiBoZWlnaHQ9IjEuNSIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIwLjU1Ii8%2BPHJlY3QgeD0iMTQuODUiIHk9IjIxLjA1IiB3aWR0aD0iMi4zIiBoZWlnaHQ9IjIuMyIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIxIi8%2BPHJlY3QgeD0iMTUuMDUiIHk9IjI0LjY1IiB3aWR0aD0iMS45IiBoZWlnaHQ9IjEuOSIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIwLjgiLz48cmVjdCB4PSIxNS4yNSIgeT0iMjcuODUiIHdpZHRoPSIxLjUiIGhlaWdodD0iMS41IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuNTUiLz48cmVjdCB4PSIxMC40NyIgeT0iMTkuMjMiIHdpZHRoPSIyLjMiIGhlaWdodD0iMi4zIiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjEiLz48cmVjdCB4PSI4LjI2IiB5PSIyMS44NCIgd2lkdGg9IjEuOSIgaGVpZ2h0PSIxLjkiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC44Ii8%2BPHJlY3QgeD0iNi4zNCIgeT0iMjQuMTYiIHdpZHRoPSIxLjUiIGhlaWdodD0iMS41IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuNTUiLz48cmVjdCB4PSI4LjY1IiB5PSIxNC44NSIgd2lkdGg9IjIuMyIgaGVpZ2h0PSIyLjMiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMSIvPjxyZWN0IHg9IjUuNDUiIHk9IjE1LjA1IiB3aWR0aD0iMS45IiBoZWlnaHQ9IjEuOSIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIwLjgiLz48cmVjdCB4PSIyLjY1IiB5PSIxNS4yNSIgd2lkdGg9IjEuNSIgaGVpZ2h0PSIxLjUiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC41NSIvPjxyZWN0IHg9IjEwLjQ3IiB5PSIxMC40NyIgd2lkdGg9IjIuMyIgaGVpZ2h0PSIyLjMiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMSIvPjxyZWN0IHg9IjguMjYiIHk9IjguMjYiIHdpZHRoPSIxLjkiIGhlaWdodD0iMS45IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuOCIvPjxyZWN0IHg9IjYuMzQiIHk9IjYuMzQiIHdpZHRoPSIxLjUiIGhlaWdodD0iMS41IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuNTUiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIzLjIiIGZpbGw9IiNmZmYiLz48L3N2Zz4%3D">
+  <img alt="Windows · Linux" src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux-3a3b40?style=for-the-badge&labelColor=26272b&color=3a3b40&logo=data:image%2Fsvg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI%2BPHJlY3QgeD0iMTQuODUiIHk9IjguNjUiIHdpZHRoPSIyLjMiIGhlaWdodD0iMi4zIiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjEiLz48cmVjdCB4PSIxNS4wNSIgeT0iNS40NSIgd2lkdGg9IjEuOSIgaGVpZ2h0PSIxLjkiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC44Ii8%2BPHJlY3QgeD0iMTUuMjUiIHk9IjIuNjUiIHdpZHRoPSIxLjUiIGhlaWdodD0iMS41IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuNTUiLz48cmVjdCB4PSIxOS4yMyIgeT0iMTAuNDciIHdpZHRoPSIyLjMiIGhlaWdodD0iMi4zIiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjEiLz48cmVjdCB4PSIyMS44NCIgeT0iOC4yNiIgd2lkdGg9IjEuOSIgaGVpZ2h0PSIxLjkiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC44Ii8%2BPHJlY3QgeD0iMjQuMTYiIHk9IjYuMzQiIHdpZHRoPSIxLjUiIGhlaWdodD0iMS41IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuNTUiLz48cmVjdCB4PSIyMS4wNSIgeT0iMTQuODUiIHdpZHRoPSIyLjMiIGhlaWdodD0iMi4zIiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjEiLz48cmVjdCB4PSIyNC42NSIgeT0iMTUuMDUiIHdpZHRoPSIxLjkiIGhlaWdodD0iMS45IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuOCIvPjxyZWN0IHg9IjI3Ljg1IiB5PSIxNS4yNSIgd2lkdGg9IjEuNSIgaGVpZ2h0PSIxLjUiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC41NSIvPjxyZWN0IHg9IjE5LjIzIiB5PSIxOS4yMyIgd2lkdGg9IjIuMyIgaGVpZ2h0PSIyLjMiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMSIvPjxyZWN0IHg9IjIxLjg0IiB5PSIyMS44NCIgd2lkdGg9IjEuOSIgaGVpZ2h0PSIxLjkiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC44Ii8%2BPHJlY3QgeD0iMjQuMTYiIHk9IjI0LjE2IiB3aWR0aD0iMS41IiBoZWlnaHQ9IjEuNSIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIwLjU1Ii8%2BPHJlY3QgeD0iMTQuODUiIHk9IjIxLjA1IiB3aWR0aD0iMi4zIiBoZWlnaHQ9IjIuMyIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIxIi8%2BPHJlY3QgeD0iMTUuMDUiIHk9IjI0LjY1IiB3aWR0aD0iMS45IiBoZWlnaHQ9IjEuOSIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIwLjgiLz48cmVjdCB4PSIxNS4yNSIgeT0iMjcuODUiIHdpZHRoPSIxLjUiIGhlaWdodD0iMS41IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuNTUiLz48cmVjdCB4PSIxMC40NyIgeT0iMTkuMjMiIHdpZHRoPSIyLjMiIGhlaWdodD0iMi4zIiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjEiLz48cmVjdCB4PSI4LjI2IiB5PSIyMS44NCIgd2lkdGg9IjEuOSIgaGVpZ2h0PSIxLjkiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC44Ii8%2BPHJlY3QgeD0iNi4zNCIgeT0iMjQuMTYiIHdpZHRoPSIxLjUiIGhlaWdodD0iMS41IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuNTUiLz48cmVjdCB4PSI4LjY1IiB5PSIxNC44NSIgd2lkdGg9IjIuMyIgaGVpZ2h0PSIyLjMiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMSIvPjxyZWN0IHg9IjUuNDUiIHk9IjE1LjA1IiB3aWR0aD0iMS45IiBoZWlnaHQ9IjEuOSIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIwLjgiLz48cmVjdCB4PSIyLjY1IiB5PSIxNS4yNSIgd2lkdGg9IjEuNSIgaGVpZ2h0PSIxLjUiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC41NSIvPjxyZWN0IHg9IjEwLjQ3IiB5PSIxMC40NyIgd2lkdGg9IjIuMyIgaGVpZ2h0PSIyLjMiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMSIvPjxyZWN0IHg9IjguMjYiIHk9IjguMjYiIHdpZHRoPSIxLjkiIGhlaWdodD0iMS45IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuOCIvPjxyZWN0IHg9IjYuMzQiIHk9IjYuMzQiIHdpZHRoPSIxLjUiIGhlaWdodD0iMS41IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuNTUiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIzLjIiIGZpbGw9IiNmZmYiLz48L3N2Zz4%3D">
+  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-3a3b40?style=for-the-badge&labelColor=26272b&color=3a3b40&logo=data:image%2Fsvg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI%2BPHJlY3QgeD0iMTQuODUiIHk9IjguNjUiIHdpZHRoPSIyLjMiIGhlaWdodD0iMi4zIiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjEiLz48cmVjdCB4PSIxNS4wNSIgeT0iNS40NSIgd2lkdGg9IjEuOSIgaGVpZ2h0PSIxLjkiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC44Ii8%2BPHJlY3QgeD0iMTUuMjUiIHk9IjIuNjUiIHdpZHRoPSIxLjUiIGhlaWdodD0iMS41IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuNTUiLz48cmVjdCB4PSIxOS4yMyIgeT0iMTAuNDciIHdpZHRoPSIyLjMiIGhlaWdodD0iMi4zIiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjEiLz48cmVjdCB4PSIyMS44NCIgeT0iOC4yNiIgd2lkdGg9IjEuOSIgaGVpZ2h0PSIxLjkiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC44Ii8%2BPHJlY3QgeD0iMjQuMTYiIHk9IjYuMzQiIHdpZHRoPSIxLjUiIGhlaWdodD0iMS41IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuNTUiLz48cmVjdCB4PSIyMS4wNSIgeT0iMTQuODUiIHdpZHRoPSIyLjMiIGhlaWdodD0iMi4zIiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjEiLz48cmVjdCB4PSIyNC42NSIgeT0iMTUuMDUiIHdpZHRoPSIxLjkiIGhlaWdodD0iMS45IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuOCIvPjxyZWN0IHg9IjI3Ljg1IiB5PSIxNS4yNSIgd2lkdGg9IjEuNSIgaGVpZ2h0PSIxLjUiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC41NSIvPjxyZWN0IHg9IjE5LjIzIiB5PSIxOS4yMyIgd2lkdGg9IjIuMyIgaGVpZ2h0PSIyLjMiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMSIvPjxyZWN0IHg9IjIxLjg0IiB5PSIyMS44NCIgd2lkdGg9IjEuOSIgaGVpZ2h0PSIxLjkiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC44Ii8%2BPHJlY3QgeD0iMjQuMTYiIHk9IjI0LjE2IiB3aWR0aD0iMS41IiBoZWlnaHQ9IjEuNSIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIwLjU1Ii8%2BPHJlY3QgeD0iMTQuODUiIHk9IjIxLjA1IiB3aWR0aD0iMi4zIiBoZWlnaHQ9IjIuMyIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIxIi8%2BPHJlY3QgeD0iMTUuMDUiIHk9IjI0LjY1IiB3aWR0aD0iMS45IiBoZWlnaHQ9IjEuOSIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIwLjgiLz48cmVjdCB4PSIxNS4yNSIgeT0iMjcuODUiIHdpZHRoPSIxLjUiIGhlaWdodD0iMS41IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuNTUiLz48cmVjdCB4PSIxMC40NyIgeT0iMTkuMjMiIHdpZHRoPSIyLjMiIGhlaWdodD0iMi4zIiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjEiLz48cmVjdCB4PSI4LjI2IiB5PSIyMS44NCIgd2lkdGg9IjEuOSIgaGVpZ2h0PSIxLjkiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC44Ii8%2BPHJlY3QgeD0iNi4zNCIgeT0iMjQuMTYiIHdpZHRoPSIxLjUiIGhlaWdodD0iMS41IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuNTUiLz48cmVjdCB4PSI4LjY1IiB5PSIxNC44NSIgd2lkdGg9IjIuMyIgaGVpZ2h0PSIyLjMiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMSIvPjxyZWN0IHg9IjUuNDUiIHk9IjE1LjA1IiB3aWR0aD0iMS45IiBoZWlnaHQ9IjEuOSIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIwLjgiLz48cmVjdCB4PSIyLjY1IiB5PSIxNS4yNSIgd2lkdGg9IjEuNSIgaGVpZ2h0PSIxLjUiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC41NSIvPjxyZWN0IHg9IjEwLjQ3IiB5PSIxMC40NyIgd2lkdGg9IjIuMyIgaGVpZ2h0PSIyLjMiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMSIvPjxyZWN0IHg9IjguMjYiIHk9IjguMjYiIHdpZHRoPSIxLjkiIGhlaWdodD0iMS45IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuOCIvPjxyZWN0IHg9IjYuMzQiIHk9IjYuMzQiIHdpZHRoPSIxLjUiIGhlaWdodD0iMS41IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuNTUiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIzLjIiIGZpbGw9IiNmZmYiLz48L3N2Zz4%3D"></a>
 </p>
 
-<p>
-  <a href="README.md">English</a> · <b>Русский</b>
-  &nbsp;|&nbsp;
-  <a href="#-скачать">Скачать</a> ·
-  <a href="#-пространства">Пространства</a> ·
-  <a href="#-индикатор">Индикатор</a> ·
-  <a href="#-автообновления">Автообновления</a> ·
-  <a href="#-сборка-из-исходников">Сборка</a> ·
-  <a href="docs/ru/RELEASES.md">Релизы</a>
-</p>
+<a href="README.md">English</a> · <b>Русский</b>
 
 </div>
 
-<img src="docs/assets/divider.svg" width="100%" alt=""/>
+<br/>
 
-<p align="center">
-  <img src="docs/assets/screenshots/hub.png" alt="Хаб ComposeVC" width="92%"/>
-  <br/><sub><b>Хаб.</b> Каждое пространство — звезда в созвездии; запущенные светятся.</sub>
-</p>
+<p align="center"><img src=".github/assets/screenshots/hub.png" alt="ComposeVC" width="100%"/></p>
 
-## ✦ Зачем ComposeVC
+**ComposeVC** — десктопная IDE, в которой работу делают AI-агенты, а контроль остаётся у вас. Агенты читают, правят и тестируют код, сетка терминалов держит CLI-агентов рядом друг с другом, Studio монтирует видео по текстовому описанию, а все ваши модели идут через один локальный прокси. Одно окно, один Хаб, пять пространств.
 
-- **Один Хаб вместо каши из вкладок.** Coding, терминал, студия, прокси и профиль — звёзды на одном экране. Открыто то, что нужно, остальное не мешает.
-- **Агенты по-настоящему параллельно.** Каждый сабагент, который пишет файлы, работает в своей копии проекта (git worktree), а результат вливается обратно по файлам. Конфликт сохраняется патчем, а не затирает ваш код.
-- **Память под контролем.** Общая память всех чатов, граф памяти кольцом, рычаги чата (время памяти, скиллы, компиляция) прямо в поле ввода.
-- **Свои модели и ключи.** Встроенный локальный прокси для любых провайдеров (OpenAI-совместимые, OAuth-входы, свои эндпоинты) и MCP-коннекторы с повторами и заголовками.
-- **Выпускает себя сам.** Установщик для Windows и AppImage для Linux собирает GitHub Actions, а приложение само обновляется из GitHub Releases.
+<br/>
 
-## ⬇ Скачать
+## Coding
 
-| Система | Файл | Как |
-| --- | --- | --- |
-| **Windows 10/11 x64** | `ComposeVC-Setup-<версия>-x64.exe` | Запустить установщик. |
-| **Linux x64** | `ComposeVC-<версия>-x86_64.AppImage` | `chmod +x ComposeVC-*.AppImage && ./ComposeVC-*.AppImage` |
+<img src=".github/assets/screenshots/coding.png" alt="Coding" width="100%"/>
 
-👉 **[Последний релиз](https://github.com/youry-sh/ComposeVC/releases/latest)** — дальше обе версии обновляются сами.
+Чат с агентами, которые работают в настоящем проекте: ищут, читают и правят файлы, запускают команды и тесты, показывают каждое изменение.
 
-> Установщик пока без цифровой подписи, поэтому при первой установке Windows SmartScreen может спросить «Всё равно запустить».
+- **Несколько чатов сразу** — у каждого своя модель, контекст и история
+- **Параллельные сабагенты** — каждый работает в своей копии проекта (git worktree), результат вливается обратно по файлам, конфликт никогда не затирает ваш код
+- **Память**, общая для всех чатов, и наглядный граф памяти
+- **Скиллы**, которые агент подбирает сам, и **авто-компиляция** длинных сессий
+- **Ранеры** — задачи агента по расписанию: каждые N минут, в заданное время по выбранным дням или один раз
+- Встроенный редактор, дерево файлов и git-панель
 
-## ◈ Пространства
+## Cli-fast
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/assets/screenshots/coding.png" alt="Coding"/><br/><b>Coding</b> — мультичат для кода: агенты с инструментами, параллельные сабагенты в отдельных worktree, общая память, скиллы, ранеры по расписанию, git-панель и граф памяти.</td>
-    <td width="50%"><img src="docs/assets/screenshots/cli-fast.png" alt="Cli-fast"/><br/><b>Cli-fast</b> — быстрый терминал с настоящими PTY и агентом рядом с шеллом.</td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/assets/screenshots/studio.png" alt="Studio"/><br/><b>Studio</b> — проекты, дизайн и медиа-задачи со своим чатом и очередью.</td>
-    <td width="50%"><img src="docs/assets/screenshots/proxy.png" alt="Proxy"/><br/><b>Proxy</b> — один локальный адрес для всех моделей: провайдеры, ключи, OAuth, свои модели, локальные MCP-агенты.</td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center"><img src="docs/assets/screenshots/profile.png" alt="Profile" width="70%"/><br/><b>Profile</b> — расход, время работы, история и статистика в одном месте.</td>
-  </tr>
-</table>
+<img src=".github/assets/screenshots/cli-fast.png" alt="Cli-fast" width="100%"/>
 
-## ✺ Индикатор
+Терминальное пространство для CLI-агентов: до девяти настоящих терминалов сеткой 3×3, Claude Code, Codex, Gemini CLI или Aider ставятся в один клик, все их конфиги в одном месте, отдельные воркспейсы под задачи.
 
-<p align="center"><img src="docs/assets/indicator.svg" alt="Индикатор работы агента" width="600"/></p>
+## Studio
 
-Пока агент работает, вместо крутилки — **двоичная звезда**: восемь лучей из `0 1 1 0 * ·` вокруг светящегося ядра.
+<img src=".github/assets/screenshots/studio.png" alt="Studio" width="100%"/>
 
-| Сигнал | Что значит |
+AI-видеостудия. Опишите сцену или правку — получите монтаж на таймлайне. Материалы и версии со сравнением A/B, книги стиля, маркеры, нормализация громкости до −14 LUFS и Dev Mode: выделите область кадра и скажите AI, что в ней поменять.
+
+## Proxy
+
+<img src=".github/assets/screenshots/proxy.png" alt="Proxy" width="100%"/>
+
+Один локальный адрес для всех ваших моделей.
+
+- Ключи API, свои провайдеры и модели, избранное
+- Вход через уже существующие аккаунты: Gemini CLI, Antigravity, GitHub Copilot, Windsurf
+- **MCP**: подключение любого сервера со своими заголовками, автоматическое переподключение при слабом интернете
+- **Локальный кодинг-агент** — приложение ставит его само при первом запуске, без настройки. Открывается любому MCP-клиенту через туннель (Cloudflare или ngrok) по токену или OAuth
+
+## Profile
+
+<img src=".github/assets/screenshots/profile.png" alt="Profile" width="100%"/>
+
+Токены и расходы по моделям, время в приложении, история — всё о вашей работе в одном месте.
+
+<br/>
+
+## Скачать
+
+| | |
 | --- | --- |
-| **Волна яркости** от ядра наружу | прямо сейчас идут токены |
-| **Искры**, улетающие от ядра | выполняются вызовы инструментов (редкие, медленные, маленькие — без шума) |
-| **Нити** из пиксельных квадратов в Хабе | какие пространства сейчас живые |
-| Спокойная тусклая звезда | агент ждёт, всё в порядке |
+| **Windows 10 / 11** | [`ComposeVC-Setup-x64.exe`](https://github.com/youry-sh/ComposeVC/releases/latest) |
+| **Linux** | [`ComposeVC-x86_64.AppImage`](https://github.com/youry-sh/ComposeVC/releases/latest) — `chmod +x` и запустить |
 
-Тот же язык во всём Хабе: вкладки — звёзды, живые соединены пиксельными цепочками с той же волной яркости.
-
-## ⟳ Автообновления
-
-<p align="center"><img src="docs/assets/update-flow.svg" alt="Релиз и автообновление" width="100%"/></p>
-
-1. На GitHub выходит новый релиз (см. [инструкцию по релизам](docs/ru/RELEASES.md)).
-2. Каждая установленная копия проверяет его при запуске, каждые 5 минут и при возврате в окно.
-3. Выезжает плашка **«Есть обновление»**, а кнопка рядом с надписью **COMPOSEVC** в Хабе загорается.
-4. Наведите на кнопку — полупрозрачная панель покажет переход версий, что нового и прогресс.
-5. **Обновить** → загрузка с прогрессом → ComposeVC перезапускается уже новой версией.
-
-Без этого клика ничего не скачивается и не ставится. Повреждённый кэш загрузки сам очищается и качается заново, обрыв сети не оставляет приложение в ошибке, AppImage заменяет сам себя. Подробно: [docs/ru/RELEASES.md](docs/ru/RELEASES.md#как-приложение-обновляется).
-
-## 🛠 Сборка из исходников
-
-Нужно: **Node.js 22+** и git. На Windows для нативных модулей — Build Tools «Desktop development with C++».
+## Сборка из исходников
 
 ```bash
 git clone https://github.com/youry-sh/ComposeVC.git
 cd ComposeVC
 npm ci
-npm run app          # собрать интерфейс и запустить Electron
+npm run app
 ```
 
-| Команда | Что делает |
-| --- | --- |
-| `npm run dev:app` | Vite dev-сервер + Electron |
-| `npm run typecheck` | `tsc --noEmit` |
-| `npm test` | все `tests/**/*.test.{cjs,mjs}`, каждый в своём процессе |
-| `npm run check` | типы + тесты |
-| `npm run dist` | установщик Windows → `release/` |
-| `npm run dist:linux` | AppImage для Linux → `release/` |
+Node.js 22+. `npm run dist` — установщик Windows, `npm run dist:linux` — AppImage.
 
-Ещё: [docs/ru/DEVELOPMENT.md](docs/ru/DEVELOPMENT.md) · карта проекта: [docs/STRUCTURE.md](docs/STRUCTURE.md).
-
-## 🚀 Как выпустить релиз
-
-**Actions → Release → Run workflow**, впишите версию (`1.2.0`, или оставьте пусто — будет следующий patch) и нажмите **Run**. Workflow прогонит тесты, соберёт обе платформы и опубликует релиз; пользователи получат обновление в течение нескольких минут. Полная инструкция: [docs/ru/RELEASES.md](docs/ru/RELEASES.md).
-
-## 🔒 Безопасность
-
-- Ключи API, токены и данные проектов остаются на вашем компьютере (в папке данных приложения); ничего секретного нет ни в приложении, ни в репозитории.
-- Workflow релиза запускается только вручную и только владельцем репозитория; токен только на чтение везде, кроме финального шага публикации.
-- Обновления приходят только из GitHub Releases этого репозитория по HTTPS и проверяются по SHA-512 (electron-updater).
-
-## 📄 Лицензия
+## Лицензия
 
 [MIT](LICENSE)
-
-<p align="center"><img src="docs/assets/divider.svg" width="100%" alt=""/></p>
-<p align="center"><sub>COMPOSE<b>VC</b> · сделано за много поздних ночей</sub></p>

@@ -71,7 +71,9 @@ mcp-agent/.server_pid
 mcp-agent/.cf_pid
 mcp-agent/.public_url
 
-# ── Research dumps with real keys ────────────────────────────────────────────
+# ── Internal notes stay local (README is the public face) ───────────────────
+docs/
+# research dumps with real keys
 docs/litellm-hunt/
 
 # ── Python ───────────────────────────────────────────────────────────────────

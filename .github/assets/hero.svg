@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="ComposeVC — desktop AI IDE">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3b40"/><stop offset="1" stop-color="#232428"/>
+    </linearGradient>
+    <radialGradient id="coreGlow">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sheen" cx="50%" cy="0%" r="90%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".07"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    .c { fill: #ffffff; font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace; font-weight: 600; text-anchor: middle; dominant-baseline: central;
+          animation: wave 3.2s ease-in-out infinite; }
+    @keyframes wave { 0%, 100% { fill-opacity: .55 } 30% { fill-opacity: 1 } }
+    .w { fill: #ffffff; font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace; font-weight: 700; }
+    .t { fill: #b9bac0; font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace; }
+    @media (prefers-reduced-motion: reduce) { .c { animation: none; } }
+  </style>
+  <rect x="0" y="0" width="1200" height="400" rx="28" fill="url(#plate)"/>
+  <rect x="0" y="0" width="1200" height="400" rx="28" fill="url(#sheen)"/>
+  <rect x=".5" y=".5" width="1199" height="399" rx="27.5" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+  <text x="300.0" y="173.8" font-size="21.0" class="c" style="opacity:1.00;animation-delay:0.00s">0</text>
+  <text x="300.0" y="152.8" font-size="19.4" class="c" style="opacity:0.87;animation-delay:0.16s">1</text>
+  <text x="300.0" y="131.8" font-size="17.8" class="c" style="opacity:0.74;animation-delay:0.32s">1</text>
+  <text x="300.0" y="110.8" font-size="16.3" class="c" style="opacity:0.61;animation-delay:0.48s">0</text>
+  <text x="300.0" y="89.8" font-size="14.7" class="c" style="opacity:0.48;animation-delay:0.64s">*</text>
+  <text x="300.0" y="68.8" font-size="13.1" class="c" style="opacity:0.35;animation-delay:0.80s">·</text>
+  <text x="318.6" y="181.4" font-size="21.0" class="c" style="opacity:1.00;animation-delay:0.00s">0</text>
+  <text x="333.4" y="166.6" font-size="19.4" class="c" style="opacity:0.87;animation-delay:0.16s">1</text>
+  <text x="348.3" y="151.7" font-size="17.8" class="c" style="opacity:0.74;animation-delay:0.32s">1</text>
+  <text x="363.1" y="136.9" font-size="16.3" class="c" style="opacity:0.61;animation-delay:0.48s">0</text>
+  <text x="378.0" y="122.0" font-size="14.7" class="c" style="opacity:0.48;animation-delay:0.64s">*</text>
+  <text x="392.8" y="107.2" font-size="13.1" class="c" style="opacity:0.35;animation-delay:0.80s">·</text>
+  <text x="326.2" y="200.0" font-size="21.0" class="c" style="opacity:1.00;animation-delay:0.00s">0</text>
+  <text x="347.2" y="200.0" font-size="19.4" class="c" style="opacity:0.87;animation-delay:0.16s">1</text>
+  <text x="368.2" y="200.0" font-size="17.8" class="c" style="opacity:0.74;animation-delay:0.32s">1</text>
+  <text x="389.2" y="200.0" font-size="16.3" class="c" style="opacity:0.61;animation-delay:0.48s">0</text>
+  <text x="410.2" y="200.0" font-size="14.7" class="c" style="opacity:0.48;animation-delay:0.64s">*</text>
+  <text x="431.2" y="200.0" font-size="13.1" class="c" style="opacity:0.35;animation-delay:0.80s">·</text>
+  <text x="318.6" y="218.6" font-size="21.0" class="c" style="opacity:1.00;animation-delay:0.00s">0</text>
+  <text x="333.4" y="233.4" font-size="19.4" class="c" style="opacity:0.87;animation-delay:0.16s">1</text>
+  <text x="348.3" y="248.3" font-size="17.8" class="c" style="opacity:0.74;animation-delay:0.32s">1</text>
+  <text x="363.1" y="263.1" font-size="16.3" class="c" style="opacity:0.61;animation-delay:0.48s">0</text>
+  <text x="378.0" y="278.0" font-size="14.7" class="c" style="opacity:0.48;animation-delay:0.64s">*</text>
+  <text x="392.8" y="292.8" font-size="13.1" class="c" style="opacity:0.35;animation-delay:0.80s">·</text>
+  <text x="300.0" y="226.2" font-size="21.0" class="c" style="opacity:1.00;animation-delay:0.00s">0</text>
+  <text x="300.0" y="247.2" font-size="19.4" class="c" style="opacity:0.87;animation-delay:0.16s">1</text>
+  <text x="300.0" y="268.2" font-size="17.8" class="c" style="opacity:0.74;animation-delay:0.32s">1</text>
+  <text x="300.0" y="289.2" font-size="16.3" class="c" style="opacity:0.61;animation-delay:0.48s">0</text>
+  <text x="300.0" y="310.2" font-size="14.7" class="c" style="opacity:0.48;animation-delay:0.64s">*</text>
+  <text x="300.0" y="331.2" font-size="13.1" class="c" style="opacity:0.35;animation-delay:0.80s">·</text>
+  <text x="281.4" y="218.6" font-size="21.0" class="c" style="opacity:1.00;animation-delay:0.00s">0</text>
+  <text x="266.6" y="233.4" font-size="19.4" class="c" style="opacity:0.87;animation-delay:0.16s">1</text>
+  <text x="251.7" y="248.3" font-size="17.8" class="c" style="opacity:0.74;animation-delay:0.32s">1</text>
+  <text x="236.9" y="263.1" font-size="16.3" class="c" style="opacity:0.61;animation-delay:0.48s">0</text>
+  <text x="222.0" y="278.0" font-size="14.7" class="c" style="opacity:0.48;animation-delay:0.64s">*</text>
+  <text x="207.2" y="292.8" font-size="13.1" class="c" style="opacity:0.35;animation-delay:0.80s">·</text>
+  <text x="273.8" y="200.0" font-size="21.0" class="c" style="opacity:1.00;animation-delay:0.00s">0</text>
+  <text x="252.8" y="200.0" font-size="19.4" class="c" style="opacity:0.87;animation-delay:0.16s">1</text>
+  <text x="231.8" y="200.0" font-size="17.8" class="c" style="opacity:0.74;animation-delay:0.32s">1</text>
+  <text x="210.8" y="200.0" font-size="16.3" class="c" style="opacity:0.61;animation-delay:0.48s">0</text>
+  <text x="189.8" y="200.0" font-size="14.7" class="c" style="opacity:0.48;animation-delay:0.64s">*</text>
+  <text x="168.8" y="200.0" font-size="13.1" class="c" style="opacity:0.35;animation-delay:0.80s">·</text>
+  <text x="281.4" y="181.4" font-size="21.0" class="c" style="opacity:1.00;animation-delay:0.00s">0</text>
+  <text x="266.6" y="166.6" font-size="19.4" class="c" style="opacity:0.87;animation-delay:0.16s">1</text>
+  <text x="251.7" y="151.7" font-size="17.8" class="c" style="opacity:0.74;animation-delay:0.32s">1</text>
+  <text x="236.9" y="136.9" font-size="16.3" class="c" style="opacity:0.61;animation-delay:0.48s">0</text>
+  <text x="222.0" y="122.0" font-size="14.7" class="c" style="opacity:0.48;animation-delay:0.64s">*</text>
+  <text x="207.2" y="107.2" font-size="13.1" class="c" style="opacity:0.35;animation-delay:0.80s">·</text>
+  <circle cx="300" cy="200" r="33.9" fill="url(#coreGlow)"/>
+  <circle cx="300" cy="200" r="13.0" fill="#ffffff"/>
+  <text x="520" y="196" font-size="78" class="w" letter-spacing="2">ComposeVC</text>
+  <text x="524" y="244" font-size="18" class="t" letter-spacing=".5">desktop AI IDE · agents · terminal · studio · proxy</text>
+</svg>

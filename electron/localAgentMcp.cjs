@@ -19,6 +19,7 @@ const http = require("http");
 const https = require("https");
 const { spawn, execFile } = require("child_process");
 const localAgentOAuth = require("./mcp/localAgentOAuth.cjs");
+const agentProvision = require("./mcp/agentProvision.cjs");
 
 const IS_WIN = process.platform === "win32";
 // Агент лежит внутри проекта: <ComposeVC>/mcp-agent (рядом с electron/).
@@ -31,6 +32,8 @@ function resolveDefaultAgentDir() {
   return candidates.find((d) => fs.existsSync(path.join(d, "server.py"))) || candidates[0];
 }
 const DEFAULT_AGENT_DIR = resolveDefaultAgentDir();
+/** Packaged app: the agent ships read-only in resources/ and runs from a writable copy in userData. */
+const BUNDLED = Boolean(process.resourcesPath) && DEFAULT_AGENT_DIR.startsWith(process.resourcesPath);
 const LEGACY_AGENT_DIRS = [
   path.join(process.env.USERPROFILE || process.env.HOME || "", "Desktop", "9brains-mcp-agent"),
 ];
@@ -94,6 +97,70 @@ function saveSettings() {
   } catch {
     /* */
   }
+}
+
+// ---------- zero-setup provisioning (copy, token, Python, venv, deps) ----------
+let userDataDir = null;
+let provisionPromise = null;
+let provisionState = { phase: "idle", text: "", error: null, python: null };
+
+function managedAgentDir() {
+  return userDataDir ? path.join(userDataDir, "mcp-agent") : DEFAULT_AGENT_DIR;
+}
+
+function appVersion() {
+  try {
+    return require("electron").app.getVersion();
+  } catch {
+    return "dev";
+  }
+}
+
+function knownPythonPaths() {
+  try {
+    const plat = process.platform === "win32" ? "win" : process.platform === "darwin" ? "mac" : "linux";
+    return require("./setup/detect.cjs").knownPaths("python", plat);
+  } catch {
+    return [];
+  }
+}
+
+/** One provisioning run at a time; every caller awaits the same promise. */
+function ensureReady(onProgress, { allowPythonInstall = true } = {}) {
+  if (provisionPromise) return provisionPromise;
+  const bundleDir = BUNDLED && agentDir === managedAgentDir() ? DEFAULT_AGENT_DIR : null;
+  provisionState = { ...provisionState, phase: "working", text: "", error: null };
+  provisionPromise = agentProvision
+    .provision({
+      dir: agentDir,
+      bundleDir,
+      bundleVersion: appVersion(),
+      extraPythonPaths: knownPythonPaths(),
+      allowPythonInstall,
+      installPython: () => require("./setup/index.cjs").install(userDataDir, "python"),
+      onProgress: (p) => {
+        provisionState = { ...provisionState, phase: p.phase, text: p.text };
+        try {
+          onProgress?.(p);
+        } catch {
+          /* window gone */
+        }
+      },
+    })
+    .then(
+      (res) => {
+        provisionState = { phase: "ready", text: "агент готов", error: null, python: res.python };
+        return res;
+      },
+      (error) => {
+        provisionState = { ...provisionState, phase: "error", error: error?.message || String(error) };
+        throw error;
+      }
+    )
+    .finally(() => {
+      provisionPromise = null;
+    });
+  return provisionPromise;
 }
 
 // ---------- helpers ----------
@@ -672,6 +739,7 @@ async function buildState() {
     publicOk: base ? publicOk : oauthBase ? true : null,
     running: localOk && Boolean(publicBase),
     error: lastError,
+    provision: provisionState,
     tunnelProvider: ngrok.url ? "ngrok" : cfBase ? "cloudflare" : oauthState.provider || tunnelProvider,
     ngrok,
     cloudflared: await cloudflaredStatus(),
@@ -717,9 +785,9 @@ async function startAll(onProgress) {
       /* */
     }
   };
-  if (!fs.existsSync(path.join(dir, "server.py"))) {
-    throw new Error(`server.py не найден в ${dir}. Укажи папку агента.`);
-  }
+  // Копия агента, токен, Python, venv и зависимости — сами, без ручных шагов.
+  say("готовлю агента", "prepare");
+  await ensureReady((p) => say(p.text, p.phase));
   if (!readToken(dir)) {
     throw new Error(`MCP_TOKEN не задан в ${path.join(dir, ".env")}`);
   }
@@ -814,6 +882,7 @@ async function ensureServerUp(say) {
   const dir = agentDir;
   const port = readPort(dir);
   if (await getUrl(`http://127.0.0.1:${port}/health`, 2000)) return port;
+  await ensureReady((p) => say?.(p.text, p.phase));
   if (!readToken(dir)) throw new Error(`MCP_TOKEN не задан в ${path.join(dir, ".env")}`);
   say?.("запускаю Python-сервер", "server");
   const srv = await spawnPersistent(
@@ -910,6 +979,30 @@ async function startCloudflareTunnel(dir, port, say) {
 // ---------- IPC ----------
 function registerLocalAgentHandlers(ipcMain, getUserDataPath) {
   loadSettings(getUserDataPath());
+  userDataDir = getUserDataPath();
+
+  // Установленное приложение: агент живёт в <userData>/mcp-agent и готовится сам
+  // при первом запуске (и после каждого обновления) — пользователю ничего не настраивать.
+  // Старый путь внутри resources (меняется у AppImage при каждом запуске) не используем.
+  if (BUNDLED && (agentDir === DEFAULT_AGENT_DIR || !fs.existsSync(path.join(agentDir, "server.py")))) {
+    agentDir = managedAgentDir();
+  }
+  if (BUNDLED && agentDir === managedAgentDir()) {
+    try {
+      agentProvision.syncBundle(DEFAULT_AGENT_DIR, agentDir, appVersion());
+      agentProvision.ensureEnv(agentDir);
+    } catch (error) {
+      provisionState = { ...provisionState, phase: "error", error: error?.message || String(error) };
+    }
+  }
+  // Python/venv/pip — в фоне, чтобы окно открылось сразу. На Linux установка самого
+  // Python просит пароль, поэтому она только по кнопке «Запустить», не при старте.
+  const warmup = setTimeout(() => {
+    void ensureReady(null, { allowPythonInstall: process.platform !== "linux" }).catch(() => {
+      /* причина видна в state().provision */
+    });
+  }, 4000);
+  if (typeof warmup.unref === "function") warmup.unref();
 
   const cfg = () => ({ ok: true, agentDir, exists: fs.existsSync(path.join(agentDir, "server.py")) });
 
