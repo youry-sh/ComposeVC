@@ -1,6 +1,5 @@
 const { getToolSchemas, getToolSchemasAsync, countToolSchemaTokens, getAdapter, supportsReasoningEffort, countTokens, countMessagesTokens, codeImpactHost, getTool, chatSessions, rejectAllPending, trackExternalUsage, compactMessages, createAskUserHandler, workTimerStore, createSpawnSubagentHandler, makeUsageEstimate, getCycleDirective, isExcludedCall, dispatch } = require("./00-requires.cjs");
 const { MAX_TOTAL_ITERATIONS, toolsByNameLength, clampTokenBudget, DEFAULT_MAX_CONTEXT_TOKENS, ABSOLUTE_MAX_CONTEXT_TOKENS, DEFAULT_AUTO_COMPACT_TOKENS, getWorkTimerStatus, MAX_SUBAGENT_TOTAL_ITERATIONS, THINKING_MAX_REQUIRED_CYCLES, STREAM_DELTA_FORCE_CHARS, STREAM_DELTA_FLUSH_MS, isContextOverflowError, buildWorkTimerNudge, MAX_CODE_IMPACT_NUDGES, hardNormalizeToolName, MAX_TOOL_CALLS_PER_RESPONSE, WRAP_UP_NUDGE } = require("./context-overflow-re.cjs");
-const { createDeferredTools, loadToolsOutcome, LOAD_TOOLS } = require("./deferredTools.cjs");
 const p02 = require("./normalize-message-tool-calls.cjs");
 const p03 = require("./to-display-content.cjs");
 
@@ -66,8 +65,9 @@ async function runAgentLoopInner({
         .join("|");
       if (!force && nextFingerprint === toolsFingerprint) return false;
       tools = next;
+      toolsSorted = toolsByNameLength(tools);
       toolsFingerprint = nextFingerprint;
-      syncSentTools();
+      toolSchemaTokens = countToolSchemaTokens(tools);
       return true;
     } catch {
       return false;
@@ -103,20 +103,7 @@ async function runAgentLoopInner({
   let workingMessages = p02.normalizeMessageToolCalls(messages, tools);
 
   const systemPromptTokens = countTokens(systemPrompt || "");
-  // Rare builtins stay out of the request until loaded (see deferredTools.cjs):
-  // `tools` is everything callable, `sentTools` is what the model is shown.
-  const deferredTools = createDeferredTools({ thinkingMax, history: messages });
-  let sentTools = tools;
-  let sentToolsDirty = false;
-  let toolSchemaTokens = 0;
-  const syncSentTools = () => {
-    deferredTools.setAll(tools);
-    sentTools = deferredTools.visible();
-    const names = new Set(tools.map((t) => t.name));
-    toolsSorted = toolsByNameLength([...tools, ...sentTools.filter((t) => !names.has(t.name))]);
-    toolSchemaTokens = countToolSchemaTokens(sentTools);
-  };
-  syncSentTools();
+  let toolSchemaTokens = countToolSchemaTokens(tools);
 
   const usageTotals = { promptTokens: 0, completionTokens: 0, totalTokens: 0 };
   let lastPromptTokens = 0;
@@ -730,10 +717,7 @@ async function runAgentLoopInner({
     const toolsChanged = await refreshToolSchemas(false);
     if (toolsChanged) {
       onProgress?.({ type: "tools_refreshed", count: tools.length });
-    } else if (sentToolsDirty) {
-      syncSentTools();
     }
-    sentToolsDirty = false;
     const conversation = [{ role: "system", content: systemPrompt }, ...workingMessages];
     const promptEstimate = countMessagesTokens(workingMessages) + systemPromptTokens + toolSchemaTokens;
     let result;
@@ -794,7 +778,7 @@ async function runAgentLoopInner({
         provider,
         model,
         messages: conversation,
-        tools: sentTools,
+        tools,
         reasoningEffort,
         onRetry,
         signal,
@@ -1100,15 +1084,7 @@ async function runAgentLoopInner({
             ok: false,
             error: `Tool "${call.name}" is disabled in this chat by the user (chat levers). Do not call it again; use the tools you have.`,
           };
-        } else if (call.name === LOAD_TOOLS) {
-          outcome = loadToolsOutcome(deferredTools, call.input);
-          sentToolsDirty = true;
         } else {
-          // A deferred tool called straight by name still runs; keep its schema from now on.
-          if (deferredTools.isDeferred(call.name)) {
-            deferredTools.load([call.name]);
-            sentToolsDirty = true;
-          }
           // Race the tool against abort so Stop does not wait for a stale operation.
           const work = (async () => {
             let o = await dispatch(call.name, call.input, callContext);

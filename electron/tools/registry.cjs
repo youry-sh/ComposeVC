@@ -259,7 +259,8 @@ function withStatusLabelSchema(schema) {
       ...props,
       status_label: {
         type: "string",
-        description: "Optional 2-6 word status in the user's language, e.g. 'Running the build'.",
+        description:
+          "Optional short 2-6 word human-readable phrase in the user's language describing what this tool step is doing right now (e.g. 'Reading ChatPanel markup', 'Running the project build').",
       },
     },
   };
