@@ -211,6 +211,7 @@ async function buildSystemPrompt({
     hasProject: Boolean(rootPath),
     isComposeVc: isComposeVcRepo(rootPath, projectName),
     excludeTools: excludeToolNames,
+    rootPath,
   });
 
   if (rootPath) {

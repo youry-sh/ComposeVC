@@ -1,11 +1,54 @@
 "use strict";
 
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
+const { MANUAL } = require("./manual.cjs");
 // Agent instructions are English-only by design (the agent still replies in the user's language).
 const { SECTIONS: s } = require("./sections.cjs");
 
 const repoCheckCache = new Map();
+let osNameCache = null;
+
+function osName() {
+  if (osNameCache) return osNameCache;
+  let name = `${os.type()} ${os.release()}`;
+  if (process.platform === "linux") {
+    try {
+      const m = /^PRETTY_NAME="?([^"\n]+)"?/m.exec(fs.readFileSync("/etc/os-release", "utf8"));
+      if (m) name = `${m[1]} (Linux ${os.release()})`;
+    } catch {
+      /* keep kernel name */
+    }
+  }
+  osNameCache = `${name}, ${os.arch()}`;
+  return osNameCache;
+}
+
+/** Real facts about the machine, so the agent never guesses its OS or shell. */
+function environmentBlock(rootPath) {
+  const win = process.platform === "win32";
+  const lines = [
+    "# ENVIRONMENT (this machine, live)",
+    `- OS: ${osName()}.`,
+    `- Shell behind the bash tool: ${win ? "Windows PowerShell (powershell.exe)" : "/bin/bash"} — a real shell on this machine, working now.`,
+    `- Home directory: ${os.homedir()}. Path separator: ${win ? "\\" : "/"}.`,
+  ];
+  if (rootPath) {
+    let exists = false;
+    try {
+      exists = fs.statSync(rootPath).isDirectory();
+    } catch {
+      exists = false;
+    }
+    lines.push(
+      exists
+        ? `- Project folder exists: ${rootPath} (default cwd for bash).`
+        : `- Project folder ${rootPath} does NOT exist (moved or deleted). bash falls back to the nearest existing parent folder; tell the user and ask where the project is now.`
+    );
+  }
+  return lines.join("\n");
+}
 
 function isComposeVcRepo(rootPath, projectName) {
   const nameLower = String(projectName || "").trim().toLowerCase();
@@ -36,6 +79,7 @@ function assembleCoreBlocks({
   hasProject = true,
   isComposeVc = false,
   excludeTools = [],
+  rootPath = null,
 } = {}) {
   const excluded = new Set(Array.isArray(excludeTools) ? excludeTools : []);
 
@@ -69,6 +113,8 @@ function assembleCoreBlocks({
     blocks.push(s.reporting);
   }
 
+  blocks.push(MANUAL, environmentBlock(rootPath));
+
   blocks.push(
     `Today's date: ${new Date().toISOString().slice(0, 10)}.`
   );
@@ -85,6 +131,7 @@ function assembleSubagentPrompt({ mode = "explore", rootPath = null, projectName
     hasProject: Boolean(rootPath),
     isComposeVc: role === "general" && isComposeVc,
     excludeTools: role === "explore" ? ["edit_file", "create_file", "spawn_subagent", "spawn_subagent_batch"] : ["spawn_subagent", "spawn_subagent_batch"],
+    rootPath,
   });
 
   if (rootPath) {

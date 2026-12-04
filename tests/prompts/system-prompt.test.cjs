@@ -42,7 +42,10 @@ test("main prompt has every block, in order, English only", async () => {
     }
     assert.doesNotMatch(prompt, CYRILLIC);
     assert.match(prompt, /No project folder is currently open\./);
-    assert.ok(prompt.length < 14000, `system prompt grew to ${prompt.length} chars (budget 14000)`);
+    assert.ok(prompt.length < 60000, `system prompt grew to ${prompt.length} chars (budget 60000)`);
+    assert.match(prompt, /OPERATING MANUAL/);
+    assert.match(prompt, /# ENVIRONMENT/);
+    assert.match(prompt, /real shell on this machine/);
   });
 });
 
