@@ -1,4 +1,6 @@
 const { execFile } = require("child_process");
+const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const backgroundTasks = require("../agent/backgroundTasks.cjs");
 
@@ -29,6 +31,42 @@ const liveChildren = new Set();
 
 /** True when running inside the app on Windows. */
 const IS_WIN = process.platform === "win32";
+
+function isDir(p) {
+  try {
+    return fs.statSync(p).isDirectory();
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Working directory that really exists. A deleted or moved project folder used
+ * to make every spawn fail with a bare ENOENT (empty output), which agents read
+ * as "there is no shell". Fall back to the nearest existing parent, then home,
+ * and say so in the result.
+ */
+function resolveCwd(requested, rootPath) {
+  let wanted = requested || rootPath;
+  if (!wanted) {
+    try {
+      wanted = process.cwd();
+    } catch {
+      wanted = os.homedir();
+    }
+  }
+  wanted = path.resolve(String(wanted));
+  if (isDir(wanted)) return { cwd: wanted, note: null };
+  let dir = path.dirname(wanted);
+  while (!isDir(dir) && path.dirname(dir) !== dir) dir = path.dirname(dir);
+  const cwd = isDir(dir) && dir !== path.parse(dir).root ? dir : os.homedir();
+  return {
+    cwd,
+    note:
+      `Working directory ${wanted} does not exist (the folder was moved or deleted), so the command ran in ${cwd}. ` +
+      `The shell itself works; pass an existing cwd or ask the user where the project is now.`,
+  };
+}
 
 /**
  * Windows-only dangerous-command blacklist (app runs PowerShell on Windows).
@@ -409,6 +447,7 @@ module.exports = {
   BLOCKED_PATTERNS,
   LINUX_BLOCKED_PATTERNS,
   resolveTimeoutMs,
+  resolveCwd,
   DEFAULT_TIMEOUT_MS,
   inputSchema: {
     type: "object",
@@ -433,7 +472,7 @@ module.exports = {
   },
   async execute(input, context) {
     const command = String(input.command || "");
-    const cwd = input.cwd || context?.rootPath || process.cwd();
+    const { cwd, note: cwdNote } = resolveCwd(input.cwd, context?.rootPath);
     const timeout = resolveTimeoutMs(input.timeout_ms);
     const signal = context?.signal;
 
@@ -489,6 +528,7 @@ module.exports = {
         background: true,
         autoBackgrounded: autoBackground || undefined,
         ...task,
+        ...(cwdNote ? { cwdNote } : {}),
         note:
           `Started in the background (${reason}) and detached from this turn — it keeps running while you work and survives an app restart. ` +
           `Call bash_read id=${task.id} to get only new output, the current status and the exit code when it finishes ` +
@@ -521,13 +561,16 @@ module.exports = {
           return;
         }
 
+        // A failed spawn (missing shell binary, bad cwd) has no stderr of its own.
+        const spawnError = error && typeof error.code === "string" ? `${error.message}\n` : "";
         resolve({
           command,
           cwd,
+          ...(cwdNote ? { cwdNote } : {}),
           exitCode: error ? error.code ?? 1 : 0,
           // Callers that page output themselves (Web Bridge) may raise the cap.
           stdout: truncate(stdout || "", context?.maxOutputChars || MAX_OUTPUT_CHARS),
-          stderr: truncate(stderr || "", context?.maxOutputChars || MAX_OUTPUT_CHARS),
+          stderr: truncate(spawnError + (stderr || ""), context?.maxOutputChars || MAX_OUTPUT_CHARS),
         });
       };
 
